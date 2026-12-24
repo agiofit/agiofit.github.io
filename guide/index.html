@@ -1111,11 +1111,15 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   <h2>Using it from the terminal</h2>
   <p class="intro">
     
-    The reference implementation is pure Python, zero dependencies. After cloning <span class="mono">github.com/agiofit/agiofit</span>:
+    The reference implementation is pure Python, zero dependencies. To compare two files of your own, installing it from PyPI is enough; the examples and the tests need a clone of <span class="mono">github.com/agiofit/agiofit</span>.
   </p>
   <div class="terminal">
     <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-    <pre><span class="cmt"># install and verify (<!-- ref:tests -->121<!-- /ref:tests --> tests, all must pass)</span>
+    <pre><span class="cmt"># compare two files of your own</span>
+<span class="prompt">$</span> pip install agiofit
+<span class="prompt">$</span> python -m agiofit.cli fit-profile.json &lt;garment&gt;.cut-profile.json explained
+
+<span class="cmt"># from a clone of the repository: install and verify (<!-- ref:tests -->121<!-- /ref:tests --> tests, all must pass)</span>
 <span class="prompt">$</span> cd agiofit/reference
 <span class="prompt">$</span> pip install -e ".[dev]"
 <span class="prompt">$</span> pytest

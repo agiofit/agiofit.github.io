@@ -1112,12 +1112,16 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   <p class="kicker"><span class="sn">04</span> <span class="it">Sul tuo computer</span><span class="en">On your machine</span><span class="fr">Sur votre machine</span></p>
   <h2><span class="it">Uso da terminale</span><span class="en">Using it from the terminal</span><span class="fr">Utilisation depuis le terminal</span></h2>
   <p class="intro">
-    <span class="it">L'implementazione di riferimento è Python puro, zero dipendenze. Dopo aver clonato <span class="mono">github.com/agiofit/agiofit</span>:</span>
-    <span class="en">The reference implementation is pure Python, zero dependencies. After cloning <span class="mono">github.com/agiofit/agiofit</span>:</span><span class="fr">L’implémentation de référence est du Python pur, sans dépendances. Après avoir cloné <span class="mono">github.com/agiofit/agiofit</span> :</span>
+    <span class="it">L'implementazione di riferimento è Python puro, zero dipendenze. Per confrontare due file tuoi basta installarla da PyPI; per gli esempi e i test serve un clone di <span class="mono">github.com/agiofit/agiofit</span>.</span>
+    <span class="en">The reference implementation is pure Python, zero dependencies. To compare two files of your own, installing it from PyPI is enough; the examples and the tests need a clone of <span class="mono">github.com/agiofit/agiofit</span>.</span><span class="fr">L’implémentation de référence est du Python pur, sans dépendances. Pour comparer deux fichiers à vous, il suffit de l’installer depuis PyPI ; les exemples et les tests demandent un clone de <span class="mono">github.com/agiofit/agiofit</span>.</span>
   </p>
   <div class="terminal">
     <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-    <pre><span class="cmt"><span class="it"># installazione e verifica (<!-- ref:tests -->121<!-- /ref:tests --> test, devono passare tutti)</span><span class="en"># install and verify (<!-- ref:tests -->121<!-- /ref:tests --> tests, all must pass)</span><span class="fr"># installation et vérification (<!-- ref:tests -->121<!-- /ref:tests --> tests, tous doivent passer)</span></span>
+    <pre><span class="cmt"><span class="it"># confrontare due file tuoi</span><span class="en"># compare two files of your own</span><span class="fr"># comparer deux fichiers à vous</span></span>
+<span class="prompt">$</span> pip install agiofit
+<span class="prompt">$</span> python -m agiofit.cli fit-profile.json &lt;garment&gt;.cut-profile.json explained
+
+<span class="cmt"><span class="it"># da un clone del repository: installazione e verifica (<!-- ref:tests -->121<!-- /ref:tests --> test, devono passare tutti)</span><span class="en"># from a clone of the repository: install and verify (<!-- ref:tests -->121<!-- /ref:tests --> tests, all must pass)</span><span class="fr"># depuis un clone du dépôt : installation et vérification (<!-- ref:tests -->121<!-- /ref:tests --> tests, tous doivent passer)</span></span>
 <span class="prompt">$</span> cd agiofit/reference
 <span class="prompt">$</span> pip install -e ".[dev]"
 <span class="prompt">$</span> pytest
