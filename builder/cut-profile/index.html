@@ -163,9 +163,13 @@ h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-siz
 label{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;font-weight:500;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink-70)}
 .note{font-size:13.5px;color:var(--ink-70);margin:0}
-input,select{width:100%;padding:10px 12px;font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:15px;
-  border:1px solid #C9C3B4;border-radius:8px;background:#FDFCF8;color:var(--ink)}
-input::placeholder{color:#8A93A1}
+input,select{width:100%;padding:10px 12px;font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:16px; /* below 16px Safari on iOS zooms in at every field */
+  border:1px solid #857F70;border-radius:8px;background:#FDFCF8;color:var(--ink)}
+input::placeholder{color:#667080}
+[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+/* a field reached from the keyboard stops below the site bar, not behind it */
+.page :is(a,button,input,select,summary){scroll-margin-top:80px}
+@media(max-width:840px){.page :is(a,button,input,select,summary){scroll-margin-top:112px}}
 input:focus,select:focus{border-color:var(--ink);background:#fff}
 input:disabled,select:disabled{background:rgba(30,36,48,.04);color:#8A93A1}
 input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-align:right}
@@ -188,10 +192,12 @@ input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-al
 /* the number of the measurement, the same as in the drawing */
 .pom .key .no{display:flex;align-items:center;justify-content:center;width:18px;height:18px;
   border-radius:50%;background:var(--accent-ink);color:var(--surface);font-size:10.5px;font-weight:500}
-.pom .key label{font:inherit;letter-spacing:normal;text-transform:none;color:var(--ink)}
+.pom .key label{font:600 16px/1.3 'Source Sans 3','Source Sans 3 Fallback',sans-serif;letter-spacing:normal;text-transform:none;color:var(--ink)}
+/* the name of the measurement in the file */
+.pom .key .code{grid-column:2;font:inherit;font-size:11.5px;color:var(--ink-70)}
 .pom .key .tag{grid-column:1/-1;justify-self:start;margin-top:7px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11px;
   letter-spacing:.06em;background:var(--tape);color:var(--tape-text);
-  border-radius:4px;padding:1px 8px;width:max-content;text-transform:none}
+  border-radius:4px;padding:1px 8px;max-width:172px;text-transform:none}
 .pom .how{font-size:14.5px;color:var(--ink-70);line-height:1.5;padding:8px 22px 0 0;max-width:56ch}
 .pom .how em{font-style:normal;color:var(--ink)}
 .pom .val{display:flex;align-items:center;gap:8px;align-self:center}
@@ -205,7 +211,7 @@ input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-al
 .sizeblock .translation-note{margin:0;padding:14px 20px;border-top:1px solid var(--rule);
   font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11.5px;color:var(--ink-70)}
 @media(max-width:720px){.pom{grid-template-columns:1fr;gap:8px}.pom .key{padding-top:0}
-  .pom .how{padding:0}.pom .val{align-self:start}.pom .key .tag{grid-column:1/-1;margin-top:6px}}
+  .pom .how{padding:0}.pom .val{align-self:start}.pom .key .tag{grid-column:1/-1;margin-top:6px;max-width:none}}
 
 /* step 3: the sizes beside the drawing of where the tape goes */
 .measure{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px}
@@ -243,6 +249,12 @@ input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-al
 .drawing .val{fill:var(--ink);font:500 12.5px 'IBM Plex Mono','IBM Plex Mono Fallback',monospace}
 .drawing .val .unit{fill:var(--ink-70);font-weight:400}
 .drawing .m.dimmed{opacity:.16}
+/* on a phone the drawing is about half its size: its labels grow around their number, whose
+   place paintTape() writes in --at */
+.drawing{overflow:visible}
+@media(max-width:640px){.drawing :is(.label-bg,.badge,.badge-n,.val){transform:scale(var(--grow,1.6));transform-origin:var(--at)}}
+/* the trousers have their labels close together */
+.drawing[data-category~="trousers"]{--grow:1.25}
 .tapeguide .label-bg.off{fill:var(--surface)}
 
 details.advanced{margin-top:28px;border:1px dashed #C9C3B4;border-radius:var(--radius);
@@ -297,6 +309,12 @@ button{cursor:pointer}
 /* the tick is decoration: the second declaration hides it from screen readers where supported */
 .ok::before{content:"\2713";content:"\2713" / "";margin-right:8px}
 .bad{background:#FBF0EF;border-color:#E6C9C6;color:var(--danger)}
+.bad .linkbtn{color:inherit}
+:is(.ok,.bad) li .linkbtn{text-align:left;vertical-align:top}
+.ok ul{margin:6px 0 0;padding-left:20px;color:var(--ink)}
+.ok p{margin:10px 0 0;color:var(--ink)}
+#again{margin-top:22px;max-width:60ch}
+#again p{margin:0 0 12px}
 .bad ul{margin:9px 0 0;padding-left:20px}
 .bad li{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px}
 /* the JSON is only shown under a valid message */
@@ -331,9 +349,9 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
     <a class="sitenav-link" href="/#schemas">Schemas</a>
     <!-- build.py writes the three links of each page; these are the English page's -->
     <div class="sitenav-lang" role="group" aria-label="Language / Lingua / Langue">
-      <a href="/builder/cut-profile/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
-      <a href="/it/builder/cut-profile/" hreflang="it" lang="it" aria-label="Italiano">IT</a>
-      <a href="/fr/builder/cut-profile/" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+      <a href="/builder/cut-profile/" hreflang="en" lang="en" aria-label="EN, English" aria-current="true">EN</a>
+      <a href="/it/builder/cut-profile/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
+      <a href="/fr/builder/cut-profile/" hreflang="fr" lang="fr" aria-label="FR, Français">FR</a>
     </div>
     <span class="sitenav-ver">v0.2 draft</span>
     <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
@@ -348,6 +366,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
     <a href="/builder/cut-profile/" aria-current="page">Cut Profile</a>
     <a href="/builder/fit-profile/">Fit Profile</a>
   </nav>
+  <main>
   <div class="head">
     <div class="intro">
       <h1>Cut Profile builder</h1>
@@ -389,7 +408,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
         <div class="field">
           <label for="size_system" id="l-size-system">Size system</label>
           <select id="size_system" aria-describedby="n-size-system"><option value="">Choose…</option></select>
-          <p class="note" id="n-size-system">Use the size printed on its own, such as XL or 41. Many labels add a grid of conversions (I 46, F 42, D 40…): leave the grid, and choose the system of the size you used.</p>
+          <p class="note" id="n-size-system">Use the size printed on its own, such as XL or 41. Many labels add a grid of conversions (I 46, F 42, D 40…): leave the grid, and choose the system of the size you used. If there is only a number, such as 41, choose the country of the brand; if you do not know it, EU.</p>
         </div>
         <div class="field">
           <label for="brand" id="l-brand">Brand</label>
@@ -402,16 +421,18 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           <input id="composition" autocomplete="off" placeholder="97% cotton, 3% elastane">
           <p class="note" id="n-composition">Copy the care label as it is written.</p>
         </div>
-        <!-- The values are the stretch_class of the schema, which build.py checks; "I don't know"
-             writes nothing, and the reader then judges the garment as if it did not stretch. -->
+        <!-- The values are the stretch_class of the schema, which build.py checks. "I don't know"
+             writes nothing, and the reader then judges the garment as if it did not stretch;
+             it is an answer all the same, so the menu starts on "Choose…" and asks for one. -->
         <div class="field">
           <label for="stretch_class" id="l-stretch">Does the fabric stretch?</label>
           <select id="stretch_class" aria-describedby="n-stretch">
+            <option value="" selected>Choose…</option>
             <option value="none">No</option>
             <option value="low">A little</option>
             <option value="medium">Clearly, and it springs back</option>
             <option value="high">A lot</option>
-            <option value="" selected>I don't know</option>
+            <option value="unknown">I don't know</option>
           </select>
           <p class="note" id="n-stretch">Pull the fabric gently across. If it gives and springs back, it stretches. Most T-shirts are “clearly”; a shirt or jeans with a few percent of elastane on the label is usually “a little”.</p>
         </div>
@@ -454,37 +475,37 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
             <button class="drop" type="button" hidden>Remove this size</button>
           </div>
           <p class="warn size-warn" hidden>That does not look like a size of the system chosen above. If the label prints one size and a grid of conversions, use the size on its own and choose its system.</p>
-          <!-- "cannot be altered" marks the critical zones of the category, as the reference
+          <!-- "key measurement" marks the critical zones of the category, as the reference
                implementation has them: for shirts, shoulders and neck. They are deliberately
                NOT written into the file: critical_zones overrides a consumer's own defaults, and
                someone who measured a garment has not decided to override anything. -->
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-1-neck_circumference">neck_circumference</label><span class="tag">cannot be altered</span></div>
+            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-1-neck_circumference">Collar</label><code class="code">neck_circumference</code><span class="tag">key measurement</span></div>
             <div class="how" id="how-1-neck_circumference">Unlike the rest of the garment, the collar is measured unfastened. Open it out flat and measure along the middle of the collar band, the stand sewn to the neckline and not the fold-over collar, from the centre of the button to the centre of the buttonhole, or between the centres of the two halves of a snap. This is the whole circumference, not half of it, despite the garment being flat.<em> Leave this one out and every answer about this garment will count for less, and say so.</em></div>
             <div class="val"><input id="m-1-neck_circumference" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="neck_circumference" aria-describedby="how-1-neck_circumference"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-1-shoulder_width">shoulder_width</label><span class="tag">cannot be altered</span></div>
+            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-1-shoulder_width">Shoulders</label><code class="code">shoulder_width</code><span class="tag">key measurement</span></div>
             <div class="how" id="how-1-shoulder_width">From shoulder seam to shoulder seam across the back. A raglan or kimono garment has no shoulder seams and should leave this out rather than estimate.<em> Leave this one out and every answer about this garment will count for less, and say so.</em></div>
             <div class="val"><input id="m-1-shoulder_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="shoulder_width" aria-describedby="how-1-shoulder_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-1-chest_width">chest_width</label></div>
-            <div class="how" id="how-1-chest_width">Across, from armhole seam to armhole seam, about 2 cm below the armhole.</div>
+            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-1-chest_width">Chest</label><code class="code">chest_width</code></div>
+            <div class="how" id="how-1-chest_width">Across, from armhole seam to armhole seam, about 2 cm below the armhole. <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-1-chest_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="chest_width" aria-describedby="how-1-chest_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-1-waist_width">waist_width</label></div>
-            <div class="how" id="how-1-waist_width">On a shirt or a top, across at the narrowest point; where the garment does not narrow, halfway between armhole and hem.</div>
+            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-1-waist_width">Waist</label><code class="code">waist_width</code></div>
+            <div class="how" id="how-1-waist_width">On a shirt or a top, across at the narrowest point; where the garment does not narrow, halfway between armhole and hem. <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-1-waist_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="waist_width" aria-describedby="how-1-waist_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-1-sleeve_length">sleeve_length</label></div>
-            <div class="how" id="how-1-sleeve_length">From the shoulder seam to the edge of the cuff, or of the hem on a sleeve without one, following the sleeve. On a raglan, from the base of the collar, which should be said in a note.<em> Leave it out on a short-sleeved shirt: it would be compared with the length of an arm.</em></div>
+            <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-1-sleeve_length">Sleeve</label><code class="code">sleeve_length</code></div>
+            <div class="how" id="how-1-sleeve_length">From the shoulder seam to the edge of the cuff, or of the hem on a sleeve without one, following the sleeve. On a raglan or kimono sleeve, or one set into a dropped shoulder, this should be left out. Measured from where it starts, it would be compared with an arm measured from the tip of the shoulder, and judged wrong by the difference.<em> Leave it out on a short-sleeved shirt: it would be compared with the length of an arm.</em></div>
             <div class="val"><input id="m-1-sleeve_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="sleeve_length" aria-describedby="how-1-sleeve_length"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
@@ -507,26 +528,26 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           </div>
           <p class="warn size-warn" hidden>That does not look like a size of the system chosen above. If the label prints one size and a grid of conversions, use the size on its own and choose its system.</p>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-tops-chest_width">chest_width</label><span class="tag">cannot be altered</span></div>
-            <div class="how" id="how-tops-chest_width">Across, from armhole seam to armhole seam, about 2 cm below the armhole.<em> Leave this one out and every answer about this garment will count for less, and say so.</em></div>
+            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-tops-chest_width">Chest</label><code class="code">chest_width</code><span class="tag">key measurement</span></div>
+            <div class="how" id="how-tops-chest_width">Across, from armhole seam to armhole seam, about 2 cm below the armhole.<em> Leave this one out and every answer about this garment will count for less, and say so.</em> <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-tops-chest_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="chest_width" aria-describedby="how-tops-chest_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-tops-shoulder_width">shoulder_width</label></div>
+            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-tops-shoulder_width">Shoulders</label><code class="code">shoulder_width</code></div>
             <div class="how" id="how-tops-shoulder_width">From shoulder seam to shoulder seam across the back. A raglan or kimono garment has no shoulder seams and should leave this out rather than estimate.</div>
             <div class="val"><input id="m-tops-shoulder_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="shoulder_width" aria-describedby="how-tops-shoulder_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-tops-waist_width">waist_width</label></div>
-            <div class="how" id="how-tops-waist_width">On a shirt or a top, across at the narrowest point; where the garment does not narrow, halfway between armhole and hem.</div>
+            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-tops-waist_width">Waist</label><code class="code">waist_width</code></div>
+            <div class="how" id="how-tops-waist_width">On a shirt or a top, across at the narrowest point; where the garment does not narrow, halfway between armhole and hem. <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-tops-waist_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="waist_width" aria-describedby="how-tops-waist_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-tops-hip_width">hip_width</label></div>
-            <div class="how" id="how-tops-hip_width">On upper garments, across at the hem.</div>
+            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-tops-hip_width">Hips</label><code class="code">hip_width</code></div>
+            <div class="how" id="how-tops-hip_width">On upper garments, across at the hem. <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-tops-hip_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="hip_width" aria-describedby="how-tops-hip_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
@@ -543,25 +564,25 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           </div>
           <p class="warn size-warn" hidden>That does not look like a size of the system chosen above. If the label prints one size and a grid of conversions, use the size on its own and choose its system.</p>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-knitwear-chest_width">chest_width</label><span class="tag">cannot be altered</span></div>
-            <div class="how" id="how-knitwear-chest_width">Across, from armhole seam to armhole seam, about 2 cm below the armhole.<em> Leave this one out and every answer about this garment will count for less, and say so.</em></div>
+            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-knitwear-chest_width">Chest</label><code class="code">chest_width</code><span class="tag">key measurement</span></div>
+            <div class="how" id="how-knitwear-chest_width">Across, from armhole seam to armhole seam, about 2 cm below the armhole.<em> Leave this one out and every answer about this garment will count for less, and say so.</em> <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-knitwear-chest_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="chest_width" aria-describedby="how-knitwear-chest_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-knitwear-waist_width">waist_width</label></div>
-            <div class="how" id="how-knitwear-waist_width">On a shirt or a top, across at the narrowest point; where the garment does not narrow, halfway between armhole and hem.</div>
+            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-knitwear-waist_width">Waist</label><code class="code">waist_width</code></div>
+            <div class="how" id="how-knitwear-waist_width">On a shirt or a top, across at the narrowest point; where the garment does not narrow, halfway between armhole and hem. <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-knitwear-waist_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="waist_width" aria-describedby="how-knitwear-waist_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-knitwear-shoulder_width">shoulder_width</label></div>
+            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-knitwear-shoulder_width">Shoulders</label><code class="code">shoulder_width</code></div>
             <div class="how" id="how-knitwear-shoulder_width">From shoulder seam to shoulder seam across the back. A raglan or kimono garment has no shoulder seams and should leave this out rather than estimate. So should a garment whose shoulder seam is dropped down the arm: there the seam is not where the shoulder ends, and the number would describe the seam rather than the fit.</div>
             <div class="val"><input id="m-knitwear-shoulder_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="shoulder_width" aria-describedby="how-knitwear-shoulder_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-knitwear-sleeve_length">sleeve_length</label></div>
+            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-knitwear-sleeve_length">Sleeve</label><code class="code">sleeve_length</code></div>
             <div class="how" id="how-knitwear-sleeve_length">From the shoulder seam to the edge of the cuff, or of the hem on a sleeve without one, following the sleeve. On a raglan or kimono sleeve, or one set into a dropped shoulder, this should be left out. Measured from where it starts, it would be compared with an arm measured from the tip of the shoulder, and judged wrong by the difference.</div>
             <div class="val"><input id="m-knitwear-sleeve_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="sleeve_length" aria-describedby="how-knitwear-sleeve_length"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
@@ -579,38 +600,38 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           </div>
           <p class="warn size-warn" hidden>That does not look like a size of the system chosen above. If the label prints one size and a grid of conversions, use the size on its own and choose its system.</p>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-trousers-waist_width">waist_width</label><span class="tag">cannot be altered</span></div>
-            <div class="how" id="how-trousers-waist_width">On trousers and skirts, across the top of the waistband, fastened.<em> Leave this one out and every answer about this garment will count for less, and say so.</em></div>
+            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-trousers-waist_width">Waist</label><code class="code">waist_width</code><span class="tag">key measurement</span></div>
+            <div class="how" id="how-trousers-waist_width">On trousers and skirts, across the top of the waistband, fastened.<em> Leave this one out and every answer about this garment will count for less, and say so.</em> <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-trousers-waist_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="waist_width" aria-describedby="how-trousers-waist_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-trousers-hip_width">hip_width</label><span class="tag">cannot be altered</span></div>
-            <div class="how" id="how-trousers-hip_width">On trousers and skirts, across at 20 cm below the waistband.<em> Leave this one out and every answer about this garment will count for less, and say so.</em></div>
+            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-trousers-hip_width">Hips</label><code class="code">hip_width</code><span class="tag">key measurement</span></div>
+            <div class="how" id="how-trousers-hip_width">On trousers and skirts, across at 20 cm below the waistband.<em> Leave this one out and every answer about this garment will count for less, and say so.</em> <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-trousers-hip_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="hip_width" aria-describedby="how-trousers-hip_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-trousers-thigh_width">thigh_width</label></div>
-            <div class="how" id="how-trousers-thigh_width">Trousers folded with the legs together, across from the crotch point, perpendicular to the leg fold.</div>
+            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-trousers-thigh_width">Thigh</label><code class="code">thigh_width</code></div>
+            <div class="how" id="how-trousers-thigh_width">Trousers folded with the legs together, across from the crotch point, perpendicular to the leg fold. <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-trousers-thigh_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="thigh_width" aria-describedby="how-trousers-thigh_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-trousers-inseam">inseam</label></div>
+            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-trousers-inseam">Inseam</label><code class="code">inseam</code></div>
             <div class="how" id="how-trousers-inseam">Along the inner seam, from where the crotch seams meet to the bottom of the leg.</div>
             <div class="val"><input id="m-trousers-inseam" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="inseam" aria-describedby="how-trousers-inseam"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-trousers-front_rise">front_rise</label></div>
+            <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-trousers-front_rise">Front rise</label><code class="code">front_rise</code></div>
             <div class="how" id="how-trousers-front_rise">Along the front, from the crotch seam to the top of the waistband.</div>
             <div class="val"><input id="m-trousers-front_rise" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="front_rise" aria-describedby="how-trousers-front_rise"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
           <div class="pom">
-            <div class="key"><span class="no" aria-hidden="true">6</span><label for="m-trousers-hem_width">hem_width</label></div>
-            <div class="how" id="how-trousers-hem_width">Across the opening at the bottom of a leg or skirt.</div>
+            <div class="key"><span class="no" aria-hidden="true">6</span><label for="m-trousers-hem_width">Leg opening</label><code class="code">hem_width</code></div>
+            <div class="how" id="how-trousers-hem_width">Across the opening at the bottom of a leg or skirt. <em> Write what the tape reads, without doubling it.</em></div>
             <div class="val"><input id="m-trousers-hem_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="hem_width" aria-describedby="how-trousers-hem_width"><span class="u">cm</span></div>
             <p class="warn" hidden>That looks unusual for this kind of garment. Check the tape and the units — the file will still be made if it is right.</p>
           </div>
@@ -1016,10 +1037,16 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
         <button class="btn" id="build" type="button">Check and show the file</button>
         <button class="btn ghost" id="download" type="button" disabled>Download</button>
       </div>
-      <div id="result"></div>
-      <pre id="out" hidden></pre>
+      <div id="again" hidden>
+        <p>The file is downloaded. To measure another garment, start from an empty form: the numbers of this one would stay in it.</p>
+        <button class="btn" id="another" type="button">Measure another garment</button>
+      </div>
+      <div id="result" role="status"></div>
+      <pre id="out" tabindex="0" role="region" aria-label="The file" hidden></pre>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <p id="t-foot-1">The file is yours. Publish it where you like, send it to whoever you like, or keep it. Nothing is uploaded here and no Cut Profile is stored on agiofit.org.</p>
@@ -1046,7 +1073,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
 const PAGE_LANG = document.documentElement.lang;
 
 /* The words the script writes into the page before any action: the names of the
-   categories, the example of brand_specific, and the line above the drawing. */
+   categories and of the size systems that are not a country, the example of brand_specific, and the line above the drawing. */
 const WORDS_BY_LANG = {
   en: {
     shirts: "Shirt",
@@ -1055,6 +1082,7 @@ const WORDS_BY_LANG = {
     trousers: "Trousers",
     jeans: "Jeans",
     brandSpecific: "whatever the brand prints",
+    sizeSystems: { alpha: "Letters", brand_specific: "The brand’s own", numeric_waist_inseam: "Waist and inseam" },
     tapeSize: (label, count, total) => "size " + label + " · " + count + " of " + total
   },
   it: {
@@ -1064,6 +1092,7 @@ const WORDS_BY_LANG = {
     trousers: "Pantaloni",
     jeans: "Jeans",
     brandSpecific: "quello che stampa il marchio",
+    sizeSystems: { alpha: "Lettere", brand_specific: "Solo del marchio", numeric_waist_inseam: "Vita e interno gamba" },
     tapeSize: (label, count, total) => "taglia " + label + " · " + count + " di " + total
   },
   fr: {
@@ -1073,6 +1102,7 @@ const WORDS_BY_LANG = {
     trousers: "Pantalon",
     jeans: "Jean",
     brandSpecific: "ce qu’imprime la marque",
+    sizeSystems: { alpha: "Lettres", brand_specific: "Propre à la marque", numeric_waist_inseam: "Taille et entrejambe" },
     tapeSize: (label, count, total) => "taille " + label + " · " + count + " sur " + total
   }
 };
@@ -1167,7 +1197,15 @@ const CATEGORIES = {
    English one.                                                             */
 const UI_BY_LANG = {
   en: {
-    valid: "Valid against cut-profile.schema.json v0.2.",
+    valid: "The file is ready: download it. It is valid against cut-profile.schema.json v0.2.",
+    toCheck: "Before you download it, check:",
+    notMeasured: (size, names) => size + ", not measured: " + names.join(", ") + ".",
+    looksDoubled: (half) => "That looks like the whole way round. Write what the tape reads across the flat garment, without doubling it: here about " + half + ". If it is right, the file will still be made.",
+    looksHalved: "That looks like half the way round. The collar is measured open, its whole length. If it is right, the file will still be made.",
+    chooseStretch: "Say whether the fabric stretches. “I don't know” is an answer too.",
+    sameLabel: (label) => "Two sizes have the same label, " + label + ". Each size needs its own.",
+    downloaded: "The file is downloaded. Measuring another garment?",
+    startEmpty: "Start from an empty form",
     invalid: "Not valid yet:",
     needOne: "Fill in at least one measurement.",
     needSize: "Every size needs a label.",
@@ -1218,7 +1256,15 @@ const UI_BY_LANG = {
     draftCleared: "The form is empty and the draft is gone."
   },
   it: {
-    valid: "Valido secondo cut-profile.schema.json v0.2.",
+    valid: "Il file è pronto: scaricalo. È valido secondo cut-profile.schema.json v0.2.",
+    toCheck: "Prima di scaricarlo, controlla:",
+    notMeasured: (size, names) => size + ", senza misura: " + names.join(", ") + ".",
+    looksDoubled: (half) => "Sembra il giro intero. Scrivi quello che leggi sul metro con il capo steso, senza raddoppiarlo: qui circa " + half + ". Se è corretto, il file viene creato comunque.",
+    looksHalved: "Sembra metà del giro. Il collo si misura aperto, per tutta la sua lunghezza. Se è corretto, il file viene creato comunque.",
+    chooseStretch: "Rispondi se il tessuto è elastico. Anche «Non lo so» è una risposta.",
+    sameLabel: (label) => "Due taglie hanno la stessa etichetta, " + label + ". Ogni taglia deve avere la sua.",
+    downloaded: "Il file è scaricato. Misuri un altro capo?",
+    startEmpty: "Parti da un modulo vuoto",
     invalid: "Non ancora valido:",
     needOne: "Compila almeno una misura.",
     needSize: "Ogni taglia ha bisogno della sua etichetta.",
@@ -1269,7 +1315,15 @@ const UI_BY_LANG = {
     draftCleared: "Il modulo è vuoto e la bozza non c’è più."
   },
   fr: {
-    valid: "Valide selon cut-profile.schema.json v0.2.",
+    valid: "Le fichier est prêt : téléchargez-le. Il est valide selon cut-profile.schema.json v0.2.",
+    toCheck: "Avant de le télécharger, vérifiez :",
+    notMeasured: (size, names) => size + ", sans mesure : " + names.join(", ") + ".",
+    looksDoubled: (half) => "Cela ressemble au tour complet. Écrivez ce que vous lisez sur le mètre, vêtement à plat, sans le doubler : ici environ " + half + ". Si c’est juste, le fichier sera quand même créé.",
+    looksHalved: "Cela ressemble à la moitié du tour. Le col se mesure ouvert, sur toute sa longueur. Si c’est juste, le fichier sera quand même créé.",
+    chooseStretch: "Indiquez si le tissu est extensible. « Je ne sais pas » est aussi une réponse.",
+    sameLabel: (label) => "Deux tailles ont la même étiquette, " + label + ". Chaque taille doit avoir la sienne.",
+    downloaded: "Le fichier est téléchargé. Vous mesurez un autre vêtement ?",
+    startEmpty: "Partir d’un formulaire vide",
     invalid: "Pas encore valide :",
     needOne: "Remplissez au moins une mesure.",
     needSize: "Chaque taille a besoin de son étiquette.",
@@ -1365,7 +1419,7 @@ function paintCategory() {
   const sel = $("size_system");
   /* the first option, "Choose…", is written in the HTML and stays */
   sel.length = 1;
-  for (const s of c.size_systems) sel.append(new Option(s + " · " + c.size_examples[s], s));
+  for (const s of c.size_systems) sel.append(new Option((WORDS.sizeSystems[s] || s) + " · " + c.size_examples[s], s));
   sel.selectedIndex = 0;
   if (!keepsSizes(key)) {
     $("sizes").replaceChildren(blankSize(FIRST_SIZES[key]));
@@ -1493,6 +1547,8 @@ function paintTape() {
     /* the label's background grows with its text */
     const text = g.querySelector(".val");
     const bg = g.querySelector(".label-bg");
+    const badge = g.querySelector(".badge");
+    g.style.setProperty("--at", badge.getAttribute("cx") + "px " + badge.getAttribute("cy") + "px");
     const x = parseFloat(text.getAttribute("x")) - parseFloat(bg.getAttribute("x"));
     bg.setAttribute("width", (x + text.getComputedTextLength() + 8).toFixed(1));
     g.classList.toggle("dimmed", active !== null && g.dataset.key !== active);
@@ -1504,16 +1560,59 @@ function paintTape() {
 
 /* A hint, never a block. The garment may genuinely be unusual; the tape may be in the
    other unit. Saying so is useful, refusing to write the file is not. */
-function plausible(range, input) {
+function inCm(input) {
   const v = num(input);
-  if (v === null || !range) return true;
-  const cm = $("unit").value === "in" ? v * 2.54 : v;
-  return cm >= range[0] && cm <= range[1];
+  return v !== null && $("unit").value === "in" ? v * 2.54 : v;
 }
 
+function within(range, cm) {
+  return cm !== null && cm >= range[0] && cm <= range[1];
+}
+
+/* The mistake the ranges alone do not catch: a half circumference written as the whole
+   way round. On a small size the double is still a plausible number, so it is also
+   compared with a measurement nobody doubles: more than this many times that one, and
+   the half would be plausible, it looks doubled. */
+const HALVES = ["chest_width", "waist_width", "hip_width", "thigh_width", "hem_width"];
+const DOUBLED_ABOVE = {
+  chest_width: { shoulder_width: 1.7, neck_circumference: 1.9 },
+  waist_width: { shoulder_width: 1.7, neck_circumference: 1.9, thigh_width: 2.2 },
+  hip_width:   { shoulder_width: 1.7, thigh_width: 2.4 }
+};
+
+/* What is odd about a measurement, in words, or null. */
+function oddity(input) {
+  const ranges = CATEGORIES[$("category").value].plausible_cm;
+  const key = input.dataset.key;
+  const range = ranges[key];
+  const cm = inCm(input);
+  if (cm === null || !range) return null;
+  if (HALVES.includes(key) && within(range, cm / 2)) {
+    const block = input.closest(".sizeblock");
+    const above = Object.entries(DOUBLED_ABOVE[key] || {}).some(([other, times]) => {
+      const el = block.querySelector('.measure-value[data-key="' + other + '"]');
+      const o = el ? inCm(el) : null;
+      return within(ranges[other] || [0, 0], o) && cm > o * times;
+    });
+    if (cm > range[1] || above) {
+      return UI.looksDoubled((num(input) / 2).toLocaleString(PAGE_LANG, { maximumFractionDigits: 1 }));
+    }
+  }
+  if (key === "neck_circumference" && cm < range[0] && within(range, cm * 2)) return UI.looksHalved;
+  return within(range, cm) ? null : UNUSUAL;
+}
+
+/* The hint as the HTML writes it, the same under every measurement. */
+const UNUSUAL = document.querySelector(".pom .warn").textContent;
+
 function warnIfImplausible(input) {
-  const range = CATEGORIES[$("category").value].plausible_cm[input.dataset.key];
-  input.closest(".pom").querySelector(".warn").hidden = plausible(range, input);
+  const pom = input.closest(".pom");
+  const warn = pom.querySelector(".warn");
+  const text = oddity(input);
+  warn.hidden = text === null;
+  warn.textContent = text || UNUSUAL;
+  warn.id = "warn-" + input.id;
+  input.setAttribute("aria-describedby", pom.querySelector(".how").id + (text ? " " + warn.id : ""));
 }
 
 /* The conditional section belongs to a population, and the document already says which one:
@@ -1538,11 +1637,12 @@ function filled(el) {
   return (el.value || "").trim() !== "";
 }
 
+/* Digits and one decimal point or comma, with the form's unit after them if it was written.
+   Anything else is not a number: Number() alone would take "0x3A" and "5e1". */
 function num(el) {
-  const raw = (el.value || "").trim().replace(",", ".");
-  if (raw === "") return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  const unit = $("unit").value === "in" ? /\s*(in|")$/i : /\s*cm$/i;
+  const raw = (el.value || "").trim().replace(unit, "").replace(",", ".");
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(raw) ? Number(raw) : null;
 }
 
 /* A file opened here keeps its id, so whatever points at it still finds it once
@@ -1567,7 +1667,8 @@ function collect() {
   doc.size_system = $("size_system").value;
   doc.measurement_method = "flat_laid";
   const fabric = {};
-  if ($("stretch_class").value) fabric.stretch_class = $("stretch_class").value;
+  const stretch = $("stretch_class").value;
+  if (stretch && stretch !== "unknown") fabric.stretch_class = stretch;
   if (comp) fabric.composition = comp;
   if (Object.keys(fabric).length) doc.fabric = fabric;
   doc.sizes = [];
@@ -1611,15 +1712,33 @@ function collect() {
   return doc;
 }
 
+/* A problem is a line of text and, where there is one, the field to go to. */
+function problem(text, field) {
+  return { text, field };
+}
+
+/* What a measurement is called on the page. A name the form does not have stays as it is. */
+function nameOf(key, category) {
+  const first = Object.hasOwn(FIRST_SIZES, category) ? FIRST_SIZES[category] : null;
+  const input = first && [...first.querySelectorAll(".measure-value")].find(i => i.dataset.key === key);
+  return input ? input.closest(".pom").querySelector(".key label").textContent : key;
+}
+
 function localProblems(doc) {
   const out = [];
-  if (!doc.size_system) out.push(UI.chooseSystem);
-  if (!doc.sizes.length) out.push(UI.needOne);
-  for (const s of doc.sizes) {
-    if (!s.size_label) { out.push(UI.needSize); break; }
-  }
-  if (doc.sizes.length && ![...$("sizes").querySelectorAll(".measure-value")].some(filled)) {
-    out.push(UI.needOne);
+  if (!doc.size_system) out.push(problem(UI.chooseSystem, $("size_system")));
+  if (!$("stretch_class").value) out.push(problem(UI.chooseStretch, $("stretch_class")));
+  const labels = [...$("sizes").querySelectorAll(".size-label")];
+  const measures = [...$("sizes").querySelectorAll(".measure-value")];
+  if (!measures.some(filled)) out.push(problem(UI.needOne, measures[0]));
+  const unnamed = labels.find(l => !filled(l)
+    && [...l.closest(".sizeblock").querySelectorAll(".measure-value")].some(filled));
+  if (unnamed) out.push(problem(UI.needSize, unnamed));
+  const seen = new Set();
+  for (const l of labels.filter(filled)) {
+    const text = l.value.trim();
+    if (seen.has(text.toLowerCase())) out.push(problem(UI.sameLabel(text), l));
+    seen.add(text.toLowerCase());
   }
   return out;
 }
@@ -1638,10 +1757,11 @@ function fieldProblems() {
     for (const input of block.querySelectorAll(".measure-value")) {
       if (!filled(input)) continue;
       const v = num(input);
-      if (v === null) out.push(UI.notNumber(size, input.dataset.key, input.value.trim()));
-      else if (v <= 0) out.push(UI.notPositive(size, input.dataset.key));
+      const name = nameOf(input.dataset.key, $("category").value);
+      if (v === null) out.push(problem(UI.notNumber(size, name, input.value.trim()), input));
+      else if (v <= 0) out.push(problem(UI.notPositive(size, name), input));
     }
-    if (label && !written[i] && written.some(Boolean)) out.push(UI.sizeEmpty(size));
+    if (label && !written[i] && written.some(Boolean)) out.push(problem(UI.sizeEmpty(size), block.querySelector(".measure-value")));
   });
 
   if (!CAN_DECLARE_INTENT.includes($("published_by").value)) return out;
@@ -1649,20 +1769,41 @@ function fieldProblems() {
   const tol = $("production_tolerance");
   if (filled(tol)) {
     const v = num(tol);
-    if (v === null) out.push(UI.tolNotNumber(tol.value.trim()));
-    else if (v < 0) out.push(UI.tolNegative);
+    if (v === null) out.push(problem(UI.tolNotNumber(tol.value.trim()), tol));
+    else if (v < 0) out.push(problem(UI.tolNegative, tol));
   }
 
   for (const lo of easeMins($("category").value)) {
     const zone = lo.dataset.zone;
     const hi = $("ease").querySelector('.ease-max[data-zone="' + zone + '"]');
     if (!filled(lo) && !filled(hi)) continue;
-    if (filled(lo) !== filled(hi)) out.push(UI.easeHalf(zone));
+    if (filled(lo) !== filled(hi)) out.push(problem(UI.easeHalf(zone), filled(lo) ? hi : lo));
     for (const el of [lo, hi]) {
-      if (filled(el) && num(el) === null) out.push(UI.easeNotNumber(zone, el.value.trim()));
+      if (filled(el) && num(el) === null) out.push(problem(UI.easeNotNumber(zone, el.value.trim()), el));
     }
     const a = num(lo), b = num(hi);
-    if (a !== null && b !== null && a > b) out.push(UI.easeOrder(zone));
+    if (a !== null && b !== null && a > b) out.push(problem(UI.easeOrder(zone), lo));
+  }
+  return out;
+}
+
+/* What is worth a look in a file that is valid: the hints shown beside the fields, which on
+   a phone are screens above, and the measurements left out. */
+function remarks() {
+  const out = [];
+  for (const block of $("sizes").querySelectorAll(".sizeblock")) {
+    const inputs = [...block.querySelectorAll(".measure-value")];
+    if (!inputs.some(filled)) continue;
+    const size = UI.atSize(block.querySelector(".size-label").value.trim());
+    const sizeWarn = block.querySelector(".size-warn");
+    if (!sizeWarn.hidden) out.push(problem(size + ": " + sizeWarn.textContent, block.querySelector(".size-label")));
+    const name = (input) => nameOf(input.dataset.key, $("category").value);
+    for (const input of inputs) {
+      const text = oddity(input);
+      if (text) out.push(problem(size + " · " + name(input) + " " + input.value.trim() + ": " + text, input));
+    }
+    const missing = inputs.filter(input => !filled(input));
+    if (missing.length) out.push(problem(UI.notMeasured(size, missing.map(name)), missing[0]));
   }
   return out;
 }
@@ -1690,7 +1831,7 @@ function loadValidator() {
   return ready;
 }
 
-/* Where an objection points, in words: "Size 41 · chest_width" rather than
+/* Where an objection points, in words: "Size 41 · Chest" rather than
    /sizes/0/finished_measurements/chest_width/value. */
 function where(path, doc) {
   const parts = path.split("/").slice(1).map(p => p.replace(/~1/g, "/").replace(/~0/g, "~"));
@@ -1702,6 +1843,7 @@ function where(path, doc) {
     ? size.size_label : String(i + 1);
   const rest = parts.slice(2).filter((p, j) =>
     !(j === 0 && p === "finished_measurements") && !(j === 2 && p === "value"));
+  if (parts[2] === "finished_measurements" && rest.length) rest[0] = nameOf(rest[0], doc && doc.category);
   return [UI.atSize(label)].concat(rest).join(" · ");
 }
 
@@ -1733,34 +1875,58 @@ function explain(errors, doc) {
 
 let current = null;
 
+/* The lines of a list. One that has a field is a button that goes to it. */
+function lineList(items) {
+  const ul = document.createElement("ul");
+  for (const item of items) {
+    const li = document.createElement("li");
+    if (item.field) {
+      li.append(linkButton(item.text, () => {
+        if ($("adv").contains(item.field)) $("adv").open = true;
+        item.field.focus();
+      }));
+    } else {
+      li.textContent = item.text;
+    }
+    ul.append(li);
+  }
+  return ul;
+}
+
+/* The next step is the filled button: check until there is a file, then download it. */
+function paintActions(ready) {
+  $("download").disabled = !ready;
+  $("download").classList.toggle("ghost", !ready);
+  $("build").classList.toggle("ghost", ready);
+}
+
 function show(doc, problems) {
   const box = $("result");
   box.textContent = "";
-  const out = $("out");
+  const d = document.createElement("div");
   if (problems.length) {
-    const d = document.createElement("div");
     d.className = "bad";
     d.textContent = UI.invalid;
-    const ul = document.createElement("ul");
-    for (const p of problems) {
-      const li = document.createElement("li");
-      li.textContent = p;
-      ul.append(li);
-    }
-    d.append(ul);
+    d.append(lineList(problems));
+    for (const p of problems) if (p.field) p.field.setAttribute("aria-invalid", "true");
     box.append(d);
-    out.hidden = true;
-    $("download").disabled = true;
+    $("out").hidden = true;
+    paintActions(false);
     current = null;
     return;
   }
-  const d = document.createElement("div");
   d.className = "ok";
   d.textContent = UI.valid;
+  const notes = remarks();
+  if (notes.length) {
+    const p = document.createElement("p");
+    p.textContent = UI.toCheck;
+    d.append(p, lineList(notes));
+  }
   box.append(d);
-  out.textContent = JSON.stringify(doc, null, 2);
-  out.hidden = false;
-  $("download").disabled = false;
+  $("out").textContent = JSON.stringify(doc, null, 2);
+  $("out").hidden = false;
+  paintActions(true);
   current = doc;
 }
 
@@ -1774,7 +1940,8 @@ function clearResult() {
   checkSeq++;
   $("result").textContent = "";
   $("out").hidden = true;
-  $("download").disabled = true;
+  for (const el of document.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
+  paintActions(false);
   current = null;
   askSave();
 }
@@ -1881,8 +2048,18 @@ function resetForm() {
   $("adv").open = false;
   tapeBlock = blocks[0];
   paintUnit();
+  $("again").hidden = true;
   clearResult();
   keptId = null;
+}
+
+/* The next garment starts from an empty form: what is left of the one before would go into
+   its file without anybody noticing. */
+function startEmpty() {
+  resetForm();
+  dropDraft();
+  openMessage("", UI.draftCleared);
+  $("category").focus();
 }
 
 function fill(doc) {
@@ -1894,7 +2071,7 @@ function fill(doc) {
   paintCategory();
   $("size_system").value = doc.size_system;
   $("composition").value = (doc.fabric && doc.fabric.composition) || "";
-  $("stretch_class").value = (doc.fabric && doc.fabric.stretch_class) || "";
+  $("stretch_class").value = (doc.fabric && doc.fabric.stretch_class) || "unknown";
   $("unit").value = unit;
 
   for (let i = 1; i < doc.sizes.length; i++) addSize();
@@ -2129,7 +2306,10 @@ $("category").addEventListener("change", (e) => {
 $("size_system").addEventListener("change", paintSizeLabels);
 $("unit").addEventListener("change", paintUnit);
 $("sizes").addEventListener("input", (e) => {
-  if (e.target.matches(".measure-value")) warnIfImplausible(e.target);
+  /* one measurement can make another look odd, so the whole size is read again */
+  if (e.target.matches(".measure-value")) {
+    for (const input of e.target.closest(".sizeblock").querySelectorAll(".measure-value")) warnIfImplausible(input);
+  }
   if (e.target.matches(".size-label")) warnIfOtherSystem(e.target);
   paintTape();
 });
@@ -2141,6 +2321,7 @@ $("sizes").addEventListener("focusout", paintTape);
 /* label widths depend on the font: measure again once it has loaded */
 document.fonts.ready.then(paintTape);
 $("add-size").addEventListener("click", addSize);
+$("another").addEventListener("click", startEmpty);
 $("published_by").addEventListener("change", paintAdvanced);
 /* a reload right after the last key must not lose it */
 addEventListener("pagehide", () => { if (draftTimer) saveDraft(); });
@@ -2159,8 +2340,8 @@ $("build").addEventListener("click", () => {
   loadValidator().then(() => {
     if (seq !== checkSeq) return;
     if (validator(doc)) { show(doc, []); return; }
-    show(doc, explain(validator.errors, doc));
-  }).catch(() => { if (seq === checkSeq) show(doc, [UI.schemaFail]); });
+    show(doc, explain(validator.errors, doc).map(text => problem(text)));
+  }).catch(() => { if (seq === checkSeq) show(doc, [problem(UI.schemaFail)]); });
 });
 
 for (const type of ["input", "change"]) {
@@ -2180,6 +2361,8 @@ $("download").addEventListener("click", () => {
   a.click();
   /* from here the copy to keep is the file, which can be opened again */
   dropDraft();
+  $("again").hidden = false;
+  openMessage("ok", UI.downloaded + " ").append(linkButton(UI.startEmpty, startEmpty));
   /* Some browsers start the download later, after asking: keep the address alive. */
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 });

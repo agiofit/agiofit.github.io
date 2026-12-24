@@ -157,9 +157,9 @@ h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-siz
 label{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;font-weight:500;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink-70)}
 .note{font-size:13.5px;color:var(--ink-70);margin:0}
-input,select{width:100%;padding:10px 12px;font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:15px;
-  border:1px solid #C9C3B4;border-radius:8px;background:#FDFCF8;color:var(--ink)}
-input::placeholder{color:#8A93A1}
+input,select{width:100%;padding:10px 12px;font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:16px; /* below 16px Safari on iOS zooms in at every field */
+  border:1px solid #857F70;border-radius:8px;background:#FDFCF8;color:var(--ink)}
+input::placeholder{color:#667080}
 input:focus,select:focus{border-color:var(--ink);background:#fff}
 input:disabled,select:disabled{background:rgba(30,36,48,.04);color:#8A93A1}
 input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-align:right}
@@ -282,16 +282,16 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
 <nav class="sitenav" aria-label="Site">
   <div class="sitenav-inner">
     <a class="sitenav-mark" href="/fr/"><svg width="22" height="22" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</a>
-    <a class="sitenav-link" href="/fr/">Overview</a>
+    <a class="sitenav-link" href="/fr/">Aperçu</a>
     <a class="sitenav-link" href="/fr/guide/">Guide</a>
     <!-- the section this page is in, not the page itself: the Builder link goes to the index -->
     <a class="sitenav-link" aria-current="true" href="/fr/builder/">Builder</a>
-    <a class="sitenav-link" href="/fr/#schemas">Schemas</a>
+    <a class="sitenav-link" href="/fr/#schemas">Schémas</a>
     <!-- build.py writes the three links of each page; these are the English page's -->
     <div class="sitenav-lang" role="group" aria-label="Language / Lingua / Langue">
-      <a href="/builder/fit-profile/" hreflang="en" lang="en" aria-label="English">EN</a>
-      <a href="/it/builder/fit-profile/" hreflang="it" lang="it" aria-label="Italiano">IT</a>
-      <a href="/fr/builder/fit-profile/" hreflang="fr" lang="fr" aria-label="Français" aria-current="true">FR</a>
+      <a href="/builder/fit-profile/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+      <a href="/it/builder/fit-profile/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
+      <a href="/fr/builder/fit-profile/" hreflang="fr" lang="fr" aria-label="FR, Français" aria-current="true">FR</a>
     </div>
     <span class="sitenav-ver">v0.2 draft</span>
     <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>

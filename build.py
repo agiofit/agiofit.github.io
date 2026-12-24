@@ -272,7 +272,7 @@ def lang_links(page: str, lang: str) -> str:
     for l in LANGS:
         current = ' aria-current="true"' if l == lang else ""
         out.append(f'<a href="/{out_path(page, l)}" hreflang="{l}" lang="{l}" '
-                   f'aria-label="{NAMES[l]}"{current}>{l.upper()}</a>')
+                   f'aria-label="{l.upper()}, {NAMES[l]}"{current}>{l.upper()}</a>')
     return "\n      ".join(out)
 
 
@@ -406,7 +406,7 @@ def check_builder() -> tuple:
             problems.append(f'<select id="{sid}"> not found in {name}')
             continue
         if sid in ("cut", "stretch_class"):
-            found = [v for v in found if v != ""]    # "not stated" and "I don't know" write nothing
+            found = [v for v in found if v not in ("", "unknown")]    # these two write nothing
         extra = [v for v in found if v not in allowed]
         missing = [v for v in allowed if v not in found]
         if extra:
