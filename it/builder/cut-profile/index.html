@@ -322,6 +322,15 @@ pre{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.
   background:var(--code);color:var(--code-ink);border:0;border-radius:0 0 var(--radius) var(--radius);
   box-shadow:var(--shadow);padding:18px;overflow:auto;max-height:440px;margin:0}
 
+/* the measurements as text, for a listing: under the file, a block of its own */
+#listing{margin-top:32px}
+#listing h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:19px;font-weight:600;margin:0}
+#listing .hint{margin:6px 0 12px}
+#listing .actions + .hint{margin-top:14px;font-size:14.5px}
+#listing textarea{display:block;width:100%;max-width:64ch;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);
+  background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:13px 16px;resize:none;overflow:hidden}
+#listing .actions{margin-top:12px}
+#copied{font-size:14.5px;color:var(--ok)}
 footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--rule)}
 footer p{font-size:14.5px;color:var(--ink-70);margin:0 0 12px;max-width:64ch}
 footer p:last-child{margin-bottom:0}
@@ -1032,7 +1041,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
   <section class="block" id="step-5">
     <div class="bh"><span class="n">Passo 5</span><h2 id="t-make">Crea il file</h2></div>
     <div class="body">
-      <p class="hint" id="t-make-hint">Il file viene verificato con lo schema pubblicato prima che tu possa scaricarlo.</p>
+      <p class="hint" id="t-make-hint">Il file viene verificato con lo schema pubblicato prima che tu possa scaricarlo. Hai anche le misure in un testo da incollare in un annuncio.</p>
       <div class="actions">
         <button class="btn" id="build" type="button">Verifica e mostra il file</button>
         <button class="btn ghost" id="download" type="button" disabled>Scarica</button>
@@ -1043,6 +1052,17 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
       </div>
       <div id="result" role="status"></div>
       <pre id="out" tabindex="0" role="region" aria-label="Il file" hidden></pre>
+      <div id="listing" hidden>
+        <h3 id="t-listing">Testo per l’annuncio</h3>
+        <p class="hint" id="t-listing-hint">Vendi questo capo? Copia le misure e incollale nella descrizione.</p>
+        <textarea id="listing-text" readonly aria-labelledby="t-listing" aria-describedby="t-listing-hint"></textarea>
+        <div class="actions">
+          <button class="btn ghost" id="copy" type="button">Copia il testo</button>
+          <button class="btn ghost" id="credit" type="button"></button>
+          <span id="copied" role="status"></span>
+        </div>
+        <p class="hint">La riga su Agio Fit aiuta il progetto, se ti va. Lasciala fuori sui marketplace che, come Vinted, non ammettono riferimenti ad altri siti.</p>
+      </div>
     </div>
   </section>
 
@@ -1197,7 +1217,7 @@ const CATEGORIES = {
    English one.                                                             */
 const UI_BY_LANG = {
   en: {
-    valid: "The file is ready: download it. It is valid against cut-profile.schema.json v0.2.",
+    valid: "The file is ready: download it. It is valid against cut-profile.schema.json v0.2. The text for a listing is below it.",
     toCheck: "Before you download it, check:",
     notMeasured: (size, names) => size + ", not measured: " + names.join(", ") + ".",
     looksDoubled: (half) => "That looks like the whole way round. Write what the tape reads across the flat garment, without doubling it: here about " + half + ". If it is right, the file will still be made.",
@@ -1253,10 +1273,12 @@ const UI_BY_LANG = {
     draftBack: (date) => "Your draft" + (date ? " from " + date : "") + " is back.",
     draftBackKept: (date, id) => UI.draftBack(date) + " You were correcting a file: when you download, it keeps the id " + id + ".",
     draftClear: "Clear the form",
-    draftCleared: "The form is empty and the draft is gone."
+    draftCleared: "The form is empty and the draft is gone.",
+    copied: "Copied.",
+    notCopied: "This browser did not allow copying. The text is selected: copy it from there."
   },
   it: {
-    valid: "Il file è pronto: scaricalo. È valido secondo cut-profile.schema.json v0.2.",
+    valid: "Il file è pronto: scaricalo. È valido secondo cut-profile.schema.json v0.2. Sotto trovi il testo per l’annuncio.",
     toCheck: "Prima di scaricarlo, controlla:",
     notMeasured: (size, names) => size + ", senza misura: " + names.join(", ") + ".",
     looksDoubled: (half) => "Sembra il giro intero. Scrivi quello che leggi sul metro con il capo steso, senza raddoppiarlo: qui circa " + half + ". Se è corretto, il file viene creato comunque.",
@@ -1312,10 +1334,12 @@ const UI_BY_LANG = {
     draftBack: (date) => "La tua bozza" + (date ? " del " + date : "") + " è tornata.",
     draftBackKept: (date, id) => UI.draftBack(date) + " Stavi correggendo un file: quando lo scarichi, conserva l’id " + id + ".",
     draftClear: "Svuota il modulo",
-    draftCleared: "Il modulo è vuoto e la bozza non c’è più."
+    draftCleared: "Il modulo è vuoto e la bozza non c’è più.",
+    copied: "Copiato.",
+    notCopied: "Il browser non ha permesso la copia. Il testo è selezionato: copialo da lì."
   },
   fr: {
-    valid: "Le fichier est prêt : téléchargez-le. Il est valide selon cut-profile.schema.json v0.2.",
+    valid: "Le fichier est prêt : téléchargez-le. Il est valide selon cut-profile.schema.json v0.2. Le texte pour une annonce est dessous.",
     toCheck: "Avant de le télécharger, vérifiez :",
     notMeasured: (size, names) => size + ", sans mesure : " + names.join(", ") + ".",
     looksDoubled: (half) => "Cela ressemble au tour complet. Écrivez ce que vous lisez sur le mètre, vêtement à plat, sans le doubler : ici environ " + half + ". Si c’est juste, le fichier sera quand même créé.",
@@ -1371,10 +1395,94 @@ const UI_BY_LANG = {
     draftBack: (date) => "Votre brouillon" + (date ? " du " + date : "") + " est de retour.",
     draftBackKept: (date, id) => UI.draftBack(date) + " Vous corrigiez un fichier : au téléchargement, il garde l’id " + id + ".",
     draftClear: "Vider le formulaire",
-    draftCleared: "Le formulaire est vide et le brouillon a disparu."
+    draftCleared: "Le formulaire est vide et le brouillon a disparu.",
+    copied: "Copié.",
+    notCopied: "Le navigateur n’a pas permis la copie. Le texte est sélectionné : copiez-le à partir de là."
   }
 };
 const UI = Object.assign({}, UI_BY_LANG.en, UI_BY_LANG[PAGE_LANG]);
+
+/* The text for a listing. After each number, in a few words, where it was taken: a buyer
+   compares it with a garment of their own, and must take it in the same place. The words
+   follow the instructions above, and change where those change with the category. */
+const LISTING_BY_LANG = {
+  en: {
+    head: "Measured laid flat, not doubled.",
+    credit: "Measured with the Agio Fit method (agiofit.org)",
+    addCredit: "Add a line about Agio Fit",
+    dropCredit: "Remove the line about Agio Fit",
+    size: (label, system) => "Size " + label + (system ? " (" + system + ")" : ""),
+    line: (name, value, where) => name + ": " + value + " (" + where + ")",
+    decimal: ".",
+    where: {
+      neck_circumference: "the whole way round, collar opened out",
+      shoulder_width: "seam to seam, across the back",
+      chest_width: "side to side, 2 cm below the armhole",
+      waist_width: "side to side, at the narrowest point, or halfway down if it is straight",
+      hip_width: "side to side, at the hem",
+      sleeve_length: "from the shoulder seam to the end of the sleeve"
+    },
+    whereLegs: {
+      waist_width: "side to side, top of the waistband, fastened",
+      hip_width: "side to side, 20 cm below the top of the waistband",
+      thigh_width: "one leg, across from the crotch",
+      inseam: "from the crotch to the bottom of the leg",
+      front_rise: "from the crotch seam to the top of the waistband",
+      hem_width: "one leg, across the bottom"
+    }
+  },
+  it: {
+    head: "Misure prese a capo steso, non raddoppiate.",
+    credit: "Misure prese con il metodo Agio Fit (agiofit.org)",
+    addCredit: "Aggiungi una riga su Agio Fit",
+    dropCredit: "Togli la riga su Agio Fit",
+    size: (label, system) => "Taglia " + label + (system ? " (" + system + ")" : ""),
+    line: (name, value, where) => name + ": " + value + " (" + where + ")",
+    decimal: ",",
+    where: {
+      neck_circumference: "giro intero, a collo aperto",
+      shoulder_width: "da cucitura a cucitura, sul dietro",
+      chest_width: "da un lato all’altro, 2 cm sotto il giromanica",
+      waist_width: "da un lato all’altro, nel punto più stretto, o a metà se il capo è dritto",
+      hip_width: "da un lato all’altro, all’orlo",
+      sleeve_length: "dalla cucitura della spalla al fondo della manica"
+    },
+    whereLegs: {
+      waist_width: "da un lato all’altro, sul bordo alto del cinturino, chiuso",
+      hip_width: "da un lato all’altro, 20 cm sotto il bordo alto del cinturino",
+      thigh_width: "una gamba, in larghezza dal cavallo",
+      inseam: "dal cavallo al fondo della gamba",
+      front_rise: "dalla cucitura del cavallo al bordo alto del cinturino",
+      hem_width: "una gamba, in larghezza al fondo"
+    }
+  },
+  fr: {
+    head: "Mesures prises à plat, non doublées.",
+    credit: "Mesures prises selon la méthode Agio Fit (agiofit.org)",
+    addCredit: "Ajouter une ligne sur Agio Fit",
+    dropCredit: "Retirer la ligne sur Agio Fit",
+    size: (label, system) => "Taille " + label + (system ? " (" + system + ")" : ""),
+    line: (name, value, where) => name + " : " + value + " (" + where + ")",
+    decimal: ",",
+    where: {
+      neck_circumference: "tour complet, col ouvert",
+      shoulder_width: "de couture à couture, dans le dos",
+      chest_width: "d’un bord à l’autre, 2 cm sous l’emmanchure",
+      waist_width: "d’un bord à l’autre, au point le plus étroit, ou à mi-hauteur si le vêtement est droit",
+      hip_width: "d’un bord à l’autre, à l’ourlet",
+      sleeve_length: "de la couture d’épaule au bas de la manche"
+    },
+    whereLegs: {
+      waist_width: "d’un bord à l’autre, en haut de la ceinture fermée",
+      hip_width: "d’un bord à l’autre, 20 cm sous le haut de la ceinture",
+      thigh_width: "une jambe, en largeur depuis la fourche",
+      inseam: "de la fourche au bas de la jambe",
+      front_rise: "de la couture de fourche au haut de la ceinture",
+      hem_width: "une jambe, en largeur en bas"
+    }
+  }
+};
+const LISTING = LISTING_BY_LANG[PAGE_LANG] || LISTING_BY_LANG.en;
 
 const SCHEMA_URL = "/schemas/v0.2/cut-profile.schema.json";
 
@@ -1911,6 +2019,7 @@ function show(doc, problems) {
     for (const p of problems) if (p.field) p.field.setAttribute("aria-invalid", "true");
     box.append(d);
     $("out").hidden = true;
+    showListing(null);
     paintActions(false);
     current = null;
     return;
@@ -1926,8 +2035,44 @@ function show(doc, problems) {
   box.append(d);
   $("out").textContent = JSON.stringify(doc, null, 2);
   $("out").hidden = false;
+  showListing(doc);
   paintActions(true);
   current = doc;
+}
+
+/* The same numbers as the file, as text. Only the garment's measurements: brand and fabric
+   are already in the listing, and a file says more than a buyer needs to read. */
+function listingText(doc) {
+  const legs = doc.category === "trousers" || doc.category === "jeans";
+  const where = legs ? LISTING.whereLegs : LISTING.where;
+  /* a country is worth naming beside the number; "Letters" or "The brand's own" is not */
+  const system = /^[A-Z]{2}$/.test(doc.size_system) ? doc.size_system : "";
+  const sizes = doc.sizes.map(size => [LISTING.size(size.size_label, system)].concat(
+    Object.entries(size.finished_measurements).map(([key, m]) => LISTING.line(nameOf(key, doc.category),
+      String(m.value).replace(".", LISTING.decimal) + " " + m.unit, where[key]))).join("\n"));
+  return [LISTING.head].concat(sizes, credited ? LISTING.credit : []).join("\n\n");
+}
+
+/* The line that names Agio Fit is the seller's choice, and off until asked for: some
+   marketplaces take down a listing that refers to another site. */
+let credited = false;
+
+function paintCredit() {
+  $("credit").textContent = credited ? LISTING.dropCredit : LISTING.addCredit;
+}
+
+/* As tall as its text, so that nothing in it is hidden on a phone. */
+function fitListing() {
+  const box = $("listing-text");
+  box.style.height = "auto";
+  box.style.height = (box.scrollHeight + box.offsetHeight - box.clientHeight) + "px";
+}
+
+function showListing(doc) {
+  $("copied").textContent = "";
+  $("listing-text").value = doc ? listingText(doc) : "";
+  $("listing").hidden = !doc;
+  if (doc) { paintCredit(); fitListing(); }
 }
 
 /* A checked file describes the form as it was when checked. Any change to the
@@ -1940,6 +2085,7 @@ function clearResult() {
   checkSeq++;
   $("result").textContent = "";
   $("out").hidden = true;
+  showListing(null);
   for (const el of document.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
   paintActions(false);
   current = null;
@@ -2349,6 +2495,25 @@ for (const type of ["input", "change"]) {
     if (e.target.matches("input:not([type=file]), select")) clearResult();
   });
 }
+
+addEventListener("resize", () => { if (!$("listing").hidden) fitListing(); });
+$("credit").addEventListener("click", () => {
+  if (!current) return;
+  credited = !credited;
+  showListing(current);
+});
+$("copy").addEventListener("click", async () => {
+  const box = $("listing-text");
+  $("copied").textContent = "";
+  try {
+    await navigator.clipboard.writeText(box.value);
+    $("copied").textContent = UI.copied;
+  } catch {
+    box.focus();
+    box.select();
+    $("copied").textContent = UI.notCopied;
+  }
+});
 
 $("download").addEventListener("click", () => {
   if (!current) return;
