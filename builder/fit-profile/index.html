@@ -162,6 +162,10 @@ input,select{width:100%;padding:10px 12px;font-family:'Source Sans 3','Source Sa
 input::placeholder{color:#667080}
 input:focus,select:focus{border-color:var(--ink);background:#fff}
 input:disabled,select:disabled{background:rgba(30,36,48,.04);color:#8A93A1}
+[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+/* a field reached from the keyboard stops below the site bar, not behind it */
+.page :is(a,button,input,select){scroll-margin-top:80px}
+@media(max-width:840px){.page :is(a,button,input,select){scroll-margin-top:112px}}
 input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-align:right}
 @media(max-width:640px){.grid{grid-template-columns:1fr}}
 
@@ -177,7 +181,9 @@ input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-al
 /* the number of the measurement, the same as in the drawing */
 .pom .key .no{display:flex;align-items:center;justify-content:center;width:18px;height:18px;
   border-radius:50%;background:var(--accent-ink);color:var(--surface);font-size:10.5px;font-weight:500}
-.pom .key label{font:inherit;letter-spacing:normal;text-transform:none;color:var(--ink)}
+.pom .key label{font:600 16px/1.3 'Source Sans 3','Source Sans 3 Fallback',sans-serif;letter-spacing:normal;text-transform:none;color:var(--ink)}
+/* the name of the measurement in the file */
+.pom .key .code{grid-column:2;font:inherit;font-size:11.5px;color:var(--ink-70)}
 .pom .how{font-size:14.5px;color:var(--ink-70);line-height:1.5;padding:8px 22px 0 0;max-width:56ch}
 .pom .val{display:flex;align-items:center;gap:8px;align-self:center}
 .pom .val input{width:80px}
@@ -220,6 +226,10 @@ input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-al
 .drawing .val{fill:var(--ink);font:500 12.5px 'IBM Plex Mono','IBM Plex Mono Fallback',monospace}
 .drawing .val .unit{fill:var(--ink-70);font-weight:400}
 .drawing .m.dimmed{opacity:.16}
+/* on a phone the drawing is about half its size: its labels grow around their number, whose
+   place paintTape() writes in --at */
+.drawing{overflow:visible}
+@media(max-width:640px){.drawing :is(.label-bg,.badge,.badge-n,.val){transform:scale(1.25);transform-origin:var(--at)}}
 /* in the narrower column, the instruction goes under its name and the value stays beside both */
 @media(min-width:901px){
   .measure .pom{grid-template-columns:minmax(0,1fr) 116px;column-gap:22px}
@@ -229,6 +239,9 @@ input.num{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;text-al
 }
 
 button{cursor:pointer}
+/* in the result: a line that goes to the field it speaks of */
+.linkbtn{font:inherit;color:inherit;text-decoration:underline;background:none;border:0;padding:0;
+  text-align:left;vertical-align:top}
 .btn{display:inline-block;font-family:inherit;font-weight:600;font-size:15px;
   border-radius:6px;padding:11px 22px;border:1.5px solid var(--ink);
   background:var(--ink);color:var(--paper)}
@@ -246,6 +259,8 @@ button{cursor:pointer}
 /* the tick is decoration: the second declaration hides it from screen readers where supported */
 .ok::before{content:"\2713";content:"\2713" / "";margin-right:8px}
 .bad{background:#FBF0EF;border-color:#E6C9C6;color:var(--danger)}
+.ok ul{margin:6px 0 0;padding-left:20px;color:var(--ink)}
+.ok p{margin:10px 0 0;color:var(--ink)}
 .bad ul{margin:9px 0 0;padding-left:20px}
 .bad li{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px}
 /* the JSON is only shown under a valid message */
@@ -299,6 +314,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
 </nav>
 
 <div class="page">
+  <main>
   <!-- the names of the documents stay in English; build.py takes the links to the page's language -->
   <nav class="buildertabs" aria-label="Builders">
     <a href="/builder/cut-profile/">Cut Profile</a>
@@ -346,9 +362,12 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           <p class="note" id="n-unit">One unit for the whole file.</p>
         </div>
         <div class="field">
+          <!-- Taken today and remembered count very differently, so the page does not answer for
+               the person: the menu starts on "Choose…" and the check asks for an answer. -->
           <label for="source" id="l-source">How did you take them?</label>
           <select id="source" aria-describedby="n-source">
-            <option value="tape_measured" selected>With a tape, today</option>
+            <option value="" selected>Choose…</option>
+            <option value="tape_measured">With a tape, today</option>
             <option value="self_reported">From memory, or an old note</option>
           </select>
           <p class="note" id="n-source">It goes with every measurement in the file.</p>
@@ -364,31 +383,31 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
     <div class="body">
       <div class="group">
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-neck_circumference">neck_circumference</label></div>
+          <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-neck_circumference">Neck</label><code class="code">neck_circumference</code></div>
           <div class="how" id="how-neck_circumference">Around the base of the neck, where the band of a shirt collar sits. No finger under the tape: the room a collar leaves is ease, and it would be counted twice.</div>
           <div class="val"><input id="m-neck_circumference" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="neck_circumference" aria-describedby="how-neck_circumference"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
         </div>
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-shoulder_width">shoulder_width</label></div>
+          <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-shoulder_width">Shoulders</label><code class="code">shoulder_width</code></div>
           <div class="how" id="how-shoulder_width">Across the back, with the tape resting on it and following its curve, from the tip of one shoulder to the tip of the other: the point where the bone of the shoulder ends and the arm begins.</div>
           <div class="val"><input id="m-shoulder_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="shoulder_width" aria-describedby="how-shoulder_width"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
         </div>
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-chest_circumference">chest_circumference</label></div>
+          <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-chest_circumference">Chest</label><code class="code">chest_circumference</code></div>
           <div class="how" id="how-chest_circumference">Around the fullest part of the chest, under the arms and across the shoulder blades. On a body with breasts this is the fullest part of the bust. The difference between bust and underbust matters for garments this version does not cover, and is left open (<a href="https://github.com/agiofit/agiofit/blob/main/spec/05-open-questions.md">05-open-questions.md</a>, question 10).</div>
           <div class="val"><input id="m-chest_circumference" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="chest_circumference" aria-describedby="how-chest_circumference"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
         </div>
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-waist_circumference">waist_circumference</label></div>
+          <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-waist_circumference">Waist</label><code class="code">waist_circumference</code></div>
           <div class="how" id="how-waist_circumference">Around the natural waist: the narrowest part of the torso, usually a little above the navel. This is the waist of a shirt, not of a pair of trousers.</div>
           <div class="val"><input id="m-waist_circumference" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="waist_circumference" aria-describedby="how-waist_circumference"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
         </div>
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-arm_length">arm_length</label></div>
+          <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-arm_length">Arm</label><code class="code">arm_length</code></div>
           <div class="how" id="how-arm_length">From the tip of the shoulder, down the outside of the arm held slightly bent, over the elbow, to the wrist bone.</div>
           <div class="val"><input id="m-arm_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="arm_length" aria-describedby="how-arm_length"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
@@ -403,25 +422,25 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
     <div class="body">
       <div class="group">
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">6</span><label for="m-trouser_waist_circumference">trouser_waist_circumference</label></div>
+          <div class="key"><span class="no" aria-hidden="true">6</span><label for="m-trouser_waist_circumference">Trouser waist</label><code class="code">trouser_waist_circumference</code></div>
           <div class="how" id="how-trouser_waist_circumference">Around the body where the waistband of your trousers usually sits. For most people this is lower than the natural waist. A garment cut to sit higher or lower than usual will be judged against this height all the same: the Cut Profile does not say where a waistband sits.</div>
           <div class="val"><input id="m-trouser_waist_circumference" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="trouser_waist_circumference" aria-describedby="how-trouser_waist_circumference"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
         </div>
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">7</span><label for="m-hip_circumference">hip_circumference</label></div>
+          <div class="key"><span class="no" aria-hidden="true">7</span><label for="m-hip_circumference">Hips</label><code class="code">hip_circumference</code></div>
           <div class="how" id="how-hip_circumference">Around the fullest part of the hips and seat, with the feet together.</div>
           <div class="val"><input id="m-hip_circumference" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="hip_circumference" aria-describedby="how-hip_circumference"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
         </div>
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">8</span><label for="m-thigh_circumference">thigh_circumference</label></div>
+          <div class="key"><span class="no" aria-hidden="true">8</span><label for="m-thigh_circumference">Thigh</label><code class="code">thigh_circumference</code></div>
           <div class="how" id="how-thigh_circumference">Around the fullest part of one thigh, just below the crotch.</div>
           <div class="val"><input id="m-thigh_circumference" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="thigh_circumference" aria-describedby="how-thigh_circumference"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
         </div>
         <div class="pom">
-          <div class="key"><span class="no" aria-hidden="true">9</span><label for="m-inseam">inseam</label></div>
+          <div class="key"><span class="no" aria-hidden="true">9</span><label for="m-inseam">Inseam</label><code class="code">inseam</code></div>
           <div class="how" id="how-inseam">Along the inside of the leg, from the crotch to the ankle bone, standing straight.</div>
           <div class="val"><input id="m-inseam" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="inseam" aria-describedby="how-inseam"><span class="u">cm</span></div>
           <p class="warn" hidden>That is outside the range this page expects. Check the tape and the units — the file will still be made if it is right.</p>
@@ -549,17 +568,18 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
         <button class="btn" id="build" type="button">Check and show the file</button>
         <button class="btn ghost" id="download" type="button" disabled>Download</button>
       </div>
-      <div id="result"></div>
-      <pre id="out" hidden></pre>
+      <div id="result" role="status"></div>
+      <pre id="out" tabindex="0" role="region" aria-label="The file" hidden></pre>
       <!-- shown once the file is downloaded -->
       <div class="try" id="try" hidden>
         <h3>Try it with a garment</h3>
-        <p>Put fit-profile.json in a folder with a Cut Profile, and the reference implementation compares them on your computer:</p>
-        <pre class="cmd"><code>python -m agiofit.cli fit-profile.json &lt;garment&gt;.cut-profile.json explained</code></pre>
+        <p>Put fit-profile.json in a folder with a Cut Profile, here one of a shirt, and the reference implementation compares them on your computer:</p>
+        <pre class="cmd"><code>python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained</code></pre>
         <p>No Cut Profile yet? Measure a garment with the <a href="/builder/cut-profile/">Cut Profile builder</a>, or follow the <a href="https://github.com/agiofit/agiofit#quickstart">Quickstart</a> to install the reference implementation.</p>
       </div>
     </div>
   </section>
+  </main>
 
   <footer>
     <p id="t-foot-1">Keep this file where you keep private things. We do not want to receive it, and no one needs it to sell you a garment.</p>
@@ -589,11 +609,14 @@ const PAGE_LANG = document.documentElement.lang;
    the HTML. One table per language, with the same keys and the same arguments. */
 const UI_BY_LANG = {
   en: {
-    valid: "Valid against fit-profile.schema.json v0.2.",
+    valid: "The file is ready: download it. It is valid against fit-profile.schema.json v0.2.",
+    toCheck: "Before you download it, check:",
+    outOfRange: (name, value) => name + " " + value + ": outside the range this page expects. Check the tape and the units.",
     invalid: "Not valid yet:",
+    chooseSource: "Say how you took the measurements: with a tape today, or from memory.",
     needOne: "Fill in at least one measurement.",
-    notNumber: (key, text) => key + ': "' + text + '" is not a number. Write just the number, such as 98 or 41.5.',
-    notPositive: (key) => key + ": a measurement must be more than 0.",
+    notNumber: (name, text) => name + ': "' + text + '" is not a number. Write just the number, such as 98 or 41.5.',
+    notPositive: (name) => name + ": a measurement must be more than 0.",
     schemaFail: "Could not load the schema to check against. Nothing was built.",
     atRoot: "The file",
     missing: (at, name) => at + ": " + name + " is missing.",
@@ -610,11 +633,14 @@ const UI_BY_LANG = {
     tapeCount: (count, total) => count + " of " + total
   },
   it: {
-    valid: "Valido secondo fit-profile.schema.json v0.2.",
+    valid: "Il file è pronto: scaricalo. È valido secondo fit-profile.schema.json v0.2.",
+    toCheck: "Prima di scaricarlo, controlla:",
+    outOfRange: (name, value) => name + " " + value + ": fuori dall’intervallo che questa pagina si aspetta. Controlla il metro e l’unità.",
     invalid: "Non ancora valido:",
+    chooseSource: "Rispondi come hai preso le misure: con il metro oggi, o a memoria.",
     needOne: "Compila almeno una misura.",
-    notNumber: (key, text) => key + ": «" + text + "» non è un numero. Scrivi solo il numero, come 98 o 41,5.",
-    notPositive: (key) => key + ": una misura deve essere maggiore di 0.",
+    notNumber: (name, text) => name + ": «" + text + "» non è un numero. Scrivi solo il numero, come 98 o 41,5.",
+    notPositive: (name) => name + ": una misura deve essere maggiore di 0.",
     schemaFail: "Non è stato possibile caricare lo schema con cui verificare. Non è stato creato nulla.",
     atRoot: "Il file",
     missing: (at, name) => at + ": manca " + name + ".",
@@ -631,11 +657,14 @@ const UI_BY_LANG = {
     tapeCount: (count, total) => count + " di " + total
   },
   fr: {
-    valid: "Valide selon fit-profile.schema.json v0.2.",
+    valid: "Le fichier est prêt : téléchargez-le. Il est valide selon fit-profile.schema.json v0.2.",
+    toCheck: "Avant de le télécharger, vérifiez :",
+    outOfRange: (name, value) => name + " " + value + " : en dehors de la plage que cette page attend. Vérifiez le mètre et l’unité.",
     invalid: "Pas encore valide :",
+    chooseSource: "Indiquez comment vous avez pris les mesures : au mètre ruban aujourd’hui, ou de mémoire.",
     needOne: "Remplissez au moins une mesure.",
-    notNumber: (key, text) => key + " : « " + text + " » n’est pas un nombre. Écrivez seulement le nombre, comme 98 ou 41,5.",
-    notPositive: (key) => key + " : une mesure doit être supérieure à 0.",
+    notNumber: (name, text) => name + " : « " + text + " » n’est pas un nombre. Écrivez seulement le nombre, comme 98 ou 41,5.",
+    notPositive: (name) => name + " : une mesure doit être supérieure à 0.",
     schemaFail: "Impossible de charger le schéma de vérification. Rien n’a été créé.",
     atRoot: "Le fichier",
     missing: (at, name) => at + " : " + name + " manque.",
@@ -678,11 +707,12 @@ function filled(el) {
   return (el.value || "").trim() !== "";
 }
 
+/* The unit after the number is read when it is the one of the file; anything else that is
+   not a plain number is not guessed. */
 function num(el) {
-  const raw = (el.value || "").trim().replace(",", ".");
-  if (raw === "") return null;
-  const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  const unit = $("unit").value === "in" ? /\s*(in|")$/i : /\s*cm$/i;
+  const raw = (el.value || "").trim().replace(unit, "").replace(",", ".");
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(raw) ? Number(raw) : null;
 }
 
 function plausible(range, input) {
@@ -721,6 +751,8 @@ function paintTape() {
     /* the label's background grows with its text */
     const text = g.querySelector(".val");
     const bg = g.querySelector(".label-bg");
+    const badge = g.querySelector(".badge");
+    g.style.setProperty("--at", badge.getAttribute("cx") + "px " + badge.getAttribute("cy") + "px");
     const x = parseFloat(text.getAttribute("x")) - parseFloat(bg.getAttribute("x"));
     bg.setAttribute("width", (x + text.getComputedTextLength() + 8).toFixed(1));
     g.classList.toggle("dimmed", active !== null && g.dataset.key !== active);
@@ -755,17 +787,38 @@ function collect() {
   return doc;
 }
 
+/* A problem is a line of text and, where there is one, the field to go to. */
+function problem(text, field) {
+  return { text, field };
+}
+
+/* What a measurement is called on the page. A name the form does not have stays as it is. */
+function nameOf(key) {
+  const input = $("m-" + key);
+  return input ? input.closest(".pom").querySelector(".key label").textContent : key;
+}
+
 /* A field with something in it goes into the file, or the check stops and says why. */
 function problems(doc) {
   const out = [];
-  for (const input of document.querySelectorAll(".measure-value")) {
+  const inputs = [...document.querySelectorAll(".measure-value")];
+  if (!$("source").value) out.push(problem(UI.chooseSource, $("source")));
+  for (const input of inputs) {
     if (!filled(input)) continue;
     const v = num(input);
-    if (v === null) out.push(UI.notNumber(input.dataset.key, input.value.trim()));
-    else if (v <= 0) out.push(UI.notPositive(input.dataset.key));
+    if (v === null) out.push(problem(UI.notNumber(nameOf(input.dataset.key), input.value.trim()), input));
+    else if (v <= 0) out.push(problem(UI.notPositive(nameOf(input.dataset.key)), input));
   }
-  if (!out.length && !doc.body) out.push(UI.needOne);
+  if (!inputs.some(filled)) out.push(problem(UI.needOne, inputs[0]));
   return out;
+}
+
+/* What is worth a look in a file that is valid: the hints shown beside the fields, which on
+   a phone are screens above. */
+function remarks() {
+  return [...document.querySelectorAll(".measure-value")]
+    .filter(input => !plausible(PLAUSIBLE_CM[input.dataset.key], input))
+    .map(input => problem(UI.outOfRange(nameOf(input.dataset.key), input.value.trim()), input));
 }
 
 let validator = null;
@@ -786,13 +839,14 @@ function loadValidator() {
   return ready;
 }
 
-/* Where an objection points, in words: "chest_circumference" rather than
+/* Where an objection points, in words: "Chest" rather than
    /body/measurements/chest_circumference/value. */
 function where(path) {
   const parts = path.split("/").slice(1).map(p => p.replace(/~1/g, "/").replace(/~0/g, "~"));
   if (!parts.length) return UI.atRoot;
   if (parts[0] === "body" && parts[1] === "measurements" && parts.length > 2) {
-    return parts.slice(2).filter((p, j) => !(j === 1 && p === "value")).join(" · ");
+    const [key, ...rest] = parts.slice(2);
+    return [nameOf(key)].concat(rest.filter((p, j) => !(j === 0 && p === "value"))).join(" · ");
   }
   return parts.join(" · ");
 }
@@ -823,34 +877,61 @@ function explain(errors) {
 
 let current = null;
 
-function show(doc, lines) {
+/* The lines of a list. One that has a field is a button that goes to it. */
+function lineList(items) {
+  const ul = document.createElement("ul");
+  for (const item of items) {
+    const li = document.createElement("li");
+    if (item.field) {
+      const b = document.createElement("button");
+      b.className = "linkbtn";
+      b.type = "button";
+      b.textContent = item.text;
+      b.addEventListener("click", () => item.field.focus());
+      li.append(b);
+    } else {
+      li.textContent = item.text;
+    }
+    ul.append(li);
+  }
+  return ul;
+}
+
+/* The next step is the filled button: check until there is a file, then download it. */
+function paintActions(ready) {
+  $("download").disabled = !ready;
+  $("download").classList.toggle("ghost", !ready);
+  $("build").classList.toggle("ghost", ready);
+}
+
+function show(doc, items) {
   const box = $("result");
   box.textContent = "";
   const out = $("out");
-  if (lines.length) {
-    const d = document.createElement("div");
+  const d = document.createElement("div");
+  if (items.length) {
     d.className = "bad";
     d.textContent = UI.invalid;
-    const ul = document.createElement("ul");
-    for (const line of lines) {
-      const li = document.createElement("li");
-      li.textContent = line;
-      ul.append(li);
-    }
-    d.append(ul);
+    d.append(lineList(items));
+    for (const item of items) if (item.field) item.field.setAttribute("aria-invalid", "true");
     box.append(d);
     out.hidden = true;
-    $("download").disabled = true;
+    paintActions(false);
     current = null;
     return;
   }
-  const d = document.createElement("div");
   d.className = "ok";
   d.textContent = UI.valid;
+  const notes = remarks();
+  if (notes.length) {
+    const p = document.createElement("p");
+    p.textContent = UI.toCheck;
+    d.append(p, lineList(notes));
+  }
   box.append(d);
   out.textContent = JSON.stringify(doc, null, 2);
   out.hidden = false;
-  $("download").disabled = false;
+  paintActions(true);
   current = doc;
 }
 
@@ -862,7 +943,8 @@ function clearResult() {
   checkSeq++;
   $("result").textContent = "";
   $("out").hidden = true;
-  $("download").disabled = true;
+  for (const el of document.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
+  paintActions(false);
   current = null;
 }
 
@@ -870,7 +952,7 @@ function clearResult() {
 function resetForm() {
   for (const input of document.querySelectorAll(".measure-value")) input.value = "";
   $("unit").value = "cm";
-  $("source").value = "tape_measured";
+  $("source").value = "";
   $("try").hidden = true;
   paintUnit();
   clearResult();
@@ -901,13 +983,13 @@ for (const type of ["input", "change"]) {
 
 $("build").addEventListener("click", () => {
   const doc = collect();
-  const lines = problems(doc);
-  if (lines.length) { show(doc, lines); return; }
+  const found = problems(doc);
+  if (found.length) { show(doc, found); return; }
   const seq = checkSeq;
   loadValidator().then(() => {
     if (seq !== checkSeq) return;
-    show(doc, validator(doc) ? [] : explain(validator.errors));
-  }).catch(() => { if (seq === checkSeq) show(doc, [UI.schemaFail]); });
+    show(doc, validator(doc) ? [] : explain(validator.errors).map(text => problem(text)));
+  }).catch(() => { if (seq === checkSeq) show(doc, [problem(UI.schemaFail)]); });
 });
 
 /* The name is always the same: a name made from what the person wrote would say it

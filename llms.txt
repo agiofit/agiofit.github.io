@@ -6,7 +6,7 @@ Key ideas, stated as the specification states them:
 
 - The profile lives in a vault the person chooses, and the specification says what a vault has to guarantee, not how it is built: the model it is written for keeps the profile and computes the match on the person's own device. The match runs where the profile lives; only the Match Report leaves, at a disclosure level the person controls (full, scoped, explained, result_only). The profile itself leaves at no level.
 - The arithmetic leak: ease in centimetres published next to a garment's finished measurements reveals body measurements by subtraction. Below scoped, ease values are stripped from the report.
-- Confidence is exposed, decomposed per zone and capped when data is thin: a cold start, with sizes only and no measurements, never goes above 0.40.
+- Confidence is exposed as one number, beside the per-zone reasoning, and capped when data is thin: a cold start, with sizes only and no measurements, never goes above 0.40.
 - The algorithm is not normative. The shape of the answer is: exposed confidence, per-zone reasoning, correctability.
 - The Cut Profile records finished measurements per size, taken flat laid or as a circumference, with the method declared.
 

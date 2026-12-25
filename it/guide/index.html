@@ -1070,7 +1070,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   </div>
   <div class="levels">
     <div class="level"><h4>result_only</h4><p>Taglia, confidenza e le avvertenze sulla risposta. È tutto ciò che serve a un negozio per venderti una camicia.</p></div>
-    <div class="level"><h4>explained</h4><p>Aggiunge il giudizio per zona (<em>buono</em>, <em>attenzione</em>…) ma <b>senza centimetri</b>. E con esso le alternative, su cosa poggia la risposta e cosa la migliorerebbe.</p></div>
+    <div class="level"><h4>explained</h4><p>Aggiunge il giudizio per zona (<em>come da taglio</em>, <em>aderente</em>, <em>abbondante</em>…) ma <b>senza centimetri</b>. E con esso le alternative, su cosa poggia la risposta e cosa la migliorerebbe.</p></div>
     <div class="level"><h4>scoped</h4><p>Aggiunge l'agio in centimetri di ogni zona, da cui si ricavano le tue misure per questo capo. Per servizi di cui ti fidi di più.</p></div>
     <div class="level"><h4>full</h4><p>Aggiunge l'agio previsto di ogni zona, che le tue preferenze e la tua storia possono aver spostato. Dovrebbe essere raro, e chi lo chiede dovrebbe giustificarlo.</p></div>
   </div>
@@ -1117,13 +1117,13 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
     <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
     <pre><span class="cmt"># confrontare due file tuoi</span>
 <span class="prompt">$</span> pip install agiofit
-<span class="prompt">$</span> python -m agiofit.cli fit-profile.json &lt;garment&gt;.cut-profile.json explained
+<span class="prompt">$</span> python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained
 
-<span class="cmt"># da un clone del repository: installazione e verifica (<!-- ref:tests -->121<!-- /ref:tests --> test, devono passare tutti)</span>
+<span class="cmt"># da un clone del repository: installazione e verifica (<!-- ref:tests -->135<!-- /ref:tests --> test, devono passare tutti)</span>
 <span class="prompt">$</span> cd agiofit/reference
 <span class="prompt">$</span> pip install -e ".[dev]"
 <span class="prompt">$</span> pytest
-<span class="out"><!-- ref:tests -->121<!-- /ref:tests --> passed</span>
+<span class="out"><!-- ref:tests -->135<!-- /ref:tests --> passed</span>
 
 <span class="cmt"># profilo maturo: senza livello vale quello della persona (result_only), qui si chiede explained</span>
 <span class="prompt">$</span> python -m agiofit.cli ../examples/profile-mature.json ../examples/cut-shirt.json explained
@@ -1164,7 +1164,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 </section>
 
 <footer>
-  <p class="demo-note">Agio Fit v0.2, interfaccia dimostrativa: le risposte mostrate sono generate dall'implementazione di riferimento (agiofit@<!-- ref:commit -->c64f970<!-- /ref:commit -->); l'algoritmo non è normativo, la forma della risposta sì
+  <p class="demo-note">Agio Fit v0.2, interfaccia dimostrativa: le risposte mostrate sono generate dall'implementazione di riferimento (agiofit@<!-- ref:commit -->4060e2e<!-- /ref:commit -->); l'algoritmo non è normativo, la forma della risposta sì
   </p>
   <div class="legal">
     <span>© 2026 Antonio Ferraioli. Agio Fit, un progetto personale di <a href="https://github.com/antferr">antferr</a>.</span>
@@ -1176,8 +1176,8 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 <!-- reference-reports:start -->
 <script type="application/json" id="reference-reports">
 {
-  "commit": "c64f970",
-  "tests": 121,
+  "commit": "4060e2e",
+  "tests": 135,
   "default_level": {
     "mature": "result_only",
     "cold-start": "result_only"
