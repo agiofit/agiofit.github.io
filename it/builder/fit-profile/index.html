@@ -323,8 +323,8 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
   <div class="head">
     <div class="intro">
       <h1>Builder del Fit Profile</h1>
-      <p class="lede" id="t-lede">Prendi le tue misure con il metro e ottieni un file che le contiene, perché l’implementazione di riferimento le confronti con un capo sul tuo computer.</p>
-      <p class="sub" id="t-keeps">Questa pagina non conserva nulla: nessuna bozza, nessuna copia, e non viene inviato nulla. Non confronta nemmeno nulla: il confronto avviene sul tuo computer. In questa versione non apre un file creato in precedenza.</p>
+      <p class="lede" id="t-lede">Prendi le tue misure con il metro e ottieni un file che le contiene, perché l’implementazione di riferimento le confronti con un capo.</p>
+      <p class="sub" id="t-keeps">Questa pagina non conserva nulla: nessuna bozza, nessuna copia, e non viene inviato nulla. Non confronta nemmeno nulla: lo fa <a href="/it/try/">un’altra pagina</a>, senza inviare niente. In questa versione non apre un file creato in precedenza.</p>
       <nav class="steps" aria-label="Passi">
         <a href="#step-1"><span class="sn">1</span>Prima di misurare</a>
         <a href="#step-2"><span class="sn">2</span>Busto e braccia</a>
@@ -573,7 +573,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
       <!-- shown once the file is downloaded -->
       <div class="try" id="try" hidden>
         <h3>Provalo con un capo</h3>
-        <p>Metti fit-profile.json in una cartella con un Cut Profile, qui quello di una camicia, e l’implementazione di riferimento li confronta sul tuo computer:</p>
+        <p>Apri fit-profile.json in <a href="/it/try/">Prova un confronto</a>, con la camicia di esempio o con un tuo Cut Profile: non viene inviato nulla. Oppure metti i due file in una cartella, qui con una camicia, e confrontali sul tuo computer:</p>
         <pre class="cmd"><code>python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained</code></pre>
         <p>Non hai ancora un Cut Profile? Misura un capo con il <a href="/it/builder/cut-profile/">builder del Cut Profile</a>, oppure segui il <a href="https://github.com/agiofit/agiofit#quickstart">Quickstart</a> per installare l’implementazione di riferimento.</p>
       </div>

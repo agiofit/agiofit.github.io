@@ -18,10 +18,11 @@ an attribute, so it carries its number as data-ref="NAME" followed at once by
 style="--value:X": X is rewritten from the same report and must be a number between 0 and 1.
 An unknown data-ref, or one without that style right after it, stops the script; so does a
 bar in HOME_BARS that the home does not carry exactly once.
+The examples the Try page opens, in try/examples/, are copies of the clone's.
 Each profile is read as of its own updated_at. The reference counts how old a measurement is
 from the day of the calculation, and the demo must not change with the calendar.
 
-Both files are checked before either is written: if anything is wrong, nothing is written.
+All files are checked before any is written: if anything is wrong, nothing is written.
 A dry run says which file would change; --write writes only those and reads each one back.
 
 Nothing is computed in the pages: they only show these reports. After a change to the
@@ -39,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 GUIDE = ROOT / "_src" / "guide" / "index.html"
 HOME = ROOT / "_src" / "index.html"
+TRY_EXAMPLES = ROOT / "try" / "examples"
 
 LEVELS = ["result_only", "explained", "scoped", "full"]
 GARMENT = "examples/cut-shirt.json"
@@ -320,6 +322,10 @@ def run(clone: Path, write: bool) -> int:
 
     # nothing above wrote anything: every check has passed for both files
     files = [(GUIDE, guide, new_guide), (HOME, home, new_home)]
+    for path in [GARMENT, *PROFILES.values()]:
+        copy = TRY_EXAMPLES / Path(path).name
+        old = copy.read_text(encoding="utf-8") if copy.is_file() else None
+        files.append((copy, old, (clone / path).read_text(encoding="utf-8")))
     changed = [(path, new) for path, old, new in files if new != old]
     print()
     for path, old, new in files:
@@ -334,6 +340,7 @@ def run(clone: Path, write: bool) -> int:
         print("To write for real:  python demo_reports.py --write\n")
         return 0
     for path, new in changed:
+        path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(new)
         with open(path, encoding="utf-8", newline="") as f:

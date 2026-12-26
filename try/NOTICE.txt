@@ -1,0 +1,15 @@
+What the page https://agiofit.org/try/ runs, unmodified and as published:
+
+agiofit-0.2.3-py3-none-any.whl
+  The Agio Fit reference implementation, from https://pypi.org/project/agiofit/0.2.3/
+  Apache License 2.0. Source: https://github.com/agiofit/agiofit
+
+pyodide/
+  Pyodide 314.0.8, from https://www.npmjs.com/package/pyodide/v/314.0.8
+  Mozilla Public License 2.0, https://www.mozilla.org/MPL/2.0/
+  Source: https://github.com/pyodide/pyodide/tree/314.0.8
+  It includes CPython and its standard library, under the Python Software Foundation License:
+  https://docs.python.org/3/license.html
+
+examples/
+  Copies of the examples in https://github.com/agiofit/agiofit, CC BY 4.0

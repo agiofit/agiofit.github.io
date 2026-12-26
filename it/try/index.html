@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- what keeps "nothing is sent" from being only a promise: the browser refuses any connection
+     from this page to another site, whatever the scripts below, Python included, may ask for.
+     'unsafe-eval' is for the schema validator, which compiles a schema into a function -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Prova un confronto — Agio Fit</title>
+<meta name="description" content="Confronta una persona con una camicia nel tuo browser e guarda la taglia, i motivi e che cosa riceverebbe esattamente un negozio. Senza installare, senza registrarti, e senza inviare nulla.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agio Fit">
+<meta property="og:url" content="https://agiofit.org/it/try/">
+<meta property="og:title" content="Prova un confronto — Agio Fit">
+<meta property="og:description" content="Confronta una persona con una camicia nel tuo browser e guarda la taglia, i motivi e che cosa riceverebbe esattamente un negozio. Senza installare, senza registrarti, e senza inviare nulla.">
+<meta property="og:image" content="https://agiofit.org/assets/social-preview-light.png?v=2">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Il logo Agio Fit, un anello bordeaux attorno a un disco blu notte, accanto alla scritta in inglese: an open, portable fit profile owned by the person, not the platform.">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/zilla-slab-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/zilla-slab-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --paper:#F5F0E8;          /* brand ivory */
+  --rule:#DFDCD2;
+  --ink:#1E2430;     /* brand night blue */
+  --ink-70:#4A5262;
+  --accent:#8C2F45;          /* logo bordeaux */
+  --accent-ink:#7A2739;           /* darker bordeaux, for small text */
+  --tape:#E9BC3F;          /* tailor's tape */
+  --tape-ink:#8A6A14;
+  --tape-text:#5C460E;     /* text on the tape yellow */
+  --highlight:#FBF6E7;     /* warnings */
+  --ok:#3E7A52;
+  --danger:#9A2B24;
+  --code:#202B39;          /* the command */
+  --code-ink:#DCE6F0;
+  --surface:#FFFFFF;
+  --shadow:0 1px 2px rgba(30,42,56,.08), 0 6px 18px rgba(30,42,56,.07);
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Source Sans 3','Source Sans 3 Fallback',system-ui,sans-serif;color:var(--ink);
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px),
+    var(--paper);
+  background-size:28px 28px, 28px 28px, auto;
+  line-height:1.6;font-size:16px;margin:0;
+}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+
+/* the site bar, shared by every page */
+.sitenav{border-bottom:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);
+  position:sticky;top:0;z-index:20}
+.sitenav-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:58px;
+  display:flex;align-items:center;gap:24px}
+.sitenav-mark{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-size:18px;color:var(--ink);
+  text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.sitenav-mark svg{display:block}
+.sitenav a.sitenav-link{font-size:14.5px;color:var(--ink);text-decoration:none;opacity:.7;padding:6px 0}
+.sitenav a.sitenav-link:hover{opacity:1}
+.sitenav a.sitenav-link[aria-current]{opacity:1;font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+.sitenav-lang{position:relative;display:flex;align-items:center;gap:2px;padding-left:18px;border-left:1px solid var(--rule);
+  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;letter-spacing:.06em}
+.sitenav-lang a{padding:5px 6px;text-decoration:none;color:var(--ink-70)}
+.sitenav-lang a:hover{color:var(--ink)}
+.sitenav-lang a[aria-current]{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.sitenav-ver{font-size:12.5px;font-weight:600;line-height:1.4;
+  background:var(--tape);color:var(--tape-text);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.sitenav-gh{font-size:14.5px;color:var(--ink);text-decoration:none;opacity:.7;padding:6px 0;white-space:nowrap}
+.sitenav-gh:hover{opacity:1}
+/* two rows below 840 px, no sideways scroll: mark, languages, badge and GitHub on top, the four links
+   below a rule; order only moves the boxes, so the tab order still follows the markup */
+@media(max-width:840px){
+  .sitenav-inner{flex-wrap:wrap;height:auto;column-gap:18px;row-gap:0}
+  .sitenav-mark{order:0;height:48px}
+  .sitenav-lang,.sitenav-ver,.sitenav-gh{order:1}
+  .sitenav-lang{margin-left:auto;border-left:0;padding-left:0}
+  .sitenav-inner::after{content:"";order:2;flex-basis:calc(100% + 48px);height:1px;background:var(--rule);margin:0 -24px}
+  .sitenav a.sitenav-link{order:3;height:40px;display:flex;align-items:center;padding:0}
+}
+@media(max-width:640px){
+  .sitenav-inner{padding:0 16px}
+  .sitenav-inner::after{flex-basis:calc(100% + 32px);margin:0 -16px}
+  .sitenav-ver,.sitenav-gh{display:none}
+}
+
+/* laid out like the rest of the site: content on the paper, white only for the cards */
+.page{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+.head{padding-top:44px}
+h1{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:clamp(38px,5.4vw,60px);line-height:1.04;
+  letter-spacing:-.015em;margin:0}
+h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0}
+.lede{margin:20px 0 0;font-size:17.5px;color:var(--ink-70);max-width:52ch}
+
+/* tailor's tape divider, as on the home page */
+.ruler{margin:44px 0 0;user-select:none}
+.ruler .ruler-ticks{height:16px;background:
+  repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 7px),
+  var(--tape);
+  border-radius:3px 3px 0 0;border:1px solid var(--tape-ink);border-bottom:0}
+.ruler .ruler-numbers{display:flex;justify-content:space-between;border:1px solid var(--tape-ink);border-top:0;
+  background:var(--tape);border-radius:0 0 3px 3px;
+  padding:0 6px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:10px;color:var(--tape-text);letter-spacing:1px}
+
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+/* the comparison: the choices on top, then the answer beside what the shop would get */
+.demo{margin-top:44px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.controls{padding:22px 24px 24px;border-bottom:1px dashed #D8D3C6}
+.groups{display:flex;flex-wrap:wrap;gap:20px 40px}
+.control-label{margin:0 0 8px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-70)}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:48px;
+  padding:6px 14px;border:1.5px solid #C9C3B4;border-radius:8px;background:var(--surface);color:var(--ink);
+  font:inherit;line-height:1.35;text-align:left;cursor:pointer}
+.choices button:hover{border-color:var(--ink-70)}
+.choices button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.choice-name{font-size:15px;font-weight:600}
+.choice-desc{font-size:13px;color:var(--ink-70)}
+.choices button[aria-pressed="true"] .choice-desc{color:inherit}
+
+/* the visitor's own measurements */
+.own{margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
+.own-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 16px}
+.field{display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-width:0}
+.field.source{grid-column:span 2}
+.field label,.file-label{font-size:14.5px;font-weight:600}
+input[type=text],select,textarea{width:100%;padding:10px 12px;font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;
+  font-size:16px; /* below 16px Safari on iOS zooms in at every field */
+  border:1px solid #857F70;border-radius:8px;background:#FDFCF8;color:var(--ink)}
+.own .note{margin:12px 0 0;font-size:14px;color:var(--ink-70);max-width:72ch}
+[aria-invalid="true"]{border-color:var(--danger)!important;box-shadow:0 0 0 1px var(--danger)}
+
+.go{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.btn{font-family:inherit;font-weight:600;font-size:16px;min-height:48px;border-radius:6px;padding:11px 28px;
+  border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.btn:hover{background:var(--ink-70);border-color:var(--ink-70)}
+.go p{margin:0;flex:1 1 260px;font-size:14px;color:var(--ink-70)}
+
+/* what stopped the comparison, or what is worth knowing about a file */
+.message{padding:14px 24px;font-size:14.5px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.message.bad{background:#FBF0EF;color:var(--danger)}
+.message.warn{background:var(--highlight);color:var(--ink)}
+.message p{margin:0}
+.message p+p,.message ul+p{margin-top:8px}
+.message ul{margin:6px 0 0;padding-left:20px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px}
+
+.panes{display:flex;flex-wrap:wrap}
+.answer{flex:1.1 1 420px;min-width:0;padding:24px}
+.travels{flex:1 1 380px;min-width:0;padding:24px;background:var(--code);color:var(--code-ink)}
+.panes h2{font-size:21px}
+.pane-sub{margin:4px 0 0;font-size:14px;color:var(--ink-70)}
+.travels .pane-sub{color:inherit;opacity:.85}
+.outcome{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-top:18px}
+.size{margin:0;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:60px;line-height:1}
+.size.none{font-size:26px;line-height:1.2}
+.confidence{flex:1 1 200px;min-width:0;font-size:14px;color:var(--ink-70)}
+.confidence p{margin:0;display:flex;justify-content:space-between;gap:12px}
+.confidence b{color:var(--ink);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-weight:500}
+.bar{margin-top:6px;height:8px;border-radius:4px;background:rgba(30,36,48,.1);overflow:hidden}
+.bar div{height:100%;background:var(--ink)}
+.others{margin:14px 0 0;font-size:14px;color:var(--ink-70)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px}
+caption{text-align:left}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--ink-70);padding:6px 10px 6px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:8px 10px 8px 0;border-bottom:1px solid #ECE8DC;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;font-size:12.5px;color:var(--ink-70)}
+.v-as_cut{color:var(--ok);font-weight:600}
+.v-too_tight,.v-too_loose{color:var(--danger);font-weight:600}
+.v-snug,.v-roomy{color:var(--tape-ink);font-weight:600}
+.table-note{margin:10px 0 0;font-size:13px;color:var(--ink-70)}
+.said{margin-top:18px;font-size:14px}
+.said h3{margin:0;font-size:14px}
+.said ul{margin:4px 0 0;padding-left:20px;color:var(--ink-70)}
+.said ul+h3{margin-top:12px}
+
+.levels{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.levels button{min-height:40px;padding:6px 12px;border:1px solid rgba(220,230,240,.45);border-radius:6px;background:transparent;
+  color:inherit;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;cursor:pointer}
+.levels button:hover{border-color:var(--code-ink)}
+.levels button[aria-pressed="true"]{background:var(--tape);border-color:var(--tape);color:var(--tape-text);font-weight:500}
+.travels :focus-visible,.levels button:focus-visible{outline-color:var(--tape)}
+.level-note{margin:12px 0 0;font-size:14px;min-height:3.2em}
+.travels pre{margin:14px 0 0;max-height:460px;overflow:auto;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;
+  font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* the two documents being compared, which can be edited */
+.files{border-top:1px dashed #D8D3C6;padding:0 24px}
+.files summary{padding:16px 0;font-weight:600;font-size:15px;cursor:pointer}
+.files .two{display:flex;flex-wrap:wrap;gap:18px;padding-bottom:22px}
+.files .one{flex:1 1 360px;min-width:0}
+.files textarea{margin-top:6px;height:340px;resize:vertical;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;line-height:1.5}
+@media(max-width:840px){.files textarea{font-size:16px}}
+.files .hint{margin:0 0 14px;font-size:14px;color:var(--ink-70)}
+@media(max-width:640px){.controls,.answer,.travels{padding-left:16px;padding-right:16px}
+  .files,.message{padding-left:16px;padding-right:16px}}
+
+/* what stands behind the answer */
+.facts{margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 32px}
+.facts h3{margin:0;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:19px;font-weight:600}
+.facts p{margin:6px 0 0;font-size:15px;color:var(--ink-70);overflow-wrap:anywhere}
+.mono{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.88em}
+
+.together{margin-top:72px}
+.together p{color:var(--ink-70);max-width:64ch;margin:12px 0 0}
+/* the command: on one line where it fits, wrapped on a phone rather than scrolling the page sideways */
+.cmd{margin:16px 0 0;width:max-content;max-width:100%;padding:14px 18px;border-radius:var(--radius);box-shadow:var(--shadow);
+  background:var(--code);color:var(--code-ink);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;
+  font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+
+footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--rule)}
+/* the legal line, as on the home page */
+footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:640px){footer .legal{flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://agiofit.org/it/try/">
+<link rel="alternate" hreflang="en" href="https://agiofit.org/try/">
+<link rel="alternate" hreflang="it" href="https://agiofit.org/it/try/">
+<link rel="alternate" hreflang="fr" href="https://agiofit.org/fr/try/">
+<link rel="alternate" hreflang="x-default" href="https://agiofit.org/try/">
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site">
+  <div class="sitenav-inner">
+    <a class="sitenav-mark" href="/it/"><svg width="22" height="22" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</a>
+    <a class="sitenav-link" href="/it/">Panoramica</a>
+    <a class="sitenav-link" href="/it/guide/">Guida</a>
+    <a class="sitenav-link" href="/it/builder/">Builder</a>
+    <a class="sitenav-link" href="/it/#schemas">Schemi</a>
+    <!-- build.py writes the three links of each page; these are the English page's -->
+    <div class="sitenav-lang" role="group" aria-label="Language / Lingua / Langue">
+      <a href="/try/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+      <a href="/it/try/" hreflang="it" lang="it" aria-label="IT, Italiano" aria-current="true">IT</a>
+      <a href="/fr/try/" hreflang="fr" lang="fr" aria-label="FR, Français">FR</a>
+    </div>
+    <span class="sitenav-ver">v0.2 draft</span>
+    <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
+  </div>
+</nav>
+
+<div class="page">
+  <main>
+  <div class="head">
+    <h1>Prova un confronto</h1>
+    <p class="lede">Scegli una persona e una camicia. Vedi la taglia e i motivi; accanto, esattamente ciò che riceverebbe un negozio. Avviene tutto in questa pagina: niente da installare, nessuna registrazione, e non viene inviato nulla.</p>
+  </div>
+
+  <section class="demo" aria-label="Confronto">
+    <div class="controls">
+      <div class="groups">
+        <div>
+          <p class="control-label" id="l-person">Persona</p>
+          <div class="choices" role="group" aria-labelledby="l-person">
+          <button type="button" data-person="mature" aria-pressed="true">
+            <span class="choice-name">Esempio misurato</span>
+            <span class="choice-desc">misure e acquisti passati</span>
+          </button>
+          <button type="button" data-person="cold-start" aria-pressed="false">
+            <span class="choice-name">Esempio senza misure</span>
+            <span class="choice-desc">un acquisto passato</span>
+          </button>
+          <button type="button" data-person="own" aria-pressed="false">
+            <span class="choice-name">Tu</span>
+            <span class="choice-desc">scrivi qualche misura</span>
+          </button>
+          <button type="button" data-person="file" aria-pressed="false">
+            <span class="choice-name">Apri un file…</span>
+            <span class="choice-desc">un Fit Profile</span>
+          </button>
+          </div>
+        </div>
+        <div>
+          <p class="control-label" id="l-garment">Capo</p>
+          <div class="choices" role="group" aria-labelledby="l-garment">
+          <button type="button" data-garment="example" aria-pressed="true">
+            <span class="choice-name">Camicia di esempio</span>
+            <span class="choice-desc">taglie da 39 a 42, marca inventata</span>
+          </button>
+          <button type="button" data-garment="file" aria-pressed="false">
+            <span class="choice-name">Apri un file…</span>
+            <span class="choice-desc">un Cut Profile</span>
+          </button>
+          </div>
+        </div>
+      </div>
+      <input type="file" id="file-person" accept=".json,application/json" hidden>
+      <input type="file" id="file-garment" accept=".json,application/json" hidden>
+
+      <div class="own" id="own" hidden>
+        <div class="own-grid">
+          <div class="field"><label for="m-neck_circumference">Collo</label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
+          <div class="field"><label for="m-shoulder_width">Spalle</label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
+          <div class="field"><label for="m-chest_circumference">Torace</label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
+          <div class="field"><label for="m-waist_circumference">Vita</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
+          <div class="field"><label for="m-arm_length">Braccio</label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
+          <div class="field"><label for="unit">Unità</label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
+          <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
+               profile made here is not a file anyone keeps -->
+          <div class="field source"><label for="source">Come le hai prese?</label><select id="source">
+            <option value="self_reported" selected>A memoria, o a occhio</option>
+            <option value="tape_measured">Con il metro, oggi</option>
+          </select></div>
+        </div>
+        <p class="note">Il tuo corpo, non un capo. Salta ciò che non sai: la risposta sarà meno sicura. Il <a href="/it/builder/fit-profile/">builder del Fit Profile</a> mostra dove va il metro.</p>
+      </div>
+
+      <div class="go">
+        <button class="btn" type="button" id="compare">Confronta</button>
+        <p id="status" role="status">La prima volta carica Python, circa 6 MB. Dopo è immediato.</p>
+      </div>
+      <noscript><p>Questa pagina richiede JavaScript.</p></noscript>
+    </div>
+
+    <div class="message bad" id="stopped" role="alert" hidden></div>
+    <div class="message warn" id="remarks" hidden></div>
+
+    <div class="panes" id="panes" hidden>
+      <section class="answer" aria-labelledby="t-answer">
+        <h2 id="t-answer">Che cosa vedi tu</h2>
+        <p class="pane-sub">La risposta completa, solo per la persona.</p>
+        <div id="answer"></div>
+      </section>
+      <section class="travels" aria-labelledby="t-travels">
+        <h2 id="t-travels">Che cosa riceverebbe il negozio</h2>
+        <p class="pane-sub">Il report intero, al livello che la persona consente.</p>
+        <div class="levels" role="group" aria-label="Livello di disclosure">
+          <button type="button" data-level="result_only" aria-pressed="false">result_only</button>
+          <button type="button" data-level="explained" aria-pressed="false">explained</button>
+          <button type="button" data-level="scoped" aria-pressed="false">scoped</button>
+          <button type="button" data-level="full" aria-pressed="false">full</button>
+        </div>
+        <p class="level-note" id="level-note"></p>
+        <pre id="report" tabindex="0" role="region" aria-label="Il report, in JSON"></pre>
+      </section>
+    </div>
+
+    <details class="files" id="files">
+      <summary>I due file a confronto</summary>
+      <p class="hint">Cambia quello che vuoi e confronta di nuovo. Le modifiche restano in questa pagina.</p>
+      <div class="two">
+        <div class="one"><label class="file-label" for="profile">Fit Profile, la persona</label><textarea id="profile" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
+        <div class="one"><label class="file-label" for="garment">Cut Profile, il capo</label><textarea id="garment" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="together">
+    <h2>Che cosa c’è dietro la risposta</h2>
+    <div class="facts">
+      <div>
+        <h3>Il programma pubblicato</h3>
+        <p>La risposta viene da <a href="https://pypi.org/project/agiofit/0.2.3/">agiofit 0.2.3</a>, lo stesso file che sta su PyPI, invariato, eseguito in <a href="https://pyodide.org/">Pyodide</a>. Se cambia un byte, il browser lo rifiuta. La pagina non ha un algoritmo suo.</p>
+      </div>
+      <div>
+        <h3>Nulla viene inviato o conservato</h3>
+        <p>Il browser ha l’ordine di rifiutare ogni connessione da questa pagina verso altri siti, e questo sito si limita a servire file. Puoi controllare nella scheda di rete. Chiusa la pagina, ciò che hai scritto non c’è più.</p>
+      </div>
+      <div>
+        <h3>Una dimostrazione</h3>
+        <p>Agio Fit definisce i documenti e la forma della risposta. Questo modo di calcolarla è un esempio, e altri sono liberi di fare meglio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="together">
+    <h2>Con file tuoi</h2>
+    <p>Misura un capo con il <a href="/it/builder/cut-profile/">builder del Cut Profile</a> e apri qui il file. Per fare lo stesso confronto sul tuo computer, con Python 3.10 o successivo:</p>
+    <pre class="cmd"><code>pip install agiofit
+python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained</code></pre>
+    <p>Come si combinano i pezzi è nella <a href="/it/guide/">guida</a>; la specifica e il codice sono su <a href="https://github.com/agiofit/agiofit">GitHub</a>.</p>
+  </section>
+  </main>
+
+  <footer>
+    <div class="legal">
+      <span>© 2026 Antonio Ferraioli. Agio Fit, un progetto personale di <a href="https://github.com/antferr">antferr</a>.</span>
+      <span>spec: CC BY 4.0, code: Apache-2.0, <a href="https://github.com/agiofit">github.com/agiofit</a></span>
+    </div>
+  </footer>
+</div>
+
+<script src="/builder/ajv2020.bundle.js"
+        integrity="sha384-BD14ZYKsZds1BCMmD60Ia0dGf/TSWRFJVKHkaSGpeJH0tXm3I9A5KTO0ym42fg00"
+        crossorigin="anonymous"></script>
+<script>
+"use strict";
+
+/* This page computes nothing. It hands two texts to agiofit.cli, the published command line tool,
+   running in Pyodide, and shows what it prints. */
+
+/* The wheel as published on PyPI. build.py checks that this file is in try/ and has this hash;
+   the browser checks the hash again. */
+const WHEEL = "/try/agiofit-0.2.3-py3-none-any.whl";
+const WHEEL_SHA256 = "sha256-dt273CcY7OxcLv9ugrK/4JCQCmaHIBVV9jAk+nHwVnk=";
+
+const EXAMPLES = {
+  "mature": "/try/examples/profile-mature.json",
+  "cold-start": "/try/examples/profile-cold-start.json",
+  "example": "/try/examples/cut-shirt.json"
+};
+const SCHEMAS = {
+  profile: "/schemas/v0.2/fit-profile.schema.json",
+  garment: "/schemas/v0.2/cut-profile.schema.json"
+};
+const MAX_FILE = 1000000;
+
+const UI_BY_LANG = {
+  en: {
+    loading: "Loading Python, about 6 MB. Only the first time…",
+    answered: (size, confidence) => (size ? "Size " + size : "No size") + ", confidence " + confidence + ". Change anything above and the answer follows.",
+    loadFail: "Python could not be loaded here. It takes a recent browser: Chrome 119, Firefox 124, Safari 17.4 or later. The same comparison runs on your computer with the commands below.",
+    fileFail: "The file could not be read.",
+    fileBig: "The file is larger than 1 MB: it is not one of these documents.",
+    notNumber: "Write just the number, such as 98 or 41.5.",
+    needOne: "Type at least one measurement.",
+    english: "",
+    schema: { profile: "The Fit Profile does not follow its schema. The answer below may rest on less than the file says:",
+              garment: "The Cut Profile does not follow its schema. The answer below may rest on less than the file says:" },
+    schemaFail: "The files could not be checked against their schemas.",
+    more: (n) => "and " + n + " more",
+    noSize: "No size named", confidence: "confidence", others: "Other sizes, with their score: ",
+    zone: "Zone", verdict: "Assessment", ease: "Ease", intended: "Intended",
+    caption: "Zone by zone",
+    easeNote: "Ease is the room between body and garment, in cm.",
+    critical: "critical for this garment",
+    caveats: "Worth knowing", improve: "To be surer",
+    assessment: { as_cut: "As cut", snug: "Snug", roomy: "Roomy", too_tight: "Too tight", too_loose: "Too loose", unknown: "Not assessable" },
+    zones: { chest: "Chest", waist: "Waist", hip: "Hip", thigh: "Thigh", neck: "Neck", shoulders: "Shoulders", sleeve_length: "Sleeve", inseam: "Inseam", overall: "Overall" },
+    byDefault: "This person’s default. ",
+    levels: {
+      result_only: "A size, how sure it is, and any caveat. No measurement, no reason.",
+      explained: "The reasons too, in words. No centimetres: with the garment’s published measurements, a subtraction would give the body’s.",
+      scoped: "The ease in centimetres too. From this level on, the shop can work out body measurements by subtraction.",
+      full: "Everything a report holds. The profile itself is not in it: no level carries it."
+    }
+  },
+  it: {
+    loading: "Carico Python, circa 6 MB. Solo la prima volta…",
+    answered: (size, confidence) => (size ? "Taglia " + size : "Nessuna taglia") + ", confidenza " + confidence + ". Cambia qualcosa qui sopra e la risposta si aggiorna.",
+    loadFail: "Qui non è stato possibile caricare Python. Serve un browser recente: Chrome 119, Firefox 124, Safari 17.4 o successivi. Lo stesso confronto si fa sul tuo computer con i comandi qui sotto.",
+    fileFail: "Non è stato possibile leggere il file.",
+    fileBig: "Il file supera 1 MB: non è uno di questi documenti.",
+    notNumber: "Scrivi solo il numero, come 98 o 41,5.",
+    needOne: "Scrivi almeno una misura.",
+    english: "Le frasi del programma sono in inglese, come le scrive.",
+    schema: { profile: "Il Fit Profile non segue il suo schema. La risposta qui sotto può basarsi su meno di quanto dice il file:",
+              garment: "Il Cut Profile non segue il suo schema. La risposta qui sotto può basarsi su meno di quanto dice il file:" },
+    schemaFail: "Non è stato possibile verificare i file con i loro schemi.",
+    more: (n) => "e altri " + n,
+    noSize: "Nessuna taglia indicata", confidence: "confidenza", others: "Altre taglie, con il punteggio: ",
+    zone: "Zona", verdict: "Giudizio", ease: "Agio", intended: "Previsto",
+    caption: "Zona per zona",
+    easeNote: "L’agio è lo spazio tra corpo e capo, in cm.",
+    critical: "critica per questo capo",
+    caveats: "Da sapere", improve: "Per una risposta più sicura",
+    assessment: { as_cut: "Come da taglio", snug: "Aderente", roomy: "Abbondante", too_tight: "Troppo stretto", too_loose: "Troppo largo", unknown: "Non valutabile" },
+    zones: { chest: "Torace", waist: "Vita", hip: "Fianchi", thigh: "Coscia", neck: "Collo", shoulders: "Spalle", sleeve_length: "Manica", inseam: "Interno gamba", overall: "Complessiva" },
+    byDefault: "Il livello predefinito di questa persona. ",
+    levels: {
+      result_only: "Una taglia, quanto è sicura ed eventuali avvertenze. Nessuna misura, nessun motivo.",
+      explained: "Anche i motivi, a parole. Niente centimetri: con le misure pubblicate del capo, una sottrazione darebbe quelle del corpo.",
+      scoped: "Anche l’agio in centimetri. Da questo livello in poi il negozio può ricavare le misure del corpo con una sottrazione.",
+      full: "Tutto ciò che un report contiene. Il profilo non c’è: nessun livello lo porta."
+    }
+  },
+  fr: {
+    loading: "Chargement de Python, environ 6 Mo. Seulement la première fois…",
+    answered: (size, confidence) => (size ? "Taille " + size : "Aucune taille") + ", confiance " + confidence + ". Changez quelque chose ci-dessus et la réponse suit.",
+    loadFail: "Python n’a pas pu être chargé ici. Il faut un navigateur récent : Chrome 119, Firefox 124, Safari 17.4 ou plus. La même comparaison se fait sur votre ordinateur avec les commandes ci-dessous.",
+    fileFail: "Le fichier n’a pas pu être lu.",
+    fileBig: "Le fichier dépasse 1 Mo : ce n’est pas un de ces documents.",
+    notNumber: "Écrivez seulement le nombre, comme 98 ou 41,5.",
+    needOne: "Écrivez au moins une mesure.",
+    english: "Les phrases du programme sont en anglais, telles qu’il les écrit.",
+    schema: { profile: "Le Fit Profile ne suit pas son schéma. La réponse ci-dessous peut reposer sur moins que ce que dit le fichier :",
+              garment: "Le Cut Profile ne suit pas son schéma. La réponse ci-dessous peut reposer sur moins que ce que dit le fichier :" },
+    schemaFail: "Les fichiers n’ont pas pu être vérifiés avec leurs schémas.",
+    more: (n) => "et " + n + " de plus",
+    noSize: "Aucune taille indiquée", confidence: "confiance", others: "Autres tailles, avec leur score : ",
+    zone: "Zone", verdict: "Jugement", ease: "Aisance", intended: "Prévue",
+    caption: "Zone par zone",
+    easeNote: "L’aisance est l’espace entre le corps et le vêtement, en cm.",
+    critical: "critique pour ce vêtement",
+    caveats: "À savoir", improve: "Pour une réponse plus sûre",
+    assessment: { as_cut: "Conforme à la coupe", snug: "Ajusté", roomy: "Ample", too_tight: "Trop serré", too_loose: "Trop large", unknown: "Non évaluable" },
+    zones: { chest: "Poitrine", waist: "Taille", hip: "Hanches", thigh: "Cuisse", neck: "Col", shoulders: "Épaules", sleeve_length: "Manche", inseam: "Entrejambe", overall: "Ensemble" },
+    byDefault: "Le niveau par défaut de cette personne. ",
+    levels: {
+      result_only: "Une taille, son degré de certitude et d’éventuels avertissements. Aucune mesure, aucune raison.",
+      explained: "Les raisons aussi, en mots. Pas de centimètres : avec les mesures publiées du vêtement, une soustraction donnerait celles du corps.",
+      scoped: "L’aisance en centimètres aussi. À partir de ce niveau, la boutique peut déduire les mesures du corps par soustraction.",
+      full: "Tout ce que contient un rapport. Le profil n’y est pas : aucun niveau ne le porte."
+    }
+  }
+};
+const UI = UI_BY_LANG[document.documentElement.lang] || UI_BY_LANG.en;
+
+const $ = (id) => document.getElementById(id);
+const inputs = [...document.querySelectorAll(".own input")];
+
+/* person and garment are what is chosen; level is null until the visitor picks one, and the
+   profile's own default then applies, as in the command line tool. */
+const state = { person: "mature", garment: "example", level: null };
+let started = false;    // the first comparison is asked for; after that the answer follows the inputs
+
+/* ------------------------------------------------------------------ Python */
+const PYTHON = `
+import io, os
+from contextlib import redirect_stderr, redirect_stdout
+from agiofit import cli
+
+os.makedirs("/compare", exist_ok=True)
+os.chdir("/compare")
+
+def compare(profile, garment, level):
+    for name, text in (("fit-profile.json", profile), ("cut-profile.json", garment)):
+        with open(name, "w", encoding="utf-8") as f:
+            f.write(text)
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        status = cli.main(["fit-profile.json", "cut-profile.json"] + ([level] if level else []))
+    return [status, out.getvalue(), err.getvalue()]
+
+compare
+`;
+
+let python = null;
+let loaded = false;
+function loadPython() {
+  if (!python) {
+    python = (async () => {
+      const wheel = fetch(WHEEL, { integrity: WHEEL_SHA256 }).then(ok).then(r => r.arrayBuffer());
+      const { loadPyodide } = await import("/try/pyodide/pyodide.mjs");
+      const pyodide = await loadPyodide();
+      pyodide.unpackArchive(await wheel, "wheel");
+      const compare = pyodide.runPython(PYTHON);
+      loaded = true;
+      return compare;
+    })();
+    python.catch(() => { python = null; });    // the next press tries again
+  }
+  return python;
+}
+
+function ok(response) {
+  if (!response.ok) throw new Error(response.url + " " + response.status);
+  return response;
+}
+
+/* One run of the command line tool: {status, out, err}. */
+function run(compare, level) {
+  const result = compare($("profile").value, $("garment").value, level);
+  const [status, out, err] = result.toJs();
+  result.destroy();
+  return { status, out, err };
+}
+
+/* ----------------------------------------------------------------- schemas */
+/* The command line tool is not a validator, and says so: a file that departs from its schema may
+   still get an answer. The page says where it departs. */
+let validators = null;
+function loadValidators() {
+  if (!validators) {
+    validators = Promise.all(Object.entries(SCHEMAS).map(async ([key, url]) => {
+      const schema = await fetch(url).then(ok).then(r => r.json());
+      const { Ajv2020, addFormats } = globalThis.AgioAjv;
+      const ajv = new (Ajv2020.default || Ajv2020)({ allErrors: true, strict: false });
+      (addFormats.default || addFormats)(ajv);
+      return [key, ajv.compile(schema)];
+    })).then(Object.fromEntries);
+    validators.catch(() => { validators = null; });
+  }
+  return validators;
+}
+
+/* What the schema objects to, in its own words. Text that is not JSON is left to the tool. */
+function objections(validate, text) {
+  let document;
+  try { document = JSON.parse(text.replace(/^\uFEFF/, "")); } catch { return []; }
+  if (validate(document)) return [];
+  return [...new Set(validate.errors.map(e =>
+    (e.instancePath || "/") + " " + e.message
+    + (e.params.additionalProperty ? ": " + e.params.additionalProperty : "")))];
+}
+
+/* ----------------------------------------------------------------- showing */
+/* Everything goes in as text, never as HTML: a file may hold anything. */
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+/* A sentence of the program, always in English. */
+function english(tag, text) {
+  const node = el(tag, text);
+  node.lang = "en";
+  return node;
+}
+
+function list(items) {
+  const ul = el("ul");
+  for (const item of items) ul.append(english("li", item));
+  return ul;
+}
+
+const cm = (n) => (n < 0 ? "−" : "") + Math.abs(n).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 });
+
+function stop(text, isProgram) {
+  const box = $("stopped");
+  box.replaceChildren(isProgram ? english("p", text) : el("p", text));
+  box.hidden = false;
+  $("remarks").hidden = true;
+  $("panes").hidden = true;
+  $("status").textContent = "";
+}
+
+function showAnswer(r) {
+  const box = $("answer");
+  box.replaceChildren();
+
+  const outcome = el("div", undefined, "outcome");
+  outcome.append(el("p", r.recommended_size || UI.noSize, r.recommended_size ? "size" : "size none"));
+  const confidence = el("div", undefined, "confidence");
+  const line = el("p");
+  line.append(el("span", UI.confidence), el("b", r.confidence.toFixed(2)));
+  const bar = el("div", undefined, "bar");
+  bar.append(el("div"));
+  bar.firstChild.style.width = r.confidence * 100 + "%";
+  confidence.append(line, bar);
+  outcome.append(confidence);
+  box.append(outcome);
+
+  if (r.alternatives && r.alternatives.length) {
+    box.append(el("p", UI.others + r.alternatives.map(a =>
+      a.size_label + (a.score === undefined ? "" : " (" + a.score.toFixed(2) + ")")).join(", ") + ".", "others"));
+  }
+
+  const lines = r.explanation || [];
+  if (lines.length) {
+    const measured = lines.some(l => l.ease_cm !== undefined);
+    const table = el("table");
+    table.append(el("caption", UI.caption, "visually-hidden"));
+    const head = table.createTHead().insertRow();
+    for (const [text, numeric] of [[UI.zone], [UI.verdict]].concat(measured ? [[UI.ease, true], [UI.intended, true]] : [])) {
+      const th = el("th", text, numeric ? "n" : "");
+      th.scope = "col";
+      head.append(th);
+    }
+    const rows = table.createTBody();
+    for (const l of lines) {
+      const tr = rows.insertRow();
+      const zone = el("td", UI.zones[l.zone] || l.zone);
+      if (l.critical) zone.append(el("small", UI.critical));
+      const verdict = el("td");
+      verdict.append(el("span", UI.assessment[l.assessment] || l.assessment, "v-" + l.assessment));
+      if (l.note) verdict.append(english("small", l.note));
+      tr.append(zone, verdict);
+      if (measured) {
+        tr.append(el("td", l.ease_cm === undefined ? "" : cm(l.ease_cm), "n"));
+        tr.append(el("td", l.intended_ease_cm ? l.intended_ease_cm.map(cm).join(" / ") : "", "n"));
+      }
+    }
+    box.append(table);
+    if (measured) box.append(el("p", UI.easeNote, "table-note"));
+  }
+
+  const said = el("div", undefined, "said");
+  for (const [title, items] of [[UI.caveats, r.caveats], [UI.improve, r.improve_by]]) {
+    if (items && items.length) said.append(el("h3", title), list(items));
+  }
+  const sentences = said.childNodes.length || lines.some(l => l.note);
+  if (sentences && UI.english) said.append(el("p", UI.english, "table-note"));
+  if (said.childNodes.length) box.append(said);
+}
+
+function showReport(text, level, isDefault) {
+  for (const b of document.querySelectorAll("[data-level]")) b.setAttribute("aria-pressed", String(b.dataset.level === level));
+  $("level-note").textContent = (isDefault ? UI.byDefault : "") + UI.levels[level];
+  $("report").textContent = text;
+}
+
+function showRemarks(found, unread) {
+  const box = $("remarks");
+  box.replaceChildren();
+  for (const key of ["profile", "garment"]) {
+    const lines = found[key];
+    if (!lines.length) continue;
+    box.append(el("p", UI.schema[key]), list(lines.slice(0, 5)));
+    if (lines.length > 5) box.append(el("p", UI.more(lines.length - 5)));
+  }
+  if (found.failed) box.append(el("p", UI.schemaFail));
+  if (unread) box.append(english("p", unread));
+  box.hidden = !box.childNodes.length;
+}
+
+/* ----------------------------------------------------------- the comparison */
+let busy = false;
+async function compareNow() {
+  started = true;
+  if (busy) return;    // the run that is waiting reads the inputs as they are when it starts
+  busy = true;
+  if (!loaded) $("status").textContent = UI.loading;
+  try {
+    let compare;
+    const checks = loadValidators().catch(() => null);
+    try {
+      await examples;
+      compare = await loadPython();
+    } catch (error) {
+      console.error(error);
+      stop(UI.loadFail);
+      return;
+    }
+    const validate = await checks;
+    if (state.person === "own" && !writeOwn()) return;
+
+    /* the person's own view, then what leaves: at the profile's default, or at the level picked */
+    const full = run(compare, "full");
+    if (full.status !== 0) { stop(full.err.trim(), true); return; }
+    const byDefault = run(compare, null);
+    if (byDefault.status !== 0) { stop(byDefault.err.trim(), true); return; }
+    const defaultLevel = JSON.parse(byDefault.out).disclosure_level;
+    const level = state.level || defaultLevel;
+    const travels = level === defaultLevel ? byDefault : run(compare, level);
+
+    const report = JSON.parse(full.out);
+    showAnswer(report);
+    showReport(travels.out.trim(), level, level === defaultLevel);
+    showRemarks({
+      profile: validate ? objections(validate.profile, $("profile").value) : [],
+      garment: validate ? objections(validate.garment, $("garment").value) : [],
+      failed: !validate
+    }, full.err.trim());
+    $("stopped").hidden = true;
+    $("panes").hidden = false;
+    $("status").textContent = UI.answered(report.recommended_size, report.confidence.toFixed(2));
+  } catch (error) {
+    console.error(error);
+    python = null;    // Python may have stopped for good: the next comparison loads it again
+    loaded = false;
+    stop(String(error.message || error).trim().split("\n").pop(), true);
+  } finally {
+    busy = false;
+  }
+}
+
+let timer = 0;
+function follow() {
+  if (!started) return;
+  clearTimeout(timer);
+  timer = setTimeout(compareNow, 300);
+}
+
+/* ------------------------------------------------------------- the choices */
+const examples = Promise.all(Object.entries(EXAMPLES).map(async ([key, url]) =>
+  [key, await fetch(url).then(ok).then(r => r.text())])).then(Object.fromEntries);
+
+function press(attribute, value) {
+  for (const b of document.querySelectorAll("[data-" + attribute + "]")) {
+    b.setAttribute("aria-pressed", String(b.dataset[attribute] === value));
+  }
+}
+
+/* A new person brings their own default level. */
+function choosePerson(value, text) {
+  state.person = value;
+  state.level = null;
+  press("person", value);
+  $("own").hidden = value !== "own";
+  if (text !== undefined) $("profile").value = text;
+}
+
+function chooseGarment(value, text) {
+  state.garment = value;
+  press("garment", value);
+  $("garment").value = text;
+}
+
+for (const b of document.querySelectorAll("[data-person]")) {
+  b.addEventListener("click", async () => {
+    const value = b.dataset.person;
+    if (value === "file") { $("file-person").click(); return; }
+    if (value === "own") {
+      choosePerson("own", "");
+      inputs[0].focus();
+      if (inputs.some(i => i.value.trim())) follow();
+      else { $("panes").hidden = true; $("stopped").hidden = true; $("remarks").hidden = true; $("status").textContent = UI.needOne; }
+      return;
+    }
+    choosePerson(value, (await examples)[value]);
+    follow();
+  });
+}
+document.querySelector("[data-garment=example]").addEventListener("click", async () => {
+  chooseGarment("example", (await examples).example);
+  follow();
+});
+document.querySelector("[data-garment=file]").addEventListener("click", () => $("file-garment").click());
+
+/* The file is read here and goes nowhere. Nothing changes until one is picked. */
+for (const [id, choose] of [["file-person", choosePerson], ["file-garment", chooseGarment]]) {
+  $(id).addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > MAX_FILE) { stop(UI.fileBig); return; }
+      choose("file", await file.text());
+      follow();
+    } catch {
+      stop(UI.fileFail);
+    } finally {
+      e.target.value = "";    // the same file can be picked again after a change
+    }
+  });
+}
+
+for (const b of document.querySelectorAll("[data-level]")) {
+  b.addEventListener("click", () => { state.level = b.dataset.level; compareNow(); });
+}
+
+/* The visitor's measurements as a Fit Profile, with what the Fit Profile builder would write.
+   False when there is nothing to compare yet. */
+function writeOwn() {
+  const unit = $("unit").value;
+  const now = new Date().toISOString();
+  const measurements = {};
+  let wrong = false;
+  for (const input of inputs) {
+    const text = input.value.trim().replace(",", ".");
+    const bad = text !== "" && !(/^(\d+\.?\d*|\.\d+)$/.test(text) && Number(text) > 0);
+    input.toggleAttribute("aria-invalid", false);
+    if (bad) { input.setAttribute("aria-invalid", "true"); wrong = true; }
+    else if (text !== "") measurements[input.dataset.key] = { value: Number(text), unit, source: $("source").value, observed_at: now };
+  }
+  if (wrong || !Object.keys(measurements).length) {
+    stop(wrong ? UI.notNumber : UI.needOne);
+    return false;
+  }
+  $("profile").value = JSON.stringify({
+    schema_version: "0.2.0",
+    profile_id: crypto.randomUUID(),
+    updated_at: now,
+    units: { length: unit },
+    body: { measurements },
+    disclosure_defaults: { default_level: "result_only" }
+  }, null, 2);
+  return true;
+}
+
+$("compare").addEventListener("click", compareNow);
+$("own").addEventListener("input", follow);
+/* A text changed by hand is no longer made from the fields. */
+$("profile").addEventListener("input", () => {
+  if (state.person === "own") choosePerson("file");
+  follow();
+});
+$("garment").addEventListener("input", follow);
+for (const input of inputs) {
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") compareNow(); });
+}
+
+/* As the page opens: the measured example and the shirt. Nothing is written to any storage of the
+   browser, and a page it brings back from its memory starts over. */
+async function reset() {
+  for (const field of document.querySelectorAll(".own input")) field.value = "";
+  $("unit").value = "cm";
+  $("source").value = "self_reported";
+  $("panes").hidden = $("stopped").hidden = $("remarks").hidden = true;
+  started = false;
+  const texts = await examples;
+  choosePerson("mature", texts.mature);
+  chooseGarment("example", texts.example);
+}
+reset().catch(console.error);
+addEventListener("pageshow", (e) => { if (e.persisted) reset(); });
+</script>
+</body>
+</html>

@@ -179,14 +179,14 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
     <section class="card">
       <p class="writes">Fit Profile</p>
       <h2>Write your own profile</h2>
-      <p class="what">Your body measurements, in a Fit Profile that stays on your device. For trying the model with the command line.</p>
+      <p class="what">Your body measurements, in a Fit Profile that stays on your device. For trying the model.</p>
       <a class="card-link" href="/builder/fit-profile/">Fit Profile builder</a>
     </section>
   </div>
 
   <section class="together">
     <h2>Try them together</h2>
-    <p>With a Fit Profile and a Cut Profile, here one of a shirt, in the same folder, the reference implementation compares them on your computer, and nothing leaves it:</p>
+    <p>Open a Fit Profile and a Cut Profile in <a href="/try/">Try a comparison</a>: the reference implementation compares them in the browser, and nothing is sent. Or run it on your computer, with the two files in the same folder, here with a shirt:</p>
     <pre class="cmd"><code>pip install agiofit
 python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained</code></pre>
     <p>The first line installs it, and is needed only once. It takes Python 3.10 or later. To run the examples too, follow the <a href="https://github.com/agiofit/agiofit#quickstart">Quickstart</a> in the README.</p>

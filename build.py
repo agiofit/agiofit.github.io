@@ -20,7 +20,8 @@ Before writing, every page is checked: no element of another language left, span
 balanced, every head text and attribute translated, no call to setLang left, and in the site
 bar one language group holding three links to the right pages, in order, with only the page's
 own language marked current. The Cut Profile builder's options for "Measured by", "Cut" and
-"Does the fabric stretch?" are checked against the schema the builder validates with, and every
+"Does the fabric stretch?" are checked against the schema the builder validates with, and the
+wheel the Try page runs against the hash the page asks the browser to check, and every
 agiofit.org link in llms.txt against the sitemap list. If one check fails, nothing is written.
 Each file written is read back at once; if one does not hold what was meant, nothing more is
 written.
@@ -32,8 +33,11 @@ written.
                                              /fr/builder/cut-profile/
     _src/builder/fit-profile/index.html  ->  /builder/fit-profile/  /it/builder/fit-profile/
                                              /fr/builder/fit-profile/
+    _src/try/index.html                  ->  /try/  /it/try/  /fr/try/
 """
 
+import base64
+import hashlib
 import json
 import re
 import sys
@@ -69,6 +73,7 @@ PAGES = {
     "builder/index.html": "builder/",
     "builder/cut-profile/index.html": "builder/cut-profile/",
     "builder/fit-profile/index.html": "builder/fit-profile/",
+    "try/index.html": "try/",
 }
 
 
@@ -307,12 +312,13 @@ def build_page(source: str, page: str, lang: str) -> str:
                r"\g<1>%s/%s\g<2>" % (SITE, out_path(page, lang)), h)
 
     # 4. every internal link is absolute, so a page works from any folder; and inside a
-    #    language folder the guide and builder links point at that language's pages, the
+    #    language folder the guide, builder and try links point at that language's pages, the
     #    builders under /builder/ included
     h = re.sub(r'href="(?!http|#|mailto|/)([^"]+)"', r'href="/\1"', h)
     if lang != "en":
         h = h.replace('href="/guide/"', 'href="/%s/guide/"' % lang)
         h = h.replace('href="/builder/', 'href="/%s/builder/' % lang)
+        h = h.replace('href="/try/"', 'href="/%s/try/"' % lang)
         h = h.replace('href="/"', 'href="/%s/"' % lang)
         h = h.replace('href="/#schemas"', 'href="/%s/#schemas"' % lang)
 
@@ -418,6 +424,36 @@ def check_builder() -> tuple:
     return problems, summary
 
 
+TRY_PAGE = "try/index.html"
+
+
+def check_wheel() -> tuple:
+    """The wheel the Try page runs: the file its WHEEL names, with the hash its WHEEL_SHA256 gives,
+    the only wheel in the folder, and the version its text says. With another hash the browser
+    would refuse it, and the page would answer nobody. Returns (problems, summary).
+    """
+    name = "_src/" + TRY_PAGE
+    text = (SRC / TRY_PAGE).read_text(encoding="utf-8")
+    url = re.search(r'\bWHEEL = "(/try/agiofit-([\d.]+)-py3-none-any\.whl)"', text)
+    want = re.search(r'\bWHEEL_SHA256 = "sha256-([^"]+)"', text)
+    if not url or not want:
+        return [f"WHEEL or WHEEL_SHA256 not found in {name}"], ""
+    wheel = ROOT / url.group(1).lstrip("/")
+    if not wheel.is_file():
+        return [f"{url.group(1)} is missing"], ""
+    problems = []
+    others = [w.name for w in wheel.parent.glob("*.whl") if w != wheel]
+    if others:
+        problems.append(f"try/ holds another wheel: {', '.join(others)}")
+    got = base64.b64encode(hashlib.sha256(wheel.read_bytes()).digest()).decode()
+    if got != want.group(1):
+        problems.append(f"{wheel.name} has hash sha256-{got}, {name} expects sha256-{want.group(1)}")
+    said = set(re.findall(r"\bagiofit[ /](\d+\.\d+\.\d+)", text))
+    if said != {url.group(2)}:
+        problems.append(f"{name} speaks of agiofit {', '.join(sorted(said))} and runs {url.group(2)}")
+    return problems, f"{name}: {wheel.name} has the hash the page asks for"
+
+
 # a site link in llms.txt ends at whitespace or at the ")" that closes a Markdown link
 LLMS_LINK = re.compile(re.escape(SITE) + r"[^\s)]*")
 
@@ -521,6 +557,15 @@ def main() -> int:
         print("\n  Nothing written: the builder's options do not match its schema\n")
         return 1
     print(f"\n  {summary}")
+
+    problems, summary = check_wheel()
+    if problems:
+        print()
+        for p in problems:
+            print(f"  {p}")
+        print("\n  Nothing written: the Try page and its wheel do not match\n")
+        return 1
+    print(f"  {summary}")
 
     problems, links = check_llms(sitemap_urls)
     if problems:

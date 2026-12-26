@@ -323,8 +323,8 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
   <div class="head">
     <div class="intro">
       <h1>Builder de Fit Profile</h1>
-      <p class="lede" id="t-lede">Prenez vos mesures au mètre ruban et obtenez un fichier qui les contient, pour que l’implémentation de référence les compare à un vêtement sur votre propre ordinateur.</p>
-      <p class="sub" id="t-keeps">Cette page ne garde rien : aucun brouillon, aucune copie, et rien n’est envoyé. Elle ne compare rien non plus : la comparaison se fait sur votre ordinateur. Dans cette version, elle n’ouvre pas un fichier créé auparavant.</p>
+      <p class="lede" id="t-lede">Prenez vos mesures au mètre ruban et obtenez un fichier qui les contient, pour que l’implémentation de référence les compare à un vêtement.</p>
+      <p class="sub" id="t-keeps">Cette page ne garde rien : aucun brouillon, aucune copie, et rien n’est envoyé. Elle ne compare rien non plus : <a href="/fr/try/">une autre page</a> le fait, sans rien envoyer. Dans cette version, elle n’ouvre pas un fichier créé auparavant.</p>
       <nav class="steps" aria-label="Étapes">
         <a href="#step-1"><span class="sn">1</span>Avant de mesurer</a>
         <a href="#step-2"><span class="sn">2</span>Haut du corps</a>
@@ -573,7 +573,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
       <!-- shown once the file is downloaded -->
       <div class="try" id="try" hidden>
         <h3>Essayez-le avec un vêtement</h3>
-        <p>Placez fit-profile.json dans un dossier avec un Cut Profile, ici celui d’une chemise, et l’implémentation de référence les compare sur votre ordinateur :</p>
+        <p>Ouvrez fit-profile.json dans <a href="/fr/try/">Essayez une comparaison</a>, avec la chemise d’exemple ou un Cut Profile à vous : rien n’est envoyé. Ou placez les deux fichiers dans un dossier, ici avec une chemise, et comparez-les sur votre ordinateur :</p>
         <pre class="cmd"><code>python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained</code></pre>
         <p>Pas encore de Cut Profile ? Mesurez un vêtement avec le <a href="/fr/builder/cut-profile/">builder de Cut Profile</a>, ou suivez le <a href="https://github.com/agiofit/agiofit#quickstart">Quickstart</a> pour installer l’implémentation de référence.</p>
       </div>

@@ -323,8 +323,8 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
   <div class="head">
     <div class="intro">
       <h1>Fit Profile builder</h1>
-      <p class="lede" id="t-lede">Take your measurements with a tape and get a file that holds them, for the reference implementation to compare with a garment on your own computer.</p>
-      <p class="sub" id="t-keeps">This page keeps nothing: no draft, no copy, and nothing is sent. It compares nothing either: the comparison runs on your computer. In this version it does not open a file you made before.</p>
+      <p class="lede" id="t-lede">Take your measurements with a tape and get a file that holds them, for the reference implementation to compare with a garment.</p>
+      <p class="sub" id="t-keeps">This page keeps nothing: no draft, no copy, and nothing is sent. It compares nothing either: <a href="/try/">another page</a> does, without sending anything. In this version it does not open a file you made before.</p>
       <nav class="steps" aria-label="Steps">
         <a href="#step-1"><span class="sn">1</span>Before you measure</a>
         <a href="#step-2"><span class="sn">2</span>Upper body</a>
@@ -573,7 +573,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
       <!-- shown once the file is downloaded -->
       <div class="try" id="try" hidden>
         <h3>Try it with a garment</h3>
-        <p>Put fit-profile.json in a folder with a Cut Profile, here one of a shirt, and the reference implementation compares them on your computer:</p>
+        <p>Open fit-profile.json in <a href="/try/">Try a comparison</a>, with the example shirt or a Cut Profile of yours: nothing is sent. Or put the two files in a folder, here with a shirt, and compare them on your computer:</p>
         <pre class="cmd"><code>python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained</code></pre>
         <p>No Cut Profile yet? Measure a garment with the <a href="/builder/cut-profile/">Cut Profile builder</a>, or follow the <a href="https://github.com/agiofit/agiofit#quickstart">Quickstart</a> to install the reference implementation.</p>
       </div>
