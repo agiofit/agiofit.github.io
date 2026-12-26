@@ -21,9 +21,9 @@ balanced, every head text and attribute translated, no call to setLang left, and
 bar one language group holding three links to the right pages, in order, with only the page's
 own language marked current. The Cut Profile builder's options for "Measured by", "Cut" and
 "Does the fabric stretch?" are checked against the schema the builder validates with, and the
-wheel the Try page runs against the hash the page asks the browser to check, the sentences that
-page translates against the ones in the wheel, and every agiofit.org link in llms.txt against the
-sitemap list. If one check fails, nothing is written.
+wheel the Try and UCP pages run against the hash each asks the browser to check, the sentences
+those pages translate against the ones in the wheel, and every agiofit.org link in llms.txt
+against the sitemap list. If one check fails, nothing is written.
 Each file written is read back at once; if one does not hold what was meant, nothing more is
 written.
 
@@ -35,6 +35,7 @@ written.
     _src/builder/fit-profile/index.html  ->  /builder/fit-profile/  /it/builder/fit-profile/
                                              /fr/builder/fit-profile/
     _src/try/index.html                  ->  /try/  /it/try/  /fr/try/
+    _src/ucp/index.html                  ->  /ucp/  /it/ucp/  /fr/ucp/
 """
 
 import ast
@@ -77,6 +78,7 @@ PAGES = {
     "builder/cut-profile/index.html": "builder/cut-profile/",
     "builder/fit-profile/index.html": "builder/fit-profile/",
     "try/index.html": "try/",
+    "ucp/index.html": "ucp/",
 }
 
 
@@ -315,13 +317,14 @@ def build_page(source: str, page: str, lang: str) -> str:
                r"\g<1>%s/%s\g<2>" % (SITE, out_path(page, lang)), h)
 
     # 4. every internal link is absolute, so a page works from any folder; and inside a
-    #    language folder the guide, builder and try links point at that language's pages, the
+    #    language folder the guide, builder, try and ucp links point at that language's pages, the
     #    builders under /builder/ included
     h = re.sub(r'href="(?!http|#|mailto|/)([^"]+)"', r'href="/\1"', h)
     if lang != "en":
         h = h.replace('href="/guide/"', 'href="/%s/guide/"' % lang)
         h = h.replace('href="/builder/', 'href="/%s/builder/' % lang)
         h = h.replace('href="/try/"', 'href="/%s/try/"' % lang)
+        h = h.replace('href="/ucp/"', 'href="/%s/ucp/"' % lang)
         h = h.replace('href="/"', 'href="/%s/"' % lang)
         h = h.replace('href="/#schemas"', 'href="/%s/#schemas"' % lang)
 
@@ -427,11 +430,12 @@ def check_builder() -> tuple:
     return problems, summary
 
 
-TRY_PAGE = "try/index.html"
+# the pages that run the wheel in try/
+WHEEL_PAGES = ["try/index.html", "ucp/index.html"]
 
 
-def check_sentences(text: str, wheel: Path) -> list:
-    """The sentences the Try page translates against the ones the program in the wheel can write.
+def check_sentences(text: str, wheel: Path, name: str) -> list:
+    """The sentences a page translates against the ones the program in the wheel can write.
 
     A sentence the program words differently would reach the page in English, without a word. Of
     each English one in SENTENCES, the parts between the braces have to be in the code of the
@@ -439,7 +443,7 @@ def check_sentences(text: str, wheel: Path) -> list:
     """
     table = re.search(r"\bconst SENTENCES = (\[\n.*?\n\]);", text, re.DOTALL)
     if not table:
-        return [f"SENTENCES not found in _src/{TRY_PAGE}"]
+        return [f"SENTENCES not found in {name}"]
     with zipfile.ZipFile(wheel) as archive:
         code = [ast.parse(archive.read(n)) for n in archive.namelist() if n.endswith(".py")]
     written = [node.value for module in code for node in ast.walk(module)
@@ -457,14 +461,14 @@ def check_sentences(text: str, wheel: Path) -> list:
     return problems
 
 
-def check_wheel() -> tuple:
-    """The wheel the Try page runs: the file its WHEEL names, with the hash its WHEEL_SHA256 gives,
+def check_wheel(page: str) -> tuple:
+    """The wheel a page runs: the file its WHEEL names, with the hash its WHEEL_SHA256 gives,
     the only wheel in the folder, and the version its text says. With another hash the browser
     would refuse it, and the page would answer nobody. The sentences the page translates are
     checked too. Returns (problems, summary).
     """
-    name = "_src/" + TRY_PAGE
-    text = (SRC / TRY_PAGE).read_text(encoding="utf-8")
+    name = "_src/" + page
+    text = (SRC / page).read_text(encoding="utf-8")
     url = re.search(r'\bWHEEL = "(/try/agiofit-([\d.]+)-py3-none-any\.whl)"', text)
     want = re.search(r'\bWHEEL_SHA256 = "sha256-([^"]+)"', text)
     if not url or not want:
@@ -482,7 +486,7 @@ def check_wheel() -> tuple:
     said = set(re.findall(r"\bagiofit[ /](\d+\.\d+\.\d+)", text))
     if said != {url.group(2)}:
         problems.append(f"{name} speaks of agiofit {', '.join(sorted(said))} and runs {url.group(2)}")
-    problems += check_sentences(text, wheel)
+    problems += check_sentences(text, wheel, name)
     return problems, f"{name}: {wheel.name} has the hash the page asks for, and writes what it translates"
 
 
@@ -590,14 +594,15 @@ def main() -> int:
         return 1
     print(f"\n  {summary}")
 
-    problems, summary = check_wheel()
-    if problems:
-        print()
-        for p in problems:
-            print(f"  {p}")
-        print("\n  Nothing written: the Try page and its wheel do not match\n")
-        return 1
-    print(f"  {summary}")
+    for page in WHEEL_PAGES:
+        problems, summary = check_wheel(page)
+        if problems:
+            print()
+            for p in problems:
+                print(f"  {p}")
+            print("\n  Nothing written: a page and the wheel it runs do not match\n")
+            return 1
+        print(f"  {summary}")
 
     problems, links = check_llms(sitemap_urls)
     if problems:

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- what keeps "nothing is sent" from being only a promise: the browser refuses any connection
+     from this page to another site, whatever the scripts below, Python included, may ask for.
+     'wasm-unsafe-eval' lets it run WebAssembly, which Python needs here -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title data-it="Agio Fit dentro UCP: un agente compra una camicia" data-fr="Agio Fit dans UCP : un agent achète une chemise">Agio Fit in UCP: an agent buys a shirt</title>
+<meta name="description" content="A demo with a made-up shop: it publishes how a shirt is cut, the size is worked out on the person’s side, and the agent gets the size, not the measurements." data-it="Una demo con un negozio inventato: pubblica com’è tagliata una camicia, la taglia si calcola dalla parte della persona, e l’agente riceve la taglia, non le misure." data-fr="Une démo avec une boutique inventée : elle publie la coupe d’une chemise, la taille se calcule du côté de la personne, et l’agent reçoit la taille, pas les mensurations.">
+<link rel="canonical" href="https://agiofit.org/ucp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agio Fit">
+<meta property="og:url" content="https://agiofit.org/ucp/">
+<meta property="og:title" content="Agio Fit in UCP: an agent buys a shirt" data-it="Agio Fit dentro UCP: un agente compra una camicia" data-fr="Agio Fit dans UCP : un agent achète une chemise">
+<meta property="og:description" content="A demo with a made-up shop: it publishes how a shirt is cut, the size is worked out on the person’s side, and the agent gets the size, not the measurements." data-it="Una demo con un negozio inventato: pubblica com’è tagliata una camicia, la taglia si calcola dalla parte della persona, e l’agente riceve la taglia, non le misure." data-fr="Une démo avec une boutique inventée : elle publie la coupe d’une chemise, la taille se calcule du côté de la personne, et l’agent reçoit la taille, pas les mensurations.">
+<meta property="og:image" content="https://agiofit.org/assets/social-preview-light.png?v=2">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The Agio Fit logo, a bordeaux ring around a night-blue disc, beside the words: an open, portable fit profile owned by the person, not the platform." data-it="Il logo Agio Fit, un anello bordeaux attorno a un disco blu notte, accanto alla scritta in inglese: an open, portable fit profile owned by the person, not the platform." data-fr="Le logo Agio Fit, un anneau bordeaux autour d'un disque bleu nuit, à côté de l'inscription en anglais : an open, portable fit profile owned by the person, not the platform.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/zilla-slab-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/zilla-slab-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --paper:#F5F0E8;          /* brand ivory */
+  --rule:#DFDCD2;
+  --ink:#1E2430;     /* brand night blue */
+  --ink-70:#4A5262;
+  --accent:#8C2F45;          /* logo bordeaux */
+  --accent-ink:#7A2739;           /* darker bordeaux, for small text */
+  --tape:#E9BC3F;          /* tailor's tape */
+  --tape-ink:#8A6A14;
+  --tape-text:#5C460E;     /* text on the tape yellow */
+  --highlight:#FBF6E7;     /* warnings */
+  --ok:#3E7A52;
+  --danger:#9A2B24;
+  --code:#202B39;          /* the command */
+  --code-ink:#DCE6F0;
+  --surface:#FFFFFF;
+  --shadow:0 1px 2px rgba(30,42,56,.08), 0 6px 18px rgba(30,42,56,.07);
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Source Sans 3','Source Sans 3 Fallback',system-ui,sans-serif;color:var(--ink);
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px),
+    var(--paper);
+  background-size:28px 28px, 28px 28px, auto;
+  line-height:1.6;font-size:16px;margin:0;
+}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+
+/* the site bar, shared by every page */
+.sitenav{border-bottom:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);
+  position:sticky;top:0;z-index:20}
+.sitenav-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:58px;
+  display:flex;align-items:center;gap:24px}
+.sitenav-mark{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-size:18px;color:var(--ink);
+  text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.sitenav-mark svg{display:block}
+.sitenav a.sitenav-link{font-size:14.5px;color:var(--ink);text-decoration:none;opacity:.7;padding:6px 0}
+.sitenav a.sitenav-link:hover{opacity:1}
+.sitenav a.sitenav-link[aria-current]{opacity:1;font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+.sitenav-lang{position:relative;display:flex;align-items:center;gap:2px;padding-left:18px;border-left:1px solid var(--rule);
+  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;letter-spacing:.06em}
+.sitenav-lang a{padding:5px 6px;text-decoration:none;color:var(--ink-70)}
+.sitenav-lang a:hover{color:var(--ink)}
+.sitenav-lang a[aria-current]{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.sitenav-ver{font-size:12.5px;font-weight:600;line-height:1.4;
+  background:var(--tape);color:var(--tape-text);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.sitenav-gh{font-size:14.5px;color:var(--ink);text-decoration:none;opacity:.7;padding:6px 0;white-space:nowrap}
+.sitenav-gh:hover{opacity:1}
+/* two rows below 840 px, no sideways scroll: mark, languages, badge and GitHub on top, the four links
+   below a rule; order only moves the boxes, so the tab order still follows the markup */
+@media(max-width:840px){
+  .sitenav-inner{flex-wrap:wrap;height:auto;column-gap:18px;row-gap:0}
+  .sitenav-mark{order:0;height:48px}
+  .sitenav-lang,.sitenav-ver,.sitenav-gh{order:1}
+  .sitenav-lang{margin-left:auto;border-left:0;padding-left:0}
+  .sitenav-inner::after{content:"";order:2;flex-basis:calc(100% + 48px);height:1px;background:var(--rule);margin:0 -24px}
+  .sitenav a.sitenav-link{order:3;height:40px;display:flex;align-items:center;padding:0}
+}
+@media(max-width:640px){
+  .sitenav-inner{padding:0 16px}
+  .sitenav-inner::after{flex-basis:calc(100% + 32px);margin:0 -16px}
+  .sitenav-ver,.sitenav-gh{display:none}
+}
+
+/* laid out like the rest of the site: content on the paper, white only for the cards */
+.page{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+.head{padding-top:44px}
+h1{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:clamp(38px,5.4vw,60px);line-height:1.04;
+  letter-spacing:-.015em;margin:0}
+h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0}
+.lede{margin:20px 0 0;font-size:17.5px;color:var(--ink-70);max-width:52ch}
+
+/* tailor's tape divider, as on the home page */
+.ruler{margin:44px 0 0;user-select:none}
+.ruler .ruler-ticks{height:16px;background:
+  repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 7px),
+  var(--tape);
+  border-radius:3px 3px 0 0;border:1px solid var(--tape-ink);border-bottom:0}
+.ruler .ruler-numbers{display:flex;justify-content:space-between;border:1px solid var(--tape-ink);border-top:0;
+  background:var(--tape);border-radius:0 0 3px 3px;
+  padding:0 6px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:10px;color:var(--tape-text);letter-spacing:1px}
+
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+/* the choices on top, then the purchase, then what each side ends up with */
+.demo{margin-top:44px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden}
+.controls{padding:22px 24px 24px;border-bottom:1px dashed #D8D3C6}
+.groups{display:flex;flex-wrap:wrap;gap:20px 40px}
+.control-label{margin:0 0 8px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-70)}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:48px;
+  padding:6px 14px;border:1.5px solid #C9C3B4;border-radius:8px;background:var(--surface);color:var(--ink);
+  font:inherit;line-height:1.35;text-align:left;cursor:pointer}
+.choices button:hover{border-color:var(--ink-70)}
+.choices button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.choice-name{font-size:15px;font-weight:600}
+.choice-desc{font-size:13px;color:var(--ink-70)}
+.choices button[aria-pressed="true"] .choice-desc{color:inherit}
+
+.go{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.btn{font-family:inherit;font-weight:600;font-size:16px;min-height:48px;border-radius:6px;padding:11px 28px;
+  border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.btn:hover{background:var(--ink-70);border-color:var(--ink-70)}
+.go p{margin:0;flex:1 1 260px;font-size:14px;color:var(--ink-70)}
+
+.message{margin:0;padding:14px 24px;font-size:14.5px}
+.message.bad{background:#FBF0EF;color:var(--danger)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px}
+caption{text-align:left}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--ink-70);padding:6px 10px 6px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:8px 10px 8px 0;border-bottom:1px solid #ECE8DC;vertical-align:top}
+th:last-child,td:last-child{padding-right:0}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{display:block;font-size:12.5px;color:var(--ink-70)}
+.v-as_cut{color:var(--ok);font-weight:600}
+.v-too_tight,.v-too_loose{color:var(--danger);font-weight:600}
+.v-snug,.v-roomy{color:var(--tape-ink);font-weight:600}
+.staged{margin:14px 0 0;padding-left:14px;border-left:3px solid var(--accent);max-width:62ch}
+.btn.quiet{background:transparent;color:var(--ink)}
+.btn.quiet:hover{background:var(--highlight);border-color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* three columns, one for each side; a message lies across the two that exchange it, so that
+   nothing on the person's side ever reaches the shop's column */
+.stage{padding:0 24px 24px;background:linear-gradient(90deg,transparent calc(66.667% - 2px),var(--highlight) calc(66.667% - 2px))}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px;margin:0;padding:0;list-style:none}
+.lane-names{padding:18px 0 14px;border-bottom:1.5px solid var(--ink);margin-bottom:18px}
+.lane-names p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink-70)}
+.lane-names b{display:block;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:19px;font-weight:600;color:var(--ink)}
+.idle{margin:0;max-width:60%;font-size:15px;color:var(--ink-70)}
+.step{padding:14px 16px;border:1px solid #C9C3B4;border-radius:8px;background:var(--surface);min-width:0}
+.step.to-shop{grid-column:1 / 3}
+.step.to-person{grid-column:2 / 4}
+.step.in-person{grid-column:3 / 4;border-color:var(--tape-ink)}
+.step h3{margin:0;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;font-weight:500;
+  letter-spacing:.04em;color:var(--ink-70)}
+.step p{margin:6px 0 0;font-size:15.5px}
+.step ul{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--ink-70)}
+.decide{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.step .decided{font-weight:600}
+.step details{margin-top:8px;font-size:14px}
+.step summary{cursor:pointer;color:var(--accent-ink);width:max-content;max-width:100%;padding:4px 0}
+.step pre,.know pre{margin:6px 0 0;padding:12px 14px;max-height:360px;overflow:auto;border-radius:6px;background:var(--code);
+  color:var(--code-ink);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;line-height:1.55;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+
+.knows{padding:24px;border-top:1px dashed #D8D3C6}
+.knows h2{font-size:24px}
+.knows .lanes{margin-top:16px}
+.know{min-width:0;padding:16px;border:1px solid var(--rule);border-radius:8px}
+.know h3{margin:0;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:19px;font-weight:600}
+.know p{margin:6px 0 0;font-size:15px}
+.know.dark{background:var(--code);color:var(--code-ink);border-color:var(--code)}
+.know.dark pre{padding:0;max-height:none}
+.know.dark pre:focus-visible{outline-color:var(--tape)}
+.know.mine{background:var(--highlight);border-color:var(--tape-ink)}
+.leak{margin:18px 0 0;font-size:15.5px;max-width:86ch}
+.facts.two-up{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+@media(max-width:760px){
+  .stage{padding:18px 16px;background:none}
+  .lane-names{display:none}
+  .lanes{grid-template-columns:minmax(0,1fr)}
+  .step.to-shop,.step.to-person,.step.in-person{grid-column:auto}
+  .step.to-person,.step.in-person{background:var(--highlight)}
+  .idle{max-width:none}
+  .knows{padding:20px 16px}
+}
+
+/* what stands behind the answer */
+.facts{margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 32px}
+.facts h3{margin:0;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:19px;font-weight:600}
+.facts p{margin:6px 0 0;font-size:15px;color:var(--ink-70);overflow-wrap:anywhere}
+.together{margin-top:72px}
+.together p{color:var(--ink-70);max-width:64ch;margin:12px 0 0}
+footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--rule)}
+/* the legal line, as on the home page */
+footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:640px){footer .legal{flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site">
+  <div class="sitenav-inner">
+    <a class="sitenav-mark" href="/"><svg width="22" height="22" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</a>
+    <a class="sitenav-link" href="/"><span class="en">Overview</span><span class="it">Panoramica</span><span class="fr">Aperçu</span></a>
+    <a class="sitenav-link" href="/guide/"><span class="en">Guide</span><span class="it">Guida</span><span class="fr">Guide</span></a>
+    <a class="sitenav-link" href="/builder/">Builder</a>
+    <a class="sitenav-link" href="/#schemas"><span class="en">Schemas</span><span class="it">Schemi</span><span class="fr">Schémas</span></a>
+    <!-- build.py writes the three links of each page; these are the English page's -->
+    <div class="sitenav-lang" role="group" aria-label="Language / Lingua / Langue">
+      <a href="/ucp/" hreflang="en" lang="en" aria-label="EN, English" aria-current="true">EN</a>
+      <a href="/it/ucp/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
+      <a href="/fr/ucp/" hreflang="fr" lang="fr" aria-label="FR, Français">FR</a>
+    </div>
+    <span class="sitenav-ver">v0.2 draft</span>
+    <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
+  </div>
+</nav>
+
+<div class="page">
+  <main>
+  <div class="head">
+    <h1><span class="en">An agent buys a shirt</span><span class="it">Un agente compra una camicia</span><span class="fr">Un agent achète une chemise</span></h1>
+    <p class="lede"><span class="en">A software agent shops for someone, in a shop that speaks UCP, the Universal Commerce Protocol. The shop says how the shirt is cut, the size is worked out on the person’s side, and the agent gets the size, not the measurements.</span><span class="it">Un agente software compra per conto di una persona, in un negozio che parla UCP, lo Universal Commerce Protocol. Il negozio dice com’è tagliata la camicia, la taglia si calcola dalla parte della persona, e l’agente riceve la taglia, non le misure.</span><span class="fr">Un agent logiciel achète pour quelqu’un, dans une boutique qui parle UCP, l’Universal Commerce Protocol. La boutique dit comment la chemise est coupée, la taille se calcule du côté de la personne, et l’agent reçoit la taille, pas les mensurations.</span></p>
+    <p class="staged"><span class="en">The shop, the agent and the people are made up, and we know of nobody who uses this extension yet. The calculation is real, and nothing leaves this page.</span><span class="it">Il negozio, l’agente e le persone sono inventati, e non conosciamo ancora nessuno che usi questa estensione. Il calcolo è vero, e niente esce da questa pagina.</span><span class="fr">La boutique, l’agent et les personnes sont inventés, et nous ne connaissons encore personne qui utilise cette extension. Le calcul est réel, et rien ne sort de cette page.</span></p>
+  </div>
+
+  <section class="demo" aria-label="Demonstration" data-it-aria-label="Dimostrazione" data-fr-aria-label="Démonstration">
+    <div class="controls">
+      <div class="groups">
+        <div>
+          <p class="control-label" id="l-shop"><span class="en">Shop</span><span class="it">Negozio</span><span class="fr">Boutique</span></p>
+          <div class="choices" role="group" aria-labelledby="l-shop">
+          <button type="button" data-shop="cut" aria-pressed="true">
+            <span class="choice-name"><span class="en">Publishes the cut</span><span class="it">Pubblica il taglio</span><span class="fr">Publie la coupe</span></span>
+            <span class="choice-desc"><span class="en">with the draft extension</span><span class="it">con la bozza di estensione</span><span class="fr">avec l’extension en projet</span></span>
+          </button>
+          <button type="button" data-shop="plain" aria-pressed="false">
+            <span class="choice-name"><span class="en">Does not</span><span class="it">Non lo pubblica</span><span class="fr">Ne la publie pas</span></span>
+            <span class="choice-desc"><span class="en">as every shop we know of</span><span class="it">come tutti quelli che conosciamo</span><span class="fr">comme toutes celles que nous connaissons</span></span>
+          </button>
+          </div>
+        </div>
+        <div>
+          <p class="control-label" id="l-person"><span class="en">Person</span><span class="it">Persona</span><span class="fr">Personne</span></p>
+          <div class="choices" role="group" aria-labelledby="l-person">
+          <button type="button" data-person="mature" aria-pressed="true">
+            <span class="choice-name"><span class="en">Measured example</span><span class="it">Esempio misurato</span><span class="fr">Exemple mesuré</span></span>
+            <span class="choice-desc"><span class="en">measurements and past purchases</span><span class="it">misure e acquisti passati</span><span class="fr">mensurations et achats passés</span></span>
+          </button>
+          <button type="button" data-person="cold-start" aria-pressed="false">
+            <span class="choice-name"><span class="en">Unmeasured example</span><span class="it">Esempio senza misure</span><span class="fr">Exemple sans mesures</span></span>
+            <span class="choice-desc"><span class="en">one past purchase</span><span class="it">un acquisto passato</span><span class="fr">un achat passé</span></span>
+          </button>
+          </div>
+        </div>
+      </div>
+      <div class="go">
+        <button class="btn" type="button" id="start"><span class="en">Send the agent</span><span class="it">Manda l’agente</span><span class="fr">Envoyer l’agent</span></button>
+        <p><span class="en">The first time it loads Python, about 6 MB, to do the calculation here.</span><span class="it">La prima volta carica Python, circa 6 MB, per fare il calcolo qui.</span><span class="fr">La première fois, Python se charge, environ 6 Mo, pour faire le calcul ici.</span></p>
+      </div>
+      <noscript><p><span class="en">This page needs JavaScript.</span><span class="it">Questa pagina richiede JavaScript.</span><span class="fr">Cette page nécessite JavaScript.</span></p></noscript>
+    </div>
+
+    <p class="visually-hidden" id="status" role="status"></p>
+    <!-- what the status says to a screen reader, one line for each moment -->
+    <div hidden>
+      <span id="say-asking"><span class="en">The agent asks for the size. Allow or decline.</span><span class="it">L’agente chiede la taglia. Consenti o rifiuta.</span><span class="fr">L’agent demande la taille. Autorisez ou refusez.</span></span>
+      <span id="say-unsure"><span class="en">The answer comes with a caveat. The agent asks before buying.</span><span class="it">La risposta ha un’avvertenza. L’agente chiede prima di comprare.</span><span class="fr">La réponse comporte un avertissement. L’agent demande avant d’acheter.</span></span>
+      <span id="say-done"><span class="en">Done. Below, what each side knows.</span><span class="it">Finito. Sotto, che cosa sa ciascuno.</span><span class="fr">Terminé. Ci-dessous, ce que chacun sait.</span></span>
+    </div>
+    <p class="message bad" id="failed" role="alert" hidden><span class="en">Python could not be loaded here. It takes a recent browser: Chrome 119, Firefox 124, Safari 17.4 or later.</span><span class="it">Qui non è stato possibile caricare Python. Serve un browser recente: Chrome 119, Firefox 124, Safari 17.4 o successivi.</span><span class="fr">Python n’a pas pu être chargé ici. Il faut un navigateur récent : Chrome 119, Firefox 124, Safari 17.4 ou plus.</span></p>
+
+    <div class="stage">
+      <h2 class="visually-hidden"><span class="en">The purchase, step by step</span><span class="it">L’acquisto, passo per passo</span><span class="fr">L’achat, étape par étape</span></h2>
+      <div class="lanes lane-names">
+        <p><b><span class="en">The shop</span><span class="it">Il negozio</span><span class="fr">La boutique</span></b><span class="en">Sartoria Esempio, made up</span><span class="it">Sartoria Esempio, inventato</span><span class="fr">Sartoria Esempio, inventée</span></p>
+        <p><b><span class="en">The agent</span><span class="it">L’agente</span><span class="fr">L’agent</span></b><span class="en">a short script, no AI model</span><span class="it">un breve script, senza un modello di AI</span><span class="fr">un court script, sans modèle d’IA</span></p>
+        <p><b><span class="en">The person’s side</span><span class="it">La parte della persona</span><span class="fr">Le côté de la personne</span></b><span class="en">the profile stays here</span><span class="it">il profilo resta qui</span><span class="fr">le profil reste ici</span></p>
+      </div>
+
+      <p class="idle" id="idle"><span class="en">Press “Send the agent”. Each message appears in the column of whoever sends or receives it.</span><span class="it">Premi «Manda l’agente». Ogni messaggio compare nelle colonne di chi lo manda e di chi lo riceve.</span><span class="fr">Appuyez sur « Envoyer l’agent ». Chaque message apparaît dans les colonnes de qui l’envoie et de qui le reçoit.</span></p>
+
+      <ol class="lanes steps" id="steps">
+        <li class="step to-shop" id="s-search" hidden>
+          <h3><span class="en">Agent and shop</span><span class="it">Agente e negozio</span><span class="fr">Agent et boutique</span></h3>
+          <p><span class="en">The agent looks for an Oxford shirt.</span><span class="it">L’agente cerca una camicia Oxford.</span><span class="fr">L’agent cherche une chemise Oxford.</span>
+            <span id="has-cut"><span class="en">The shop answers with the shirt, its sizes, and the address of its <b>Cut Profile</b>.</span><span class="it">Il negozio risponde con la camicia, le taglie e l’indirizzo del suo <b>Cut Profile</b>.</span><span class="fr">La boutique répond avec la chemise, ses tailles et l’adresse de son <b>Cut Profile</b>.</span></span>
+            <span id="no-cut"><span class="en">The shop answers with the shirt and its sizes. How it is cut, it does not say.</span><span class="it">Il negozio risponde con la camicia e le taglie. Com’è tagliata, non lo dice.</span><span class="fr">La boutique répond avec la chemise et ses tailles. Comment elle est coupée, elle ne le dit pas.</span></span></p>
+        </li>
+        <li class="step to-shop" id="s-cut" hidden>
+          <h3><span class="en">Agent and shop</span><span class="it">Agente e negozio</span><span class="fr">Agent et boutique</span></h3>
+          <p><span class="en">The agent reads the Cut Profile: how much the shirt measures in every size. Asking for it tells the shop only that someone is looking at this shirt.</span><span class="it">L’agente legge il Cut Profile: quanto misura la camicia in ogni taglia. Chiederlo dice al negozio solo che qualcuno sta guardando questa camicia.</span><span class="fr">L’agent lit le Cut Profile : combien mesure la chemise dans chaque taille. Le demander dit seulement à la boutique que quelqu’un regarde cette chemise.</span></p>
+        </li>
+        <li class="step to-person" id="s-ask" hidden>
+          <h3><span class="en">Agent to person</span><span class="it">Dall’agente alla persona</span><span class="fr">De l’agent à la personne</span></h3>
+          <p><span class="en">“Shopping agent (demo)” asks for the size of this shirt, and nothing more. The person decides: here, you.</span><span class="it">«Shopping agent (demo)» chiede la taglia di questa camicia, e nient’altro. Decide la persona: qui, tu.</span><span class="fr">« Shopping agent (demo) » demande la taille de cette chemise, et rien de plus. La personne décide : ici, vous.</span></p>
+          <div class="decide" id="consent">
+            <button class="btn" type="button" id="allow"><span class="en">Allow</span><span class="it">Consenti</span><span class="fr">Autoriser</span></button>
+            <button class="btn quiet" type="button" id="decline"><span class="en">Decline</span><span class="it">Rifiuta</span><span class="fr">Refuser</span></button>
+          </div>
+          <p class="decided" id="allowed" hidden><span class="en">Allowed.</span><span class="it">Consentito.</span><span class="fr">Autorisé.</span></p>
+          <p class="decided" id="declined" hidden><span class="en">Declined. The agent gets nothing back, not even a reason.</span><span class="it">Rifiutato. L’agente non riceve nulla, nemmeno un motivo.</span><span class="fr">Refusé. L’agent ne reçoit rien, pas même une raison.</span></p>
+        </li>
+        <li class="step in-person" id="s-compute" hidden>
+          <h3><span class="en">On the person’s side only</span><span class="it">Solo dalla parte della persona</span><span class="fr">Du côté de la personne seulement</span></h3>
+          <p><span class="en">Profile and shirt are compared here. This full answer goes no further.</span><span class="it">Il profilo e la camicia si confrontano qui. Questa risposta completa non va oltre.</span><span class="fr">Le profil et la chemise se comparent ici. Cette réponse complète ne va pas plus loin.</span></p>
+          <div id="full"></div>
+        </li>
+        <li class="step to-person" id="s-report" hidden>
+          <h3><span class="en">Person to agent</span><span class="it">Dalla persona all’agente</span><span class="fr">De la personne à l’agent</span></h3>
+          <p><span class="en">Size <b data-size></b>, confidence <b data-confidence></b>. No measurement and no reason.</span><span class="it">Taglia <b data-size></b>, confidenza <b data-confidence></b>. Nessuna misura e nessun motivo.</span><span class="fr">Taille <b data-size></b>, confiance <b data-confidence></b>. Aucune mesure et aucune raison.</span></p>
+          <div id="caveats"></div>
+        </li>
+        <li class="step to-person" id="s-unsure" hidden>
+          <h3><span class="en">Agent to person</span><span class="it">Dall’agente alla persona</span><span class="fr">De l’agent à la personne</span></h3>
+          <p><span class="en">The answer carries a caveat, so this agent does not go on by itself. Buy the <b data-size></b> anyway?</span><span class="it">La risposta ha un’avvertenza, quindi questo agente non va avanti da solo. Comprare comunque la <b data-size></b>?</span><span class="fr">La réponse comporte un avertissement : cet agent ne continue donc pas seul. Acheter quand même la <b data-size></b> ?</span></p>
+          <div class="decide" id="confirm">
+            <button class="btn" type="button" id="buy"><span class="en">Buy it</span><span class="it">Comprala</span><span class="fr">L’acheter</span></button>
+            <button class="btn quiet" type="button" id="leave"><span class="en">Stop here</span><span class="it">Fermati qui</span><span class="fr">S’arrêter là</span></button>
+          </div>
+        </li>
+        <li class="step to-shop" id="s-variant" hidden>
+          <h3><span class="en">Agent and shop</span><span class="it">Agente e negozio</span><span class="fr">Agent et boutique</span></h3>
+          <p><span class="en">The agent asks for the shirt in size <b data-size></b>, and checks that this is what came back.</span><span class="it">L’agente chiede la camicia in taglia <b data-size></b>, e controlla che sia quella ricevuta.</span><span class="fr">L’agent demande la chemise en taille <b data-size></b>, et vérifie que c’est bien ce qu’il a reçu.</span></p>
+        </li>
+        <li class="step to-shop" id="s-checkout" hidden>
+          <h3><span class="en">Agent and shop</span><span class="it">Agente e negozio</span><span class="fr">Agent et boutique</span></h3>
+          <p><span class="en">The agent opens a checkout with one shirt, size <b data-size></b>. The demo stops here: name, address and payment would follow, as in any purchase.</span><span class="it">L’agente apre un checkout con una camicia, taglia <b data-size></b>. La demo si ferma qui: nome, indirizzo e pagamento seguirebbero, come in ogni acquisto.</span><span class="fr">L’agent ouvre un checkout avec une chemise, taille <b data-size></b>. La démo s’arrête ici : nom, adresse et règlement suivraient, comme pour tout achat.</span></p>
+        </li>
+        <li class="step to-person" id="s-guess" hidden>
+          <h3><span class="en">Agent to person</span><span class="it">Dall’agente alla persona</span><span class="fr">De l’agent à la personne</span></h3>
+          <p><span class="en">“Which size do you take?” With no size to go on, the agent has to ask, as it does today. It must not make one up.</span><span class="it">«Che taglia porti?» Senza una taglia su cui basarsi, l’agente deve chiedere, come oggi. Non deve inventarne una.</span><span class="fr">« Quelle taille faites-vous ? » Sans taille sur laquelle s’appuyer, l’agent doit demander, comme aujourd’hui. Il ne doit pas en inventer une.</span></p>
+        </li>
+      </ol>
+    </div>
+
+    <section class="knows" id="knows" aria-labelledby="t-knows" hidden>
+      <h2 id="t-knows"><span class="en">What each side knows at the end</span><span class="it">Che cosa sa ciascuno alla fine</span><span class="fr">Ce que chacun sait à la fin</span></h2>
+      <div class="lanes">
+        <div class="know dark">
+          <h3><span class="en">The shop</span><span class="it">Il negozio</span><span class="fr">La boutique</span></h3>
+          <p><span class="en">Everything it received, word for word:</span><span class="it">Tutto ciò che ha ricevuto, parola per parola:</span><span class="fr">Tout ce qu’elle a reçu, mot pour mot :</span></p>
+          <pre id="received" tabindex="0" role="region" aria-label="Every request the shop received" data-it-aria-label="Ogni richiesta ricevuta dal negozio" data-fr-aria-label="Chaque requête reçue par la boutique"></pre>
+        </div>
+        <div class="know">
+          <h3><span class="en">The agent</span><span class="it">L’agente</span><span class="fr">L’agent</span></h3>
+          <p id="agent-report" hidden><span class="en">Size <b data-size></b>, confidence <b data-confidence></b>, and any caveat. It also has the shirt’s measurements. That is why the report leaves out the centimetres of ease: with those, a subtraction would give the body’s measurements.</span><span class="it">Taglia <b data-size></b>, confidenza <b data-confidence></b> ed eventuali avvertenze. Ha anche le misure della camicia. Per questo il report non riporta i centimetri di agio: con quelli, una sottrazione darebbe le misure del corpo.</span><span class="fr">Taille <b data-size></b>, confiance <b data-confidence></b> et d’éventuels avertissements. Il a aussi les mesures de la chemise. C’est pourquoi le rapport omet les centimètres d’aisance : avec eux, une soustraction donnerait les mensurations du corps.</span></p>
+          <p id="agent-nothing" hidden><span class="en">What the shop published. About the person, nothing.</span><span class="it">Quello che il negozio ha pubblicato. Della persona, niente.</span><span class="fr">Ce que la boutique a publié. De la personne, rien.</span></p>
+        </div>
+        <div class="know mine">
+          <h3><span class="en">The person</span><span class="it">La persona</span><span class="fr">La personne</span></h3>
+          <p id="person-answer" hidden><span class="en">The size and the reasons behind it. The Fit Profile never left this column.</span><span class="it">La taglia e i motivi. Il Fit Profile non è mai uscito da questa colonna.</span><span class="fr">La taille et les raisons. Le Fit Profile n’est jamais sorti de cette colonne.</span></p>
+          <p id="person-nothing" hidden><span class="en">No answer: nothing was compared. The Fit Profile never left this column.</span><span class="it">Nessuna risposta: non è stato confrontato niente. Il Fit Profile non è mai uscito da questa colonna.</span><span class="fr">Aucune réponse : rien n’a été comparé. Le Fit Profile n’est jamais sorti de cette colonne.</span></p>
+        </div>
+      </div>
+      <p class="leak" id="leak" hidden><b><span class="en">The size still says something about the body.</span><span class="it">La taglia dice comunque qualcosa del corpo.</span><span class="fr">La taille dit tout de même quelque chose du corps.</span></b> <span class="en">By the shirt’s own published numbers, someone a <span data-size></span> fits as intended has a chest of about <span data-chest></span> cm and a neck of about <span data-neck></span> cm. The shop can work that out from any purchase of a <span data-size></span>, with or without Agio Fit. A shop that published many sizes, very close together, would narrow it down much further.</span><span class="it">Secondo i numeri pubblicati per questa camicia, chi veste bene una <span data-size></span> ha un torace di circa <span data-chest></span> cm e un collo di circa <span data-neck></span> cm. Il negozio può ricavarlo da qualunque acquisto di una <span data-size></span>, con o senza Agio Fit. Un negozio che pubblicasse molte taglie, molto vicine fra loro, restringerebbe di parecchio l’intervallo.</span><span class="fr">D’après les chiffres publiés pour cette chemise, une personne à qui une <span data-size></span> va comme prévu a un tour de poitrine d’environ <span data-chest></span> cm et un cou d’environ <span data-neck></span> cm. La boutique peut le déduire de tout achat d’une <span data-size></span>, avec ou sans Agio Fit. Une boutique qui publierait beaucoup de tailles, très rapprochées, réduirait nettement cet intervalle.</span></p>
+    </section>
+  </section>
+
+  <section class="together">
+    <h2><span class="en">What is real, and what is staged</span><span class="it">Che cosa è vero e che cosa è messo in scena</span><span class="fr">Ce qui est réel, et ce qui est mis en scène</span></h2>
+    <div class="facts">
+      <div>
+        <h3><span class="en">Real</span><span class="it">Vero</span><span class="fr">Réel</span></h3>
+        <p><span class="en">The size comes from <a href="https://pypi.org/project/agiofit/0.2.4/">agiofit 0.2.4</a>, unchanged from PyPI, running in this page. The messages follow the schemas of UCP version 2026-08-25, plus one optional field from our <a href="https://github.com/agiofit/agiofit/blob/main/extensions/ucp/cut-profile.md">draft extension</a>.</span><span class="it">La taglia viene da <a href="https://pypi.org/project/agiofit/0.2.4/">agiofit 0.2.4</a>, uguale a quello su PyPI, eseguito in questa pagina. I messaggi seguono gli schemi di UCP versione 2026-08-25, più un campo facoltativo della nostra <a href="https://github.com/agiofit/agiofit/blob/main/extensions/ucp/cut-profile.md">bozza di estensione</a>.</span><span class="fr">La taille vient d’<a href="https://pypi.org/project/agiofit/0.2.4/">agiofit 0.2.4</a>, identique à celui de PyPI, exécuté dans cette page. Les messages suivent les schémas d’UCP version 2026-08-25, plus un champ facultatif de notre <a href="https://github.com/agiofit/agiofit/blob/main/extensions/ucp/cut-profile.md">projet d’extension</a>.</span></p>
+      </div>
+      <div>
+        <h3><span class="en">Staged</span><span class="it">Messo in scena</span><span class="fr">Mis en scène</span></h3>
+        <p><span class="en">Shop, agent and person’s side are three parts of one page, and their messages never touch the network. The agent follows fixed steps. Stopping at a caveat is its own rule, not one of Agio Fit’s.</span><span class="it">Negozio, agente e parte della persona sono tre pezzi di una sola pagina, e i loro messaggi non passano dalla rete. L’agente segue passi fissi. Fermarsi davanti a un’avvertenza è una regola sua, non di Agio Fit.</span><span class="fr">Boutique, agent et côté de la personne sont trois parties d’une seule page, et leurs messages ne passent pas par le réseau. L’agent suit des étapes fixes. S’arrêter devant un avertissement est sa propre règle, pas une règle d’Agio Fit.</span></p>
+      </div>
+      <div>
+        <h3><span class="en">Left open</span><span class="it">Lasciato aperto</span><span class="fr">Laissé ouvert</span></h3>
+        <p><span class="en">How an agent reaches the place that keeps the profile. UCP covers the agent and the shop, and Agio Fit defines documents, not a protocol. If the agent itself kept the profile on a server, it would see the measurements.</span><span class="it">Come un agente raggiunge il posto che custodisce il profilo. UCP riguarda l’agente e il negozio, e Agio Fit definisce documenti, non un protocollo. Se fosse l’agente a tenere il profilo su un server, vedrebbe le misure.</span><span class="fr">Comment un agent atteint l’endroit qui garde le profil. UCP concerne l’agent et la boutique, et Agio Fit définit des documents, pas un protocole. Si l’agent gardait lui-même le profil sur un serveur, il verrait les mensurations.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="together">
+    <h2><span class="en">What works today, and what is missing</span><span class="it">Che cosa si può fare oggi e che cosa manca</span><span class="fr">Ce qui est possible aujourd’hui, et ce qui manque</span></h2>
+    <p><span class="en">As of 26 December 2026.</span><span class="it">Al 26 dicembre 2026.</span><span class="fr">Au 26 décembre 2026.</span></p>
+    <div class="facts two-up">
+      <div>
+        <h3>UCP</h3>
+        <p><span class="en"><b>Today:</b> UCP lets anyone define an extension without asking for approval. A shop that runs its own UCP implementation can add the field.</span><span class="it"><b>Oggi:</b> UCP permette a chiunque di definire un’estensione senza chiedere un’approvazione. Un negozio con una propria implementazione di UCP può aggiungere il campo.</span><span class="fr"><b>Aujourd’hui :</b> UCP permet à chacun de définir une extension sans demander d’approbation. Une boutique qui a sa propre implémentation d’UCP peut ajouter le champ.</span></p>
+        <p><span class="en"><b>Missing:</b> a shop that measures its garments size by size, an agent that reads the field, and a place that keeps the profile and answers. On Shopify a merchant cannot add fields to the catalog Shopify serves for them. The extension is a draft, and its schema is not served at its address yet.</span><span class="it"><b>Manca:</b> un negozio che misuri i suoi capi taglia per taglia, un agente che legga il campo e un posto che custodisca il profilo e risponda. Su Shopify un negoziante non può aggiungere campi al catalogo che Shopify pubblica per lui. L’estensione è una bozza, e il suo schema non è ancora servito al suo indirizzo.</span><span class="fr"><b>Il manque :</b> une boutique qui mesure ses vêtements taille par taille, un agent qui lit le champ et un endroit qui garde le profil et répond. Sur Shopify, un marchand ne peut pas ajouter de champs au catalogue que Shopify publie pour lui. L’extension est un projet, et son schéma n’est pas encore servi à son adresse.</span></p>
+      </div>
+      <div>
+        <h3>ACP</h3>
+        <p><span class="en"><b>Today:</b> not possible in the Agentic Commerce Protocol. In version 2026-04-17 a product and its variants accept no field beyond the listed ones, and none holds the measurements of a garment.</span><span class="it"><b>Oggi:</b> nell’Agentic Commerce Protocol non si può fare. Nella versione 2026-04-17 un prodotto e le sue varianti non accettano campi oltre a quelli previsti, e nessuno contiene le misure di un capo.</span><span class="fr"><b>Aujourd’hui :</b> impossible dans l’Agentic Commerce Protocol. Dans la version 2026-04-17, un produit et ses variantes n’acceptent aucun champ en dehors de ceux prévus, et aucun ne contient les mesures d’un vêtement.</span></p>
+        <p><span class="en"><b>Missing:</b> a way to extend the product feed. ACP is in beta and its extension framework is a draft written for checkout. We propose no extension there until that is stable.</span><span class="it"><b>Manca:</b> un modo per estendere il catalogo dei prodotti. ACP è in beta, e il suo meccanismo di estensione è una bozza pensata per il checkout. Finché non è stabile non proponiamo un’estensione.</span><span class="fr"><b>Il manque :</b> un moyen d’étendre le flux de produits. ACP est en bêta, et son mécanisme d’extension est un projet conçu pour le checkout. Nous n’y proposons pas d’extension tant qu’il n’est pas stable.</span></p>
+      </div>
+    </div>
+    <p><span class="en">Do you run a shop or build an agent? Questions and objections are welcome as <a href="https://github.com/agiofit/agiofit/issues">issues</a>. To compare measurements of your own, there is <a href="/try/">Try a comparison</a>.</span><span class="it">Hai un negozio o costruisci un agente? Domande e obiezioni sono benvenute come <a href="https://github.com/agiofit/agiofit/issues">issue</a>. Per confrontare misure tue c’è <a href="/try/">Prova un confronto</a>.</span><span class="fr">Vous avez une boutique ou construisez un agent ? Questions et objections sont bienvenues sous forme d’<a href="https://github.com/agiofit/agiofit/issues">issues</a>. Pour comparer vos propres mesures, il y a <a href="/try/">Essayez une comparaison</a>.</span></p>
+  </section>
+  </main>
+
+  <footer>
+    <div class="legal">
+      <span><span class="en">© 2026 Antonio Ferraioli. Agio Fit, a personal project by </span><span class="it">© 2026 Antonio Ferraioli. Agio Fit, un progetto personale di </span><span class="fr">© 2026 Antonio Ferraioli. Agio Fit, un projet personnel d’</span><a href="https://github.com/antferr">antferr</a>.</span>
+      <span>spec: CC BY 4.0, code: Apache-2.0, <a href="https://github.com/agiofit">github.com/agiofit</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+/* A shop, an agent and the person's side, in one page. The shop and the agent are the two small
+   objects below; the person's side is agiofit.cli, the published command line tool, running in
+   Pyodide. The agent only ever holds what the other two hand it. */
+
+/* The wheel as published on PyPI, the one the Try page runs. build.py checks that this file is in
+   try/ and has this hash; the browser checks the hash again. */
+const WHEEL = "/try/agiofit-0.2.4-py3-none-any.whl";
+const WHEEL_SHA256 = "sha256-jjVrYXoaIA6UvXWE1GfB8nmpQjsjYqjEmqTHtpGw6PA=";
+
+const EXAMPLES = {
+  "mature": "/try/examples/profile-mature.json",
+  "cold-start": "/try/examples/profile-cold-start.json",
+  "shirt": "/try/examples/cut-shirt.json"
+};
+
+const UI_BY_LANG = {
+  en: {
+    sent: "See the messages", request: "See the request", report: "See the report",
+    zone: "Zone", verdict: "Assessment", ease: "Ease, cm", caption: "Zone by zone",
+    assessment: { as_cut: "As cut", snug: "Snug", roomy: "Roomy", too_tight: "Too tight", too_loose: "Too loose", unknown: "Not assessable" },
+    zones: { chest: "Chest", waist: "Waist", neck: "Neck", shoulders: "Shoulders", sleeve_length: "Sleeve", overall: "Overall" },
+    range: (a, b) => a + " to " + b
+  },
+  it: {
+    sent: "Guarda i messaggi", request: "Guarda la richiesta", report: "Guarda il report",
+    zone: "Zona", verdict: "Giudizio", ease: "Agio, cm", caption: "Zona per zona",
+    assessment: { as_cut: "Come da taglio", snug: "Aderente", roomy: "Abbondante", too_tight: "Troppo stretto", too_loose: "Troppo largo", unknown: "Non valutabile" },
+    zones: { chest: "Torace", waist: "Vita", neck: "Collo", shoulders: "Spalle", sleeve_length: "Manica", overall: "Complessiva" },
+    range: (a, b) => a + "-" + b
+  },
+  fr: {
+    sent: "Voir les messages", request: "Voir la demande", report: "Voir le rapport",
+    zone: "Zone", verdict: "Jugement", ease: "Aisance, cm", caption: "Zone par zone",
+    assessment: { as_cut: "Conforme à la coupe", snug: "Ajusté", roomy: "Ample", too_tight: "Trop serré", too_loose: "Trop large", unknown: "Non évaluable" },
+    zones: { chest: "Poitrine", waist: "Taille", neck: "Col", shoulders: "Épaules", sleeve_length: "Manche", overall: "Ensemble" },
+    range: (a, b) => a + " à " + b
+  }
+};
+const LOCALE = document.documentElement.lang;
+const UI = UI_BY_LANG[LOCALE] || UI_BY_LANG.en;
+
+/* The caveats the two example people can get, as the program writes them, then in Italian and in
+   French. build.py checks that the wheel still writes the English, so this list is JSON. */
+const SENTENCES = [
+  ["No zone could be compared: the profile has no measurements this garment can be matched against.", "Nessuna zona confrontabile: il profilo non ha misure da confrontare con questo capo.", "Aucune zone comparable : le profil n’a pas de mesures à comparer avec ce vêtement."],
+  ["Answer derived from past purchases alone.", "Risposta ricavata solo dagli acquisti passati.", "Réponse déduite des seuls achats passés."]
+];
+
+const $ = (id) => document.getElementById(id);
+
+/* Everything goes in as text, never as HTML. */
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function ok(response) {
+  if (!response.ok) throw new Error(response.url + " " + response.status);
+  return response;
+}
+
+const json = (value) => JSON.stringify(value, null, 2);
+const copy = (value) => JSON.parse(JSON.stringify(value));
+
+const examples = Promise.all(Object.entries(EXAMPLES).map(async ([key, url]) =>
+  [key, await fetch(url).then(ok).then(r => r.text())])).then(Object.fromEntries);
+examples.catch(console.error);
+
+/* --------------------------------------------------------------- the shop */
+const VERSION = "2026-08-25";
+const EXTENSION = "org.agiofit.shopping.cut_profile";
+const HOST = "sartoria-esempio.example";
+const PRICE = 8900;    // in cents
+
+class Shop {
+  constructor(shirt, publishes) {
+    this.publishes = publishes;
+    this.received = [];    // every request, as it arrived: what the page shows at the end
+    this.cut = copy(shirt);
+    /* in UCP the variant says whether it can be bought, so the Cut Profile does not */
+    for (const size of this.cut.sizes) delete size.availability;
+    this.path = "/cut-profiles/oxf-classic-2026.json";
+  }
+
+  answer(request) {
+    this.received.push(request);
+    const body = request.body;
+    switch (request.method + " " + request.path) {
+      case "POST /catalog/search":
+        return { status: "200 OK", body: { ucp: this.ucp("catalog.search"), products: [this.product(this.cut.sizes)] } };
+      case "POST /catalog/product": {
+        const label = body.selected.find(o => o.name === "Size").label;
+        const product = this.product(this.cut.sizes.filter(s => s.size_label === label));
+        product.selected = body.selected;
+        for (const value of product.options[0].values) Object.assign(value, { available: true, exists: true });
+        return { status: "200 OK", body: { ucp: this.ucp("catalog.lookup"), product } };
+      }
+      case "POST /checkout-sessions": {
+        const { item, quantity } = body.line_items[0];
+        const totals = [{ type: "subtotal", amount: PRICE * quantity }, { type: "total", amount: PRICE * quantity }];
+        return { status: "201 Created", body: {
+          ucp: this.ucp("checkout"),
+          id: "chk_1",
+          status: "incomplete",
+          currency: "EUR",
+          line_items: [{ id: "li_1", item: { id: item.id, title: this.cut.style_name, price: PRICE }, quantity, totals }],
+          totals,
+          messages: [{ type: "error", code: "missing", path: "$.buyer", content: "Buyer details are needed.", severity: "recoverable" }],
+          links: [{ type: "privacy_policy", url: "https://" + HOST + "/privacy" }, { type: "terms_of_service", url: "https://" + HOST + "/terms" }]
+        } };
+      }
+      case "GET " + this.path:
+        if (this.publishes) return { status: "200 OK", headers: ["Access-Control-Allow-Origin: *"], body: this.cut };
+    }
+    return { status: "404 Not Found" };
+  }
+
+  ucp(capability) {
+    const capabilities = { ["dev.ucp.shopping." + capability]: [{ version: VERSION }] };
+    if (this.publishes && capability.startsWith("catalog")) capabilities[EXTENSION] = [{ version: "2026-12-24" }];
+    const ucp = { version: VERSION, status: "success", capabilities };
+    if (capability === "checkout") ucp.payment_handlers = {};
+    return ucp;
+  }
+
+  product(sizes) {
+    const description = { plain: "Regular-fit Oxford shirt, 100% cotton." };
+    const price = { amount: PRICE, currency: "EUR" };
+    const product = {
+      id: "prod_oxf_classic",
+      title: this.cut.style_name,
+      description,
+      price_range: { min: price, max: price },
+      options: [{ name: "Size", values: this.cut.sizes.map(s => ({ label: s.size_label })) }],
+      variants: sizes.map(s => ({
+        id: "var_oxf_" + s.size_label,
+        title: s.size_label,
+        description,
+        price,
+        availability: { available: true },
+        options: [{ name: "Size", label: s.size_label }]
+      }))
+    };
+    if (this.publishes) product.agiofit_cut_profile = {
+      cut_profile_id: this.cut.cut_profile_id,
+      cut_profile_uri: "https://" + HOST + this.path,
+      size_option: "Size"
+    };
+    return copy(product);
+  }
+}
+
+/* ------------------------------------------------------ the person's side */
+const PYTHON = `
+import io, os
+from contextlib import redirect_stderr, redirect_stdout
+from agiofit import cli
+
+os.makedirs("/person", exist_ok=True)
+os.chdir("/person")
+
+def tool(profile, garment, request, options):
+    for name, text in (("fit-profile.json", profile), ("cut-profile.json", garment), ("match-request.json", request)):
+        with open(name, "w", encoding="utf-8") as f:
+            f.write(text)
+    out, err = io.StringIO(), io.StringIO()
+    with redirect_stdout(out), redirect_stderr(err):
+        cli.main(["fit-profile.json", "cut-profile.json", *options.split()])
+    return out.getvalue()
+
+tool
+`;
+
+let python = null;
+function loadPython() {
+  if (!python) {
+    python = (async () => {
+      const wheel = fetch(WHEEL, { integrity: WHEEL_SHA256 }).then(ok).then(r => r.arrayBuffer());
+      const { loadPyodide } = await import("/try/pyodide/pyodide.mjs");
+      const pyodide = await loadPyodide();
+      pyodide.unpackArchive(await wheel, "wheel");
+      return pyodide.runPython(PYTHON);
+    })();
+    python.catch(() => { python = null; });    // the next press tries again
+  }
+  return python;
+}
+
+class PersonSide {
+  constructor(profile, tool) { this.profile = profile; this.tool = tool; }
+
+  /* what the person reads: the whole answer */
+  own(cut) { return JSON.parse(this.tool(this.profile, json(cut), "{}", "full")); }
+
+  /* what leaves: one report, or nothing at all when the person did not allow it */
+  answer(request, cut, allowed) {
+    const out = this.tool(this.profile, json(cut), json(request),
+      "--request match-request.json" + (allowed ? " --authorise=result_only" : ""));
+    return out ? JSON.parse(out) : null;
+  }
+}
+
+/* -------------------------------------------------------------- the agent */
+class Agent {
+  constructor(shop) { this.shop = shop; }
+
+  send(method, path, body) {
+    const request = { method, path, body };
+    /* the Cut Profile is a plain file: fetching it does not even say which agent is asking */
+    if (method === "POST") request.headers = ['UCP-Agent: profile="https://agent.example/ucp.json"', "Content-Type: application/json"];
+    const reply = this.shop.answer(copy(request));
+    return { request, reply: copy(reply) };
+  }
+
+  search() {
+    const call = this.send("POST", "/catalog/search", { query: "oxford shirt" });
+    this.found = call.reply.body.products[0];
+    this.reference = this.found.agiofit_cut_profile;
+    return call;
+  }
+
+  readCut() {
+    const call = this.send("GET", new URL(this.reference.cut_profile_uri).pathname);
+    this.cut = call.reply.body;
+    if (this.cut.cut_profile_id !== this.reference.cut_profile_id) throw new Error("another Cut Profile");
+    return call;
+  }
+
+  matchRequest() {
+    return {
+      schema_version: "0.2.0",
+      cut_profile_id: this.reference.cut_profile_id,
+      cut_profile_uri: this.reference.cut_profile_uri,
+      verifier: { name: "Shopping agent (demo)", uri: "https://agent.example" },
+      disclosure_level: "result_only"
+    };
+  }
+
+  pick(size) {
+    const wanted = { name: this.reference.size_option, label: size };
+    const call = this.send("POST", "/catalog/product", { id: this.found.id, selected: [wanted] });
+    /* UCP may relax a choice that has no match, so what came back is checked */
+    const match = call.reply.body.product.variants.filter(v =>
+      v.options.some(o => o.name === wanted.name && o.label === wanted.label));
+    if (match.length !== 1) throw new Error("not one variant");
+    this.variant = match[0].id;
+    return call;
+  }
+
+  checkout() {
+    return this.send("POST", "/checkout-sessions", { line_items: [{ item: { id: this.variant }, quantity: 1 }] });
+  }
+}
+
+/* ---------------------------------------------------------------- showing */
+function http(message, first) {
+  const lines = [first].concat(message.headers || []);
+  return lines.join("\n") + (message.body ? "\n\n" + json(message.body) : "");
+}
+const asked = (r) => http(r, r.method + " " + r.path + " HTTP/1.1\nHost: " + HOST);
+const told = (r) => http(r, "HTTP/1.1 " + r.status);
+
+/* The messages of a step, closed until someone opens them. */
+function attach(step, label, texts) {
+  const details = el("details");
+  details.append(el("summary", label), ...texts.map(t => {
+    const pre = el("pre", t);
+    pre.tabIndex = 0;
+    return pre;
+  }));
+  $(step).append(details);
+}
+
+function show(step) { $(step).hidden = false; }
+const exchange = (step, call) => { attach(step, UI.sent, [asked(call.request), told(call.reply)]); show(step); };
+const say = (id) => { $("status").textContent = $(id).textContent; };
+const cm = (n) => (n < 0 ? "−" : "") + Math.abs(n).toLocaleString(LOCALE, { maximumFractionDigits: 1 });
+
+function fill(name, text) {
+  for (const node of document.querySelectorAll("[data-" + name + "]")) node.textContent = text;
+}
+
+function showFull(report) {
+  const table = el("table");
+  table.append(el("caption", UI.caption, "visually-hidden"));
+  const measured = report.explanation.some(l => l.ease_cm !== undefined);
+  const head = table.createTHead().insertRow();
+  for (const title of [UI.zone, UI.verdict].concat(measured ? [UI.ease] : [])) {
+    const th = el("th", title, title === UI.ease ? "n" : "");
+    th.scope = "col";
+    head.append(th);
+  }
+  const rows = table.createTBody();
+  for (const l of report.explanation) {
+    const tr = rows.insertRow();
+    const verdict = el("td");
+    verdict.append(el("span", UI.assessment[l.assessment] || l.assessment, "v-" + l.assessment));
+    tr.append(el("td", UI.zones[l.zone] || l.zone), verdict);
+    if (measured) tr.append(el("td", l.ease_cm === undefined ? "" : cm(l.ease_cm), "n"));
+  }
+  $("full").replaceChildren(table);
+}
+
+function showCaveats(caveats) {
+  const column = { it: 1, fr: 2 }[LOCALE] || 0;
+  const list = el("ul");
+  for (const text of caveats) {
+    const row = SENTENCES.find(r => r[0] === text);
+    const item = el("li", row ? row[column] : text);
+    if (!row) item.lang = "en";
+    list.append(item);
+  }
+  $("caveats").replaceChildren(...(caveats.length ? [list] : []));
+}
+
+/* The body a size is meant for, from what the shop published and nothing else. */
+function bodyRange(cut, label) {
+  const size = cut.sizes.find(s => s.size_label === label).finished_measurements;
+  const range = (around, ease) => UI.range(cm(around - ease.max), cm(around - ease.min));
+  fill("chest", range(2 * size.chest_width.value, cut.intended_ease.chest));    // measured flat: half the way around
+  fill("neck", range(size.neck_circumference.value, cut.intended_ease.neck));
+}
+
+/* ------------------------------------------------------------ the purchase */
+const state = { shop: "cut", person: "mature" };
+let run = 0;    // a purchase begun before a new choice does not go on
+
+/* Resolves with the id of the button pressed. */
+function choice(box, ids) {
+  $(box).hidden = false;
+  return new Promise(resolve => {
+    for (const id of ids) $(id).onclick = () => { $(box).hidden = true; resolve(id); };
+  });
+}
+
+/* The button that had the focus is gone: the focus goes to the step it led to. */
+function follow(step) {
+  $(step).tabIndex = -1;
+  $(step).focus({ preventScroll: true });
+}
+
+function reset() {
+  run += 1;
+  for (const step of $("steps").children) {
+    step.hidden = true;
+    for (const details of step.querySelectorAll("details")) details.remove();
+  }
+  for (const id of ["allowed", "declined", "knows", "failed", "leak"]) $(id).hidden = true;
+  $("idle").hidden = false;
+  $("status").textContent = "";
+  $("start").disabled = false;
+}
+
+function finish(shop, report, bought) {
+  $("received").textContent = shop.received.map(asked).join("\n\n\n");
+  $("agent-report").hidden = $("person-answer").hidden = !report;
+  $("agent-nothing").hidden = $("person-nothing").hidden = !!report;
+  $("leak").hidden = !bought;
+  show("knows");
+  say("say-done");
+}
+
+async function purchase() {
+  reset();
+  const mine = run;
+  const over = () => mine !== run;
+  $("start").disabled = true;
+  try {
+    const texts = await examples;
+    if (over()) return;
+    const shop = new Shop(JSON.parse(texts.shirt), state.shop === "cut");
+    const agent = new Agent(shop);
+    const loading = shop.publishes ? loadPython() : null;
+    if (loading) loading.catch(() => {});    // reported below, when it is needed
+
+    $("idle").hidden = true;
+    $("has-cut").hidden = !shop.publishes;
+    $("no-cut").hidden = shop.publishes;
+    exchange("s-search", agent.search());
+    if (!agent.reference) {
+      show("s-guess");
+      finish(shop, null, false);
+      return;
+    }
+    exchange("s-cut", agent.readCut());
+
+    const request = agent.matchRequest();
+    attach("s-ask", UI.request, [json(request)]);
+    show("s-ask");
+    say("say-asking");
+    const allowed = await choice("consent", ["allow", "decline"]) === "allow";
+    if (over()) return;
+    $(allowed ? "allowed" : "declined").hidden = false;
+    follow("s-ask");
+
+    const person = new PersonSide(texts[state.person], await loading);
+    if (over()) return;
+    const report = person.answer(request, agent.cut, allowed);
+    if (!report) {
+      show("s-guess");
+      finish(shop, null, false);
+      return;
+    }
+    showFull(person.own(agent.cut));
+    show("s-compute");
+    const size = report.recommended_size;
+    fill("size", size);
+    fill("confidence", report.confidence.toLocaleString(LOCALE, { minimumFractionDigits: 2 }));
+    showCaveats(report.caveats);
+    attach("s-report", UI.report, [json(report)]);
+    show("s-report");
+
+    if (report.caveats.length) {
+      show("s-unsure");
+      say("say-unsure");
+      const buy = await choice("confirm", ["buy", "leave"]) === "buy";
+      if (over()) return;
+      follow("s-unsure");
+      if (!buy) { finish(shop, report, false); return; }
+    }
+    exchange("s-variant", agent.pick(size));
+    exchange("s-checkout", agent.checkout());
+    bodyRange(shop.cut, size);
+    finish(shop, report, true);
+  } catch (error) {
+    console.error(error);
+    if (over()) return;
+    reset();
+    $("failed").hidden = false;
+  } finally {
+    if (!over()) $("start").disabled = false;
+  }
+}
+
+$("start").addEventListener("click", purchase);
+for (const key of ["shop", "person"]) {
+  for (const button of document.querySelectorAll("[data-" + key + "]")) {
+    button.addEventListener("click", () => {
+      state[key] = button.dataset[key];
+      for (const b of document.querySelectorAll("[data-" + key + "]")) b.setAttribute("aria-pressed", String(b === button));
+      reset();
+    });
+  }
+}
+</script>
+</body>
+</html>
