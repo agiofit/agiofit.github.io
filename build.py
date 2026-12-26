@@ -21,8 +21,9 @@ balanced, every head text and attribute translated, no call to setLang left, and
 bar one language group holding three links to the right pages, in order, with only the page's
 own language marked current. The Cut Profile builder's options for "Measured by", "Cut" and
 "Does the fabric stretch?" are checked against the schema the builder validates with, and the
-wheel the Try page runs against the hash the page asks the browser to check, and every
-agiofit.org link in llms.txt against the sitemap list. If one check fails, nothing is written.
+wheel the Try page runs against the hash the page asks the browser to check, the sentences that
+page translates against the ones in the wheel, and every agiofit.org link in llms.txt against the
+sitemap list. If one check fails, nothing is written.
 Each file written is read back at once; if one does not hold what was meant, nothing more is
 written.
 
@@ -36,11 +37,13 @@ written.
     _src/try/index.html                  ->  /try/  /it/try/  /fr/try/
 """
 
+import ast
 import base64
 import hashlib
 import json
 import re
 import sys
+import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
@@ -427,10 +430,38 @@ def check_builder() -> tuple:
 TRY_PAGE = "try/index.html"
 
 
+def check_sentences(text: str, wheel: Path) -> list:
+    """The sentences the Try page translates against the ones the program in the wheel can write.
+
+    A sentence the program words differently would reach the page in English, without a word. Of
+    each English one in SENTENCES, the parts between the braces have to be in the code of the
+    wheel; the three languages have to vary in the same places.
+    """
+    table = re.search(r"\bconst SENTENCES = (\[\n.*?\n\]);", text, re.DOTALL)
+    if not table:
+        return [f"SENTENCES not found in _src/{TRY_PAGE}"]
+    with zipfile.ZipFile(wheel) as archive:
+        code = [ast.parse(archive.read(n)) for n in archive.namelist() if n.endswith(".py")]
+    written = [node.value for module in code for node in ast.walk(module)
+               if isinstance(node, ast.Constant) and isinstance(node.value, str)]
+    problems = []
+    for row in json.loads(table.group(1)):
+        english = row[0]
+        lost = [part for part in re.split(r"\{\w+\}", english)
+                if part and not any(part in string for string in written)]
+        if lost:
+            problems.append(f"{wheel.name} does not write {lost[0]!r}, from {english!r}")
+        names = set(re.findall(r"\{\w+\}", english))
+        if len(row) != 3 or any(not set(re.findall(r"\{\w+\}", said)) <= names for said in row[1:]):
+            problems.append(f"not in three languages with the same parts: {english!r}")
+    return problems
+
+
 def check_wheel() -> tuple:
     """The wheel the Try page runs: the file its WHEEL names, with the hash its WHEEL_SHA256 gives,
     the only wheel in the folder, and the version its text says. With another hash the browser
-    would refuse it, and the page would answer nobody. Returns (problems, summary).
+    would refuse it, and the page would answer nobody. The sentences the page translates are
+    checked too. Returns (problems, summary).
     """
     name = "_src/" + TRY_PAGE
     text = (SRC / TRY_PAGE).read_text(encoding="utf-8")
@@ -451,7 +482,8 @@ def check_wheel() -> tuple:
     said = set(re.findall(r"\bagiofit[ /](\d+\.\d+\.\d+)", text))
     if said != {url.group(2)}:
         problems.append(f"{name} speaks of agiofit {', '.join(sorted(said))} and runs {url.group(2)}")
-    return problems, f"{name}: {wheel.name} has the hash the page asks for"
+    problems += check_sentences(text, wheel)
+    return problems, f"{name}: {wheel.name} has the hash the page asks for, and writes what it translates"
 
 
 # a site link in llms.txt ends at whitespace or at the ")" that closes a Markdown link
