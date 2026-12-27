@@ -300,6 +300,23 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
             </div>
           </div>
           </div>
+          <div class="own" id="own" hidden>
+            <div class="own-grid">
+              <div class="field"><label for="m-neck_circumference">Neck</label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
+              <div class="field"><label for="m-shoulder_width">Shoulders</label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
+              <div class="field"><label for="m-chest_circumference">Chest</label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
+              <div class="field"><label for="m-waist_circumference">Waist</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
+              <div class="field"><label for="m-arm_length">Arm</label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
+              <div class="field"><label for="unit">Unit</label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
+              <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
+                   profile made here is not a file anyone keeps -->
+              <div class="field source"><label for="source">How did you take them?</label><select id="source">
+                <option value="self_reported" selected>From memory, or a guess</option>
+                <option value="tape_measured">With a tape, today</option>
+              </select></div>
+            </div>
+            <p class="note">Your body, not a garment. Leave out what you do not know: the answer is less sure. The <a href="/builder/fit-profile/">Fit Profile builder</a> shows where the tape goes.</p>
+          </div>
         </div>
         <div>
           <p class="question" id="l-garment">2. Which garment?</p>
@@ -317,24 +334,6 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
       </div>
       <input type="file" id="file-person" accept=".json,application/json" hidden>
       <input type="file" id="file-garment" accept=".json,application/json" hidden>
-
-      <div class="own" id="own" hidden>
-        <div class="own-grid">
-          <div class="field"><label for="m-neck_circumference">Neck</label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
-          <div class="field"><label for="m-shoulder_width">Shoulders</label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
-          <div class="field"><label for="m-chest_circumference">Chest</label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
-          <div class="field"><label for="m-waist_circumference">Waist</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
-          <div class="field"><label for="m-arm_length">Arm</label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
-          <div class="field"><label for="unit">Unit</label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
-          <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
-               profile made here is not a file anyone keeps -->
-          <div class="field source"><label for="source">How did you take them?</label><select id="source">
-            <option value="self_reported" selected>From memory, or a guess</option>
-            <option value="tape_measured">With a tape, today</option>
-          </select></div>
-        </div>
-        <p class="note">Your body, not a garment. Leave out what you do not know: the answer is less sure. The <a href="/builder/fit-profile/">Fit Profile builder</a> shows where the tape goes.</p>
-      </div>
 
       <div class="go">
         <button class="btn" type="button" id="compare">Compare</button>

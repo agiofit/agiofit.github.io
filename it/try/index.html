@@ -300,6 +300,23 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
             </div>
           </div>
           </div>
+          <div class="own" id="own" hidden>
+            <div class="own-grid">
+              <div class="field"><label for="m-neck_circumference">Collo</label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
+              <div class="field"><label for="m-shoulder_width">Spalle</label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
+              <div class="field"><label for="m-chest_circumference">Torace</label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
+              <div class="field"><label for="m-waist_circumference">Vita</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
+              <div class="field"><label for="m-arm_length">Braccio</label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
+              <div class="field"><label for="unit">Unità</label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
+              <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
+                   profile made here is not a file anyone keeps -->
+              <div class="field source"><label for="source">Come le hai prese?</label><select id="source">
+                <option value="self_reported" selected>A memoria, o a occhio</option>
+                <option value="tape_measured">Con il metro, oggi</option>
+              </select></div>
+            </div>
+            <p class="note">Il tuo corpo, non un capo. Salta ciò che non sai: la risposta sarà meno sicura. Il <a href="/it/builder/fit-profile/">builder del Fit Profile</a> mostra dove va il metro.</p>
+          </div>
         </div>
         <div>
           <p class="question" id="l-garment">2. Quale capo?</p>
@@ -317,24 +334,6 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
       </div>
       <input type="file" id="file-person" accept=".json,application/json" hidden>
       <input type="file" id="file-garment" accept=".json,application/json" hidden>
-
-      <div class="own" id="own" hidden>
-        <div class="own-grid">
-          <div class="field"><label for="m-neck_circumference">Collo</label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
-          <div class="field"><label for="m-shoulder_width">Spalle</label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
-          <div class="field"><label for="m-chest_circumference">Torace</label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
-          <div class="field"><label for="m-waist_circumference">Vita</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
-          <div class="field"><label for="m-arm_length">Braccio</label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
-          <div class="field"><label for="unit">Unità</label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
-          <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
-               profile made here is not a file anyone keeps -->
-          <div class="field source"><label for="source">Come le hai prese?</label><select id="source">
-            <option value="self_reported" selected>A memoria, o a occhio</option>
-            <option value="tape_measured">Con il metro, oggi</option>
-          </select></div>
-        </div>
-        <p class="note">Il tuo corpo, non un capo. Salta ciò che non sai: la risposta sarà meno sicura. Il <a href="/it/builder/fit-profile/">builder del Fit Profile</a> mostra dove va il metro.</p>
-      </div>
 
       <div class="go">
         <button class="btn" type="button" id="compare">Confronta</button>

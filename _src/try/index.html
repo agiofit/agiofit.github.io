@@ -296,6 +296,23 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
             </div>
           </div>
           </div>
+          <div class="own" id="own" hidden>
+            <div class="own-grid">
+              <div class="field"><label for="m-neck_circumference"><span class="en">Neck</span><span class="it">Collo</span><span class="fr">Cou</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
+              <div class="field"><label for="m-shoulder_width"><span class="en">Shoulders</span><span class="it">Spalle</span><span class="fr">Épaules</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
+              <div class="field"><label for="m-chest_circumference"><span class="en">Chest</span><span class="it">Torace</span><span class="fr">Poitrine</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
+              <div class="field"><label for="m-waist_circumference"><span class="en">Waist</span><span class="it">Vita</span><span class="fr">Taille</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
+              <div class="field"><label for="m-arm_length"><span class="en">Arm</span><span class="it">Braccio</span><span class="fr">Bras</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
+              <div class="field"><label for="unit"><span class="en">Unit</span><span class="it">Unità</span><span class="fr">Unité</span></label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
+              <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
+                   profile made here is not a file anyone keeps -->
+              <div class="field source"><label for="source"><span class="en">How did you take them?</span><span class="it">Come le hai prese?</span><span class="fr">Comment les avez-vous prises ?</span></label><select id="source">
+                <option value="self_reported" selected><span class="en">From memory, or a guess</span><span class="it">A memoria, o a occhio</span><span class="fr">De mémoire, ou à vue d’œil</span></option>
+                <option value="tape_measured"><span class="en">With a tape, today</span><span class="it">Con il metro, oggi</span><span class="fr">Au mètre ruban, aujourd’hui</span></option>
+              </select></div>
+            </div>
+            <p class="note"><span class="en">Your body, not a garment. Leave out what you do not know: the answer is less sure. The <a href="/builder/fit-profile/">Fit Profile builder</a> shows where the tape goes.</span><span class="it">Il tuo corpo, non un capo. Salta ciò che non sai: la risposta sarà meno sicura. Il <a href="/builder/fit-profile/">builder del Fit Profile</a> mostra dove va il metro.</span><span class="fr">Votre corps, pas un vêtement. Laissez vide ce que vous ne savez pas : la réponse sera moins sûre. Le <a href="/builder/fit-profile/">builder de Fit Profile</a> montre où placer le mètre.</span></p>
+          </div>
         </div>
         <div>
           <p class="question" id="l-garment"><span class="en">2. Which garment?</span><span class="it">2. Quale capo?</span><span class="fr">2. Quel vêtement ?</span></p>
@@ -313,24 +330,6 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
       </div>
       <input type="file" id="file-person" accept=".json,application/json" hidden>
       <input type="file" id="file-garment" accept=".json,application/json" hidden>
-
-      <div class="own" id="own" hidden>
-        <div class="own-grid">
-          <div class="field"><label for="m-neck_circumference"><span class="en">Neck</span><span class="it">Collo</span><span class="fr">Cou</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
-          <div class="field"><label for="m-shoulder_width"><span class="en">Shoulders</span><span class="it">Spalle</span><span class="fr">Épaules</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
-          <div class="field"><label for="m-chest_circumference"><span class="en">Chest</span><span class="it">Torace</span><span class="fr">Poitrine</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
-          <div class="field"><label for="m-waist_circumference"><span class="en">Waist</span><span class="it">Vita</span><span class="fr">Taille</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
-          <div class="field"><label for="m-arm_length"><span class="en">Arm</span><span class="it">Braccio</span><span class="fr">Bras</span></label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
-          <div class="field"><label for="unit"><span class="en">Unit</span><span class="it">Unità</span><span class="fr">Unité</span></label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
-          <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
-               profile made here is not a file anyone keeps -->
-          <div class="field source"><label for="source"><span class="en">How did you take them?</span><span class="it">Come le hai prese?</span><span class="fr">Comment les avez-vous prises ?</span></label><select id="source">
-            <option value="self_reported" selected><span class="en">From memory, or a guess</span><span class="it">A memoria, o a occhio</span><span class="fr">De mémoire, ou à vue d’œil</span></option>
-            <option value="tape_measured"><span class="en">With a tape, today</span><span class="it">Con il metro, oggi</span><span class="fr">Au mètre ruban, aujourd’hui</span></option>
-          </select></div>
-        </div>
-        <p class="note"><span class="en">Your body, not a garment. Leave out what you do not know: the answer is less sure. The <a href="/builder/fit-profile/">Fit Profile builder</a> shows where the tape goes.</span><span class="it">Il tuo corpo, non un capo. Salta ciò che non sai: la risposta sarà meno sicura. Il <a href="/builder/fit-profile/">builder del Fit Profile</a> mostra dove va il metro.</span><span class="fr">Votre corps, pas un vêtement. Laissez vide ce que vous ne savez pas : la réponse sera moins sûre. Le <a href="/builder/fit-profile/">builder de Fit Profile</a> montre où placer le mètre.</span></p>
-      </div>
 
       <div class="go">
         <button class="btn" type="button" id="compare"><span class="en">Compare</span><span class="it">Confronta</span><span class="fr">Comparer</span></button>
