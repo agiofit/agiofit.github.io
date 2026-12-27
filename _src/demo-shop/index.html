@@ -98,216 +98,259 @@ a{color:var(--accent-ink)}
   .sitenav-ver,.sitenav-gh{display:none}
 }
 
-.page{max-width:1120px;margin:0 auto;padding:0 24px 96px}
-.head{padding-top:34px}
-h1{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:clamp(31px,3.7vw,42px);line-height:1.08;
-  letter-spacing:-.015em;margin:0;text-wrap:balance}
-h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0}
-.lede{margin:14px 0 0;font-size:17.5px;color:var(--ink-70);max-width:92ch}
+/* This page wears three things. The frame is agiofit.org's: its two typefaces, a plain grey. The shop
+   has a typeface of its own and no colour but its cloth. What is pink belongs to the person: the
+   ticket a laundry staples to your shirts, with the number on it. The three never mix. */
+@font-face{font-family:Archivo;font-weight:100 900;font-display:swap;src:url(/demo-shop/archivo-latin.woff2) format("woff2")}
+body{background:#fff}
+h1,h2,.facts h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
+.keep{white-space:nowrap}
 
-/* The window. What is white belongs to the shop and has a look of its own; what is night blue and
-   tape yellow belongs to the person. The two never swap colours. */
-.vault{scroll-margin-top:100px}
-.win{--shop:#0F4C5C;--shop-ink:#16272C;--shop-soft:#E4EAED;--shop-line:#CBD5DA;--shop-mute:#51646B;
-  /* a little wider than the text, so that four shirts hang side by side next to the vault */
-  width:min(1240px,calc(100vw - 48px));margin:24px 0 0 calc(50% - min(620px,50vw - 24px));display:grid;grid-template-columns:minmax(0,1fr) 348px;background:#fff;color:var(--shop-ink);
-  border:1px solid var(--ink);border-radius:10px;box-shadow:var(--shadow);overflow:clip;scroll-margin-top:74px}
-.win-bar{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 10px 8px 16px;
-  background:#D5DDE1;border-bottom:1px solid var(--ink)}
-.address{margin:0;flex:1 1 200px;font-size:14px;color:var(--shop-mute);overflow-wrap:anywhere}
-.sides{display:flex;border:1.5px solid var(--ink);border-radius:7px;overflow:hidden;background:#fff}
-.sides a{display:flex;align-items:center;min-height:40px;padding:4px 14px;font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none}
-.sides a[aria-current]{background:var(--ink);color:#fff}
-.sides a:focus-visible{outline-offset:-4px}
-.sides a[aria-current]:focus-visible{outline-color:var(--tape)}
+:root{--edge:clamp(16px,2.4vw,36px)}
+/* the shop goes from one side of the window to the other, and the bar above it does too */
+.sitenav-inner{max-width:none;padding-left:var(--edge);padding-right:var(--edge)}
+.head{background:#E3E6E8;padding:30px var(--edge) 0}
+h1{font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.lede{margin:10px 0 0;font-size:17px;line-height:1.5;color:var(--ink);max-width:104ch}
+/* two sides of one counter: the tab in use is of a piece with the shop below */
+.sides{display:flex;margin-top:20px}
+.sides a{display:flex;align-items:center;min-height:48px;padding:4px 22px;font-size:16.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.sides a[aria-current]{background:#fff;text-decoration:none}
 
-.shop{min-width:0;padding:0 24px 32px}
-.shop a{color:var(--shop)}
-.shop-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:18px 0 16px}
-.wordmark{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.1;
-  letter-spacing:-.01em;text-decoration:none;color:var(--shop)!important}
-.shop-head span{font-size:14px;color:var(--shop-mute)}
-.cart-link{margin-left:auto;font-weight:600;font-size:15px;padding:8px 0}
-.legend{margin:0 0 14px;padding:7px 12px;font-size:14.5px;background:var(--tape);color:#2C2208;border-radius:4px;width:fit-content}
+.win{--grey:#5C5C5C;--line:#D4D4D4;--slip:#F7B7C3;--slip-line:#D9899A;--biro:#1B2A6B;
+  display:grid;grid-template-columns:minmax(0,1fr) 372px;color:#000;
+  font-family:Archivo,'Helvetica Neue',Arial,sans-serif}
+.win h2{font-family:inherit}
 
-/* the rail runs behind every hook, from one side of the shelf to the other */
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:26px 0;margin:0;padding:0;list-style:none}
-.shelf li{min-width:0;display:flex;flex-direction:column}
-.hang{position:relative;display:block;border-top:4px solid #46535A;background:var(--shop-soft);padding:0 6px 34px}
-.hang svg{display:block;width:100%;height:auto;transform-origin:50% 0}
-.shelf li:hover .hang svg{transform:rotate(-1.2deg)}
-.label{padding:10px 12px 0 2px;font-size:14.5px;line-height:1.4;color:var(--shop-mute)}
-.label a{display:block;font-size:16px;font-weight:600;line-height:1.3;color:var(--shop-ink);text-decoration:none}
-.label a::after{content:"";position:absolute;inset:0}
-.shelf li{position:relative}
-.label a:hover{text-decoration:underline}
-.label b{color:var(--shop-ink);font-weight:600}
-.empty{padding:30px 0;max-width:58ch}
+/* the site's bar stays on top, in two rows on a narrow window */
+.win,.shop{scroll-margin-top:58px}
+@media(max-width:840px){.win,.shop{scroll-margin-top:89px}}
 
-/* the tag the vault ties to a shirt: a length of tailor's tape */
-.tag{position:absolute;right:8px;bottom:5px;z-index:1;min-width:74px;padding:5px 11px 6px 17px;transform:rotate(-3deg);transform-origin:50% -30px;
-  border-radius:3px;color:#2C2208;line-height:1.1;box-shadow:0 2px 5px rgba(30,36,48,.28);
-  background:repeating-linear-gradient(180deg,var(--tape-ink) 0 1px,transparent 1px 5px) 0 0/8px 100% no-repeat,var(--tape)}
-.tag::before{content:"";position:absolute;left:50%;bottom:100%;height:22px;border-left:1.5px solid #46535A}
-.tag strong{display:block;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:27px;line-height:1}
-.tag strong.word{font-size:20px}
-.tag span{display:block;margin-top:2px;font-size:13px}
-.tag.unsure,.tag.closest{background:repeating-linear-gradient(180deg,var(--tape-ink) 0 1px,transparent 1px 5px) 0 0/8px 100% no-repeat,#FBF1CF}
-.tag.no{background:var(--ink);color:#fff;padding-left:11px}
-.tag.blank{background:#fff;color:var(--ink-70);padding-left:11px}
-@keyframes tie{from{opacity:0;transform:translateY(-34px) rotate(14deg)}55%{opacity:1;transform:translateY(0) rotate(-10deg)}78%{transform:rotate(2deg)}to{transform:rotate(-3deg)}}
-.tag.new{animation:tie .7s cubic-bezier(.3,.7,.4,1) backwards;animation-delay:calc(var(--i)*70ms)}
+/* ---- the shop */
+.shop{min-width:0}
+.shop a{color:#000}
+.shop-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 32px;padding:28px var(--edge) 24px}
+.wordmark{font-weight:640;font-size:clamp(27px,3vw,40px);line-height:1;letter-spacing:-.035em;text-decoration:none}
+.cart-link{margin-left:auto;font-size:16px;padding:10px 0;text-underline-offset:4px}
+.legend{margin:0;font-size:16px;color:var(--biro)}
+.legend mark{padding:1px 7px 2px;background:var(--slip);color:inherit}
 
-.btn{font-family:inherit;font-weight:600;font-size:16px;min-height:48px;border-radius:6px;padding:10px 22px;
-  border:1.5px solid var(--shop);background:var(--shop);color:#fff;cursor:pointer}
-.btn:hover{background:#0A3743;border-color:#0A3743}
-.btn:disabled{background:#fff;color:var(--shop-mute);border-color:var(--shop-line);cursor:default}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 3px;margin:0;padding:0;list-style:none}
+.shelf li{position:relative;min-width:0}
+.shelf .wide{grid-column:span 2}
+.cloth{position:relative;background:#EDEDED}
+.cloth img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.wide .cloth img{aspect-ratio:1.607}
+.label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:12px 16px 40px;font-size:15px;line-height:1.4;color:var(--grey)}
+.shelf li:first-child .label,.shelf li:nth-child(3n) .label{padding-left:var(--edge)}
+.label a{font-size:16.5px;font-weight:600;line-height:1.3;text-decoration:none}
+.label a::after{content:"";position:absolute;inset:0;z-index:2}
+.label a:hover{text-decoration:underline;text-underline-offset:3px}
+.label a:focus-visible{outline:0}
+.label a:focus-visible::after{outline:3px solid var(--biro);outline-offset:-3px}
+.label b{font-weight:400;font-size:16.5px;color:#000}
+.label span{grid-column:1 / -1}
+.empty{padding:10px var(--edge) 60px;max-width:64ch;font-size:16.5px}
 
-.back{display:inline-block;padding:6px 0 12px;font-size:15px}
-.product{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px}
-.product .hang{padding:0 14px 20px;align-self:start}
-.product h2{font-size:30px}
-.product .by{margin:6px 0 0;color:var(--shop-mute)}
-.product .price{margin:14px 0 0;font-size:21px;font-weight:600}
-.pick{margin:22px 0 0;padding:0;border:0;min-width:0}
-.pick legend{padding:0;font-weight:600;font-size:15px}
-.pick div{display:flex;flex-wrap:wrap;gap:14px 10px;margin-top:10px}
-.pick button{position:relative;min-width:54px;min-height:48px;padding:6px 12px;border:1.5px solid var(--shop-line);border-radius:6px;background:#fff;
-  color:var(--shop-ink);font:inherit;font-weight:600;cursor:pointer}
-.pick button:hover{border-color:var(--shop)}
-.pick button[aria-pressed="true"]{background:var(--shop);border-color:var(--shop);color:#fff}
-.pick button.out{color:var(--shop-mute);text-decoration:line-through;border-style:dashed}
+/* the ticket the vault staples to a shirt */
+.tag{position:absolute;left:16px;bottom:16px;z-index:1;color:var(--biro);line-height:1.1;transform-origin:50% 0;transform:rotate(-1.5deg);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)) drop-shadow(0 5px 7px rgba(0,0,0,.2));font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif}
+.shelf li:nth-child(even) .tag{transform:rotate(1.2deg)}
+.tag>span{display:block;min-width:92px;padding:15px 16px 10px 20px;background:var(--slip);
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 3.2px,#000 3.7px) 0 0/100% 10px;mask:radial-gradient(circle at 0 50%,transparent 3.2px,#000 3.7px) 0 0/100% 10px}
+.tag::after{content:"";position:absolute;left:50%;top:6px;width:17px;height:2.5px;margin-left:-6px;border-radius:2px;background:linear-gradient(#F4F4F4,#8D8D8D);box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.tag strong{display:block;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:42px;line-height:.95;letter-spacing:-.02em}
+.tag strong.word{font-size:25px}
+.tag small{display:block;margin-top:3px;font-size:14.5px}
+.tag.no>span,.tag.blank>span{background:#fff}
+.tag.unsure>span,.tag.closest>span{background:#FCE3E8}
+@keyframes staple{from{opacity:0;translate:0 -14px;scale:1.12}60%{opacity:1;translate:0 0;scale:.98}to{scale:1}}
+.tag.new{animation:staple .32s ease-out backwards;animation-delay:calc(var(--i)*85ms)}
+
+.btn{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:54px;padding:12px 24px;border:1.5px solid #000;border-radius:0;background:#000;color:#fff;cursor:pointer}
+.btn:hover{background:#333}
+.btn:disabled{background:#EDEDED;border-color:#EDEDED;color:#595959;cursor:default}
+
+.product{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.product .cloth{align-self:start}
+.buying{padding:0 var(--edge) 48px;max-width:560px}
+.back{display:inline-block;padding:0 0 26px;font-size:15.5px;text-underline-offset:4px}
+.product h2{margin:0;font-weight:640;font-size:clamp(27px,2.7vw,38px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
+.by{margin:10px 0 0;font-size:16.5px;color:var(--grey)}
+.price{margin:14px 0 0;font-size:22px}
+.pick{margin:30px 0 0;padding:0;border:0;min-width:0}
+.pick legend{padding:0;font-size:16px}
+.pick div{display:flex;flex-wrap:wrap;margin:14px 0 0 1px}
+.pick button{position:relative;flex:0 0 auto;min-width:60px;min-height:54px;margin:-1px 0 0 -1px;padding:6px 10px;border:1px solid #767676;border-radius:0;background:#fff;color:#000;font-family:inherit;font-size:17px;font-weight:500;line-height:1;cursor:pointer}
+.pick button:hover{background:#EDEDED}
+.pick button:focus-visible{z-index:1}
+.pick button[aria-pressed="true"]{background:#000;border-color:#000;color:#fff}
+.pick button.out{color:#6B6B6B;text-decoration:line-through}
 .pick button.out[aria-pressed="true"]{color:#fff}
-.pick button i{position:absolute;right:-7px;top:-10px;padding:1px 6px;border-radius:3px;background:var(--tape);color:#2C2208;font-size:13px;font-style:normal;line-height:1.35}
-.buy{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-.buy p{margin:0;font-size:15px;flex:1 1 180px}
-.find{margin-top:18px}
-.find a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 16px;border:1px solid var(--shop);border-radius:4px;color:inherit;font-weight:600;text-decoration:none}
-.find a:hover{text-decoration:underline}
-.find p{margin:6px 0 0;font-size:14px;color:var(--shop-mute)}
+.pick i{position:absolute;left:50%;top:-11px;transform:translateX(-50%);padding:2px 8px 3px;background:var(--slip);color:var(--biro);font:600 14px/1.1 'Source Sans 3','Source Sans 3 Fallback',sans-serif;text-decoration:none}
+.buy{margin-top:22px}
+.buy .btn{width:100%}
+.buy p{margin:10px 0 0;font-size:16px}
+.buy p:empty{display:none}
+.find{margin-top:10px}
+.find a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 20px;border:1.5px solid #000;font-weight:600;font-size:17px;text-decoration:none}
+.find a:hover{background:#EDEDED}
+.find p{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--grey)}
 /* on one column the vault is further down: what it says of the size picked is here too */
-.said{display:none;margin-top:20px;padding:10px 14px;border-radius:4px;background:var(--tape);color:#2C2208}
+.said{display:none;margin-top:20px;padding:12px 16px 6px;background:var(--slip);color:var(--biro);font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:16.5px}
 .said p{margin:0}
-.said button{font:inherit;font-weight:600;min-height:40px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer}
-.sheet{grid-column:1 / -1;border-top:1px solid var(--shop-line);padding-top:20px}
-.sheet h3,.behind h3{margin:0;font-size:18px;font-weight:600}
-.sheet p{margin:6px 0 0;font-size:15px;color:var(--shop-mute);max-width:74ch}
-.scroll{overflow-x:auto;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:15px}
+.said button{font:inherit;font-weight:600;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.sheet{grid-column:1 / -1;padding:44px var(--edge) 64px}
+.sheet h3,.behind h3{margin:0;font-size:22px;font-weight:640;letter-spacing:-.015em;line-height:1.2}
+.sheet p{margin:14px 0 0;font-size:16px;line-height:1.5;color:var(--grey);max-width:66ch}
+.sheet-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 44px;align-items:center;margin-top:10px}
+.flat{display:block;width:100%;height:auto;max-width:460px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
 caption{text-align:left}
 th{text-align:left;font-weight:600}
-.win thead th{font-size:14.5px;color:var(--shop-mute);border-bottom:1.5px solid var(--shop-ink)}
-.shop th,.shop td,.behind th,.behind td{padding:8px 14px 8px 0;vertical-align:top}
-.shop tbody th,.shop tbody td,.behind tbody td{border-bottom:1px solid var(--shop-line)}
+.shop th,.shop td,.behind th,.behind td{padding:11px 12px 11px 0;vertical-align:top}
+.shop tbody th,.shop tbody td,.behind tbody td{border-top:1px solid var(--line)}
 .shop tbody th{font-weight:400}
-.keep{white-space:nowrap}
+.shop tbody th b{display:inline-block;width:1.5em;font-weight:640}
+.shop th,.behind th{white-space:nowrap}
 .n{text-align:right!important;white-space:nowrap;font-variant-numeric:tabular-nums}
-.shop .here{font-weight:600;background:var(--shop-soft)}
+.shop table .n{padding:11px 10px;width:9%}
+.shop .here{font-weight:640;background:#EDEDED}
 
-.cart{margin:0;padding:0;list-style:none;max-width:640px}
-.cart li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--shop-line)}
-.cart svg{flex:0 0 68px;background:var(--shop-soft)}
+#v-cart{padding:0 var(--edge) 64px;max-width:760px}
+#v-cart h2,.behind h2{margin:0;font-weight:640;font-size:clamp(27px,2.7vw,38px);line-height:1.1;letter-spacing:-.025em}
+#v-cart .empty{padding-left:0}
+.cart{margin:20px 0 0;padding:0;list-style:none}
+.cart li{display:flex;align-items:center;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:16.5px}
+.cart img{flex:0 0 76px;width:76px;height:95px;object-fit:cover}
 .cart div{flex:1;min-width:0}
-.cart b{display:block}
-.cart button{font:inherit;font-size:14.5px;min-height:44px;padding:0;border:0;background:none;color:var(--shop);text-decoration:underline;cursor:pointer}
-.total{max-width:640px;display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin:14px 0 0}
-.stop{margin:20px 0 0;padding:14px 16px;background:var(--shop-soft);max-width:640px}
+.cart b{display:block;font-weight:600}
+.cart button{font:inherit;font-size:15.5px;min-height:44px;padding:0;border:0;background:none;color:#000;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:640;margin:0;padding:16px 0;border-top:1px solid #000}
+.stop{margin:14px 0 0;font-size:16.5px;max-width:60ch}
 
-/* the shop's own side of the counter */
-.behind{padding:26px 24px 34px;grid-column:1 / -1;min-width:0}
-.behind h2{color:var(--shop)}
-.behind>p{margin:8px 0 0;color:var(--shop-mute);max-width:70ch}
-.counter{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 36px;margin-top:26px}
-.counter p{margin:6px 0 0;font-size:15px;color:var(--shop-mute)}
-.counter pre{margin:12px 0 0;padding:14px 16px;max-height:420px;overflow:auto;border-radius:6px;background:var(--code);color:var(--code-ink);
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.counter ul{margin:10px 0 0;padding-left:20px}
-.counter li{margin-top:4px}
-.counter section+section,.behind .near{margin-top:28px}
-.behind a{color:var(--shop)}
-.missing{color:var(--danger);font-weight:600}
+/* ---- the shop's own side of the counter */
+.behind{grid-column:1 / -1;min-width:0;padding:34px var(--edge) 72px}
+.behind>p{margin:10px 0 0;font-size:16.5px;color:var(--grey)}
+.counter{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px 64px;margin-top:40px}
+.counter p{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--grey);max-width:66ch}
+.counter .scroll{margin-top:12px}
+.counter pre{margin:14px 0 0;padding:16px 18px;max-height:440px;overflow:auto;background:#EDEDED;color:#000;
+  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.counter ul{margin:12px 0 0;padding-left:20px;font-size:16px}
+.counter li{margin-top:5px}
+.counter section+section,.behind .near{margin-top:40px}
+.behind a{color:#000}
+.missing{font-weight:600}
 
-/* the vault */
-.vault{--mute:#B7BECB;--line:#414A5C;background:var(--ink);color:#F5F0E8;padding:20px 20px 24px;min-width:0;font-size:15.5px;line-height:1.5}
-.vault :focus-visible{outline-color:var(--tape)}
-.vault a{color:var(--tape)}
-.vault h2{font-size:25px}
-.vault h3{margin:20px 0 0;font-size:16px;font-weight:600}
-.vault p{margin:8px 0 0}
-.vault .mute{color:var(--mute);font-size:14.5px}
+/* ---- the vault: a big ticket, torn off along its left edge, that stays in sight beside the shelf */
+.vault{align-self:start;min-width:0;padding:30px 28px 40px 34px;scroll-margin-top:100px;background:var(--slip);color:var(--biro);font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:16.5px;line-height:1.45;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.6px) 0 0/100% 21px;mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.6px) 0 0/100% 21px}
+.win[data-view="shelf"] .vault{position:sticky;top:56px}
+.vault :focus-visible{outline-color:var(--biro)}
+.vault a{color:inherit;text-underline-offset:3px}
+.vault h2{margin:0;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:31px;line-height:1.05;letter-spacing:-.01em}
+.vault h3{margin:28px 0 0;font-size:17px;font-weight:600}
+.vault p{margin:10px 0 0}
+.vault .mute{font-size:15.5px}
 .vault-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.vault .plain{font:inherit;font-size:15px;min-height:44px;padding:0;border:0;background:none;color:var(--tape);text-decoration:underline;cursor:pointer;text-align:left}
-.people{display:grid;gap:8px;margin-top:10px}
-.people button{display:block;width:100%;min-height:56px;padding:9px 14px;border:1.5px solid var(--line);border-radius:7px;background:#2A3242;color:inherit;
-  font:inherit;line-height:1.35;text-align:left;cursor:pointer}
-.people button:hover{border-color:var(--tape)}
-.people b{display:block;font-size:17px}
-.people span{color:var(--mute);font-size:14.5px}
-.vault .go{width:100%;margin-top:14px;border-color:var(--tape);background:var(--tape);color:#2C2208}
-.vault .go:hover{background:#F3CC5C;border-color:#F3CC5C}
-.vault dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;margin:8px 0 0}
-.vault dt,.vault dd{margin:0;padding:5px 0;border-bottom:1px solid var(--line)}
+.vault .plain{font:inherit;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+.people{margin-top:8px;border-bottom:1px solid var(--slip-line)}
+.people button{display:block;width:calc(100% + 24px);margin:0 -12px;padding:10px 12px 12px;border:0;background:linear-gradient(var(--slip-line),var(--slip-line)) 12px 0/calc(100% - 24px) 1px no-repeat;color:inherit;font:inherit;line-height:1.35;text-align:left;cursor:pointer}
+.people button:hover{background-color:#FBD3DB}
+.people b{display:block;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:23px;font-weight:700;line-height:1.15;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.people span span{font-size:15.5px}
+.vault .go{width:100%;margin-top:18px;border-color:var(--biro);background:var(--biro);color:#fff}
+.vault .go:hover{background:#0F1A4C}
+.vault .go:disabled{background:#FBD3DB;border-color:#FBD3DB;color:var(--biro)}
+.vault dl{display:grid;grid-template-columns:minmax(0,1fr) auto;margin:12px 0 0;border-bottom:1px solid var(--slip-line)}
+.vault dt,.vault dd{margin:0;padding:8px 0;border-top:1px solid var(--slip-line)}
 .vault dt::first-letter{text-transform:uppercase}
 .vault dd{padding-left:14px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.ask{margin-top:18px;padding-top:4px;border-top:4px solid;border-image:repeating-linear-gradient(90deg,var(--tape) 0 1.5px,transparent 1.5px 9px) 4}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:12px}
-.fields label{display:block;font-size:14.5px}
+.ask{margin-top:24px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-top:18px}
 .fields .wide{grid-column:1 / -1}
-.fields input,.fields select{display:block;width:100%;min-height:44px;margin-top:3px;padding:6px 10px;border:1.5px solid var(--mute);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
-.fields input[aria-invalid="true"]{border-color:#FF9C8F;box-shadow:0 0 0 2px #FF9C8F}
-.vault .bad{color:#FFB3A8}
-.check{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;cursor:pointer}
-.check input{width:20px;height:20px;margin:0;accent-color:var(--tape)}
-.verdict{display:flex;align-items:flex-end;gap:16px;margin-top:12px}
-.verdict strong{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:62px;line-height:.86;color:var(--tape)}
-.verdict strong.word{font-size:32px;line-height:1}
+.fields label{display:block;font-size:15.5px}
+.fields input,.fields select{display:block;width:100%;min-height:46px;margin-top:3px;padding:6px 10px;border:1px solid var(--biro);border-radius:0;background:#fff;color:var(--biro);font:inherit;font-size:17px}
+.fields input[aria-invalid="true"]{border-color:#A3001B;box-shadow:inset 0 0 0 2px #A3001B}
+.vault .bad{color:#8E0017;font-weight:600}
+.check{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:14px;cursor:pointer}
+.check input{width:21px;height:21px;margin:0;accent-color:var(--biro)}
+.verdict{display:flex;align-items:flex-end;gap:18px;margin-top:22px}
+.verdict strong{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:92px;line-height:.78;letter-spacing:-.04em}
+.verdict strong.word{font-size:34px;line-height:1;letter-spacing:-.01em}
 .verdict strong.word::first-letter{text-transform:uppercase}
-.verdict div{flex:1;min-width:0;font-size:14.5px;color:var(--mute)}
-.verdict meter{display:block;width:100%;height:9px;margin-top:5px;border:0;border-radius:2px;background:var(--line)}
-.verdict meter::-webkit-meter-bar{height:9px;border:0;border-radius:2px;background:var(--line)}
-.verdict meter::-webkit-meter-optimum-value{background:var(--tape);border-radius:2px}
-.verdict meter::-moz-meter-bar{background:var(--tape);border-radius:2px}
-.xray{display:block;width:100%;height:auto;margin-top:12px}
-.zones{margin-top:8px}
-.vault .zones th,.vault .zones td{padding:6px 0;border-bottom:1px solid var(--line);font-weight:400}
-.vault .zones thead th{color:var(--mute);font-size:14px;border-color:var(--line)}
+.verdict div{flex:1;min-width:0;font-size:15.5px}
+.verdict meter{display:block;width:100%;height:7px;margin-top:6px;border:0;border-radius:0;background:#fff}
+.verdict meter::-webkit-meter-inner-element{border-radius:0}
+.verdict meter::-webkit-meter-bar{height:7px;border:0;border-radius:0;background:#fff}
+.verdict meter::-webkit-meter-optimum-value{background:var(--biro);border-radius:0}
+.verdict meter::-moz-meter-bar{background:var(--biro);border-radius:0}
+.xray{display:block;width:100%;height:auto;margin-top:14px}
+.zones{margin-top:10px}
+.vault .zones th,.vault .zones td{padding:7px 0;border-top:1px solid var(--slip-line);font-weight:400}
+.vault .zones thead th{border-top:0;font-size:15px}
 .vault .zones .n{padding-left:10px}
-.v-as_cut{color:#9AD8AE}
-.v-snug,.v-roomy,.v-short,.v-long{color:var(--tape)}
-.v-too_tight,.v-too_loose,.v-too_short,.v-too_long{color:#FFA497;font-weight:600}
-.v-unknown{color:var(--mute)}
-.vault ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--mute)}
-.vault li{margin-top:4px}
+.vault .zones td:first-child{padding-right:12px}
+.vault .zones .v-as_cut{font-weight:600}
+.vault .zones [class^="v-"]:not(.v-as_cut):not(.v-unknown){color:#8E0017;font-weight:600}
+.vault ul{margin:12px 0 0;padding-left:18px;font-size:15.5px}
+.vault li{margin-top:5px}
 
-.together{margin-top:64px}
-.together>p{color:var(--ink-70);max-width:70ch;margin:12px 0 0}
-.facts{margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px 32px}
-.facts h3{margin:0;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:19px;font-weight:600}
-.facts p{margin:6px 0 0;font-size:15.5px;color:var(--ink-70);overflow-wrap:anywhere}
-footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--rule)}
+/* ---- below the shop, the frame again */
+.page{padding:0 var(--edge) 56px}
+.together{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:14px 48px;max-width:1240px;padding-top:72px}
+.together h2{margin:0;font-weight:700;font-size:clamp(26px,2.7vw,36px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.together div p{margin:4px 0 0;font-size:17px;line-height:1.55;max-width:68ch;overflow-wrap:anywhere}
+.facts h3{margin:0;font-size:20px;font-weight:700;line-height:1.3}
+.facts>div+div{margin-top:24px}
+.together .aside{margin-top:28px}
+footer{margin-top:80px;padding-top:22px;border-top:1px solid #C9CDD0}
 /* the legal line, as on the home page */
 footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:640px){footer .legal{flex-direction:column;gap:8px}}
 
+@media(max-width:1180px){
+  .win{grid-template-columns:minmax(0,1fr) 332px}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shelf li:nth-child(n) .label{padding-left:16px}
+  /* the wide shirt takes two places: an odd one at the end takes two as well */
+  .shelf .wide~li:last-child:nth-child(even){grid-column:span 2}
+  .shelf .wide~li:last-child:nth-child(even) img{aspect-ratio:1.607}
+  .sheet-in{grid-template-columns:minmax(0,1fr)}
+}
 /* one column: the vault comes first while it has something to ask, and under a shirt once it answers */
 @media(max-width:940px){
   .win{grid-template-columns:minmax(0,1fr)}
-  .win-bar{order:-2}
   .win[data-view="shelf"]:not([data-open]) .vault{order:-1}
+  .win[data-view] .vault{position:static}
+  .vault{padding:34px var(--edge) 34px;
+    -webkit-mask:radial-gradient(circle at 50% 0,transparent 6px,#000 6.6px) 0 0/21px 100%;mask:radial-gradient(circle at 50% 0,transparent 6px,#000 6.6px) 0 0/21px 100%}
+  .xray{max-width:380px}
   .said{display:block}
+  .together{grid-template-columns:minmax(0,1fr);padding-top:56px}
 }
 @media(max-width:640px){
-  .page{padding:0 16px 72px}
-  .win{width:auto;margin-left:-8px;margin-right:-8px}
-  .shop,.behind{padding-left:14px;padding-right:14px}
-  .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hang{padding:0 2px 38px}
+  .head{padding-top:24px}
+  .sides a{flex:1;justify-content:center;padding:4px 10px}
+  .shop-head{padding-top:22px;padding-bottom:18px}
+  .legend{order:1;flex-basis:100%}
+  .label{padding:10px 12px 28px;font-size:14.5px}
+  .shelf li:nth-child(n) .label{padding-left:12px}
+  .label a,.label b{font-size:15.5px}
+  .tag{left:10px;bottom:10px}
+  .tag>span{min-width:80px;padding:13px 12px 8px 17px}
+  .tag strong{font-size:35px}
+  .tag strong.word{font-size:21px}
   .product,.counter{grid-template-columns:minmax(0,1fr)}
-  .sides{flex:1 1 100%}
-  .sides a{flex:1;justify-content:center}
+  .buying{padding-top:22px;max-width:none}
+  .back{padding-bottom:16px}
+  .shop table .n{padding:11px 8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -332,42 +375,37 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
   </div>
 </nav>
 
-<div class="page">
-  <main>
+<main>
   <div class="head">
     <h1><span class="en">Your size, in a shop that does not see your measurements</span><span class="it">La tua taglia, in un negozio che non vede le tue misure</span><span class="fr">Votre taille, dans une boutique qui ne voit pas vos mensurations</span></h1>
-    <p class="lede"><span class="en">Be the customer first: open a vault, let it tell you your size on every shirt, put one in the cart. Then go round the counter and see what the shop received. The shop, the brands and the people are made up; the calculation is real, and nothing leaves this page.</span><span class="it">Prima fai il cliente: apri un vault, fatti dire la tua taglia su ogni camicia, mettine una nel carrello. Poi passa dall’altra parte del banco e guarda che cosa ha ricevuto il negozio. Negozio, marche e persone sono inventati; il calcolo è vero, e niente esce da questa pagina.</span><span class="fr">Soyez d’abord le client : ouvrez un vault, laissez-le vous dire votre taille sur chaque chemise, mettez-en une au panier. Passez ensuite de l’autre côté du comptoir et voyez ce que la boutique a reçu. La boutique, les marques et les personnes sont inventées ; le calcul est réel, et rien ne sort de cette page.</span></p>
+    <p class="lede"><span class="en">Be the customer: open the vault, see your size on every shirt, put one in the cart. Then go behind the counter and see what reached the shop. The shop, the brands and the people are made up; the calculation is real.</span><span class="it">Fai il cliente: apri il vault, guarda la tua taglia su ogni camicia, mettine una nel carrello. Poi passa dietro il banco e guarda che cosa è arrivato al negozio. Negozio, marche e persone sono inventati; il calcolo è vero.</span><span class="fr">Faites le client : ouvrez le vault, regardez votre taille sur chaque chemise, mettez-en une au panier. Passez ensuite derrière le comptoir et regardez ce que la boutique a reçu. La boutique, les marques et les personnes sont inventées ; le calcul est réel.</span></p>
+    <nav class="sides" aria-label="Point of view" data-it-aria-label="Punto di vista" data-fr-aria-label="Point de vue">
+      <a href="#shirts" id="side-customer" aria-current="true"><span class="en">As a customer</span><span class="it">Da cliente</span><span class="fr">Côté client</span></a>
+      <a href="#counter" id="side-shop"><span class="en">As the shop</span><span class="it">Da negoziante</span><span class="fr">Côté boutique</span></a>
+    </nav>
   </div>
 
   <section class="win" id="win" data-view="shelf" aria-label="The demo shop" data-it-aria-label="Il negozio di prova" data-fr-aria-label="La boutique de démonstration">
-    <div class="win-bar">
-      <p class="address">camiceria-fittizia.example</p>
-      <nav class="sides" aria-label="Point of view" data-it-aria-label="Punto di vista" data-fr-aria-label="Point de vue">
-        <a href="#shirts" id="side-customer" aria-current="true"><span class="en">As a customer</span><span class="it">Da cliente</span><span class="fr">Côté client</span></a>
-        <a href="#counter" id="side-shop"><span class="en">As the shop</span><span class="it">Da negoziante</span><span class="fr">Côté boutique</span></a>
-      </nav>
-    </div>
 
     <div class="shop" id="shop">
       <div class="shop-head">
         <a class="wordmark" href="#shirts">Camiceria Fittizia</a>
-        <span><span class="en">a shirt shop that does not exist</span><span class="it">un negozio di camicie che non esiste</span><span class="fr">une boutique de chemises qui n’existe pas</span></span>
+        <p class="legend" id="legend" hidden><span class="en">The <mark>pink tickets</mark> come from the vault. The shop does not see them.</span><span class="it">I <mark>biglietti rosa</mark> li mette il vault. Il negozio non li vede.</span><span class="fr">Les <mark>tickets roses</mark> viennent du vault. La boutique ne les voit pas.</span></p>
         <a class="cart-link" id="cart-link" href="#cart"></a>
       </div>
       <noscript><p><span class="en">This page needs JavaScript.</span><span class="it">Questa pagina richiede JavaScript.</span><span class="fr">Cette page nécessite JavaScript.</span></p></noscript>
 
       <div id="v-shelf">
         <h2 class="visually-hidden"><span class="en">Shirts</span><span class="it">Camicie</span><span class="fr">Chemises</span></h2>
-        <p class="legend" id="legend" hidden><span class="en">The tags come from the vault. The shop does not see them.</span><span class="it">I cartellini li mette il vault. Il negozio non li vede.</span><span class="fr">Les étiquettes viennent du vault. La boutique ne les voit pas.</span></p>
         <ul class="shelf" id="shelf"></ul>
         <p class="empty" id="empty" hidden><span class="en">The vault is not sure enough of any size here. With a few measurements it would be: go back to the vault and try Luca, Tommaso, or your own.</span><span class="it">Qui il vault non è abbastanza sicuro di nessuna taglia. Con qualche misura lo sarebbe: torna al vault e prova con Luca, con Tommaso o con le tue.</span><span class="fr">Ici, le vault n’est assez sûr d’aucune taille. Avec quelques mesures il le serait : revenez au vault et essayez avec Luca, Tommaso ou les vôtres.</span></p>
       </div>
 
       <div id="v-shirt" hidden>
-        <a class="back" href="#shirts"><span class="en">All shirts</span><span class="it">Tutte le camicie</span><span class="fr">Toutes les chemises</span></a>
         <div class="product">
-          <div class="hang" id="p-art"></div>
-          <div>
+          <div class="cloth" id="p-art"></div>
+          <div class="buying">
+            <a class="back" href="#shirts"><span class="en">All shirts</span><span class="it">Tutte le camicie</span><span class="fr">Toutes les chemises</span></a>
             <h2 id="p-name" tabindex="-1"></h2>
             <p class="by" id="p-by"></p>
             <p class="price" id="p-price"></p>
@@ -384,7 +422,13 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
           </div>
           <div class="sheet" id="p-sheet">
             <h3><span class="en">Measurements of the shirt</span><span class="it">Misure della camicia</span><span class="fr">Mesures de la chemise</span></h3>
-            <div class="scroll" tabindex="0" role="region" aria-label="Measurements by size" data-it-aria-label="Misure per taglia" data-fr-aria-label="Mesures par taille"><table id="p-table"></table></div>
+            <div class="sheet-in">
+              <div id="p-flat"></div>
+              <div>
+                <div class="scroll" tabindex="0" role="region" aria-label="Measurements by size" data-it-aria-label="Misure per taglia" data-fr-aria-label="Mesures par taille"><table id="p-table"></table></div>
+                <p id="p-drawn"></p>
+              </div>
+            </div>
             <p><span class="en">The shirt itself, laid flat, not the body. The shop publishes the same numbers as a file, its <a id="p-file" href="#">Cut Profile</a>: it is all the vault needs.</span><span class="it">La camicia distesa, non il corpo. Il negozio pubblica gli stessi numeri anche in un file, il <a id="p-file" href="#">Cut Profile</a>: al vault basta quello.</span><span class="fr">La chemise posée à plat, pas le corps. La boutique publie les mêmes chiffres dans un fichier, le <a id="p-file" href="#">Cut Profile</a> : c’est tout ce qu’il faut au vault.</span></p>
           </div>
           <div class="sheet" id="p-nosheet">
@@ -497,6 +541,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
     </div>
   </section>
 
+  <div class="page">
   <section class="together">
     <h2><span class="en">What your shop would need</span><span class="it">Che cosa servirebbe al tuo negozio</span><span class="fr">Ce qu’il faudrait à votre boutique</span></h2>
     <div class="facts">
@@ -516,26 +561,27 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
   </section>
 
   <section class="together">
-    <h2><span class="en">What is real, what is staged, what is missing</span><span class="it">Che cosa è vero, che cosa è messo in scena, che cosa manca</span><span class="fr">Ce qui est réel, ce qui est mis en scène, ce qui manque</span></h2>
-    <p><span class="en">As of 27 December 2026.</span><span class="it">Al 27 dicembre 2026.</span><span class="fr">Au 27 décembre 2026.</span></p>
+    <h2><span class="en">How much of this is real</span><span class="it">Quanto c’è di vero</span><span class="fr">Ce qu’il y a de vrai</span></h2>
     <div class="facts">
       <div>
-        <h3><span class="en">Real</span><span class="it">Vero</span><span class="fr">Réel</span></h3>
+        <h3><span class="en">Real</span><span class="it">Vero</span><span class="fr">Vrai</span></h3>
         <p><span class="en">Sizes and reasons come from <a href="https://pypi.org/project/agiofit/0.3.0/">agiofit 0.3.0</a>, unchanged from PyPI. For Luca, Tommaso and Andrea the answers were worked out beforehand, so they show at once; for your own measurements the program runs here. The Cut Profiles are real files, to open and read.</span><span class="it">Taglie e motivi vengono da <a href="https://pypi.org/project/agiofit/0.3.0/">agiofit 0.3.0</a>, uguale a quello su PyPI. Per Luca, Tommaso e Andrea le risposte sono state calcolate prima, così compaiono subito; per le tue misure il programma gira qui. I Cut Profile sono file veri, da aprire e leggere.</span><span class="fr">Tailles et raisons viennent d’<a href="https://pypi.org/project/agiofit/0.3.0/">agiofit 0.3.0</a>, identique à celui de PyPI. Pour Luca, Tommaso et Andrea, les réponses ont été calculées à l’avance, pour s’afficher tout de suite ; pour vos mesures, le programme tourne ici. Les Cut Profiles sont de vrais fichiers, à ouvrir et à lire.</span></p>
       </div>
       <div>
         <h3><span class="en">Staged</span><span class="it">Messo in scena</span><span class="fr">Mis en scène</span></h3>
-        <p><span class="en">The vault is a panel of this page, and shop and vault never touch the network. A vault like this does not exist as an app yet. A shop’s button can open a page, as “Find my size” does; how it would reach a vault app is not defined, by Agio Fit or by the shop platforms. In real life the tags would have to be drawn where the shop cannot read them.</span><span class="it">Il vault è un riquadro di questa pagina, e fra negozio e vault non passa niente in rete. Un vault così, come applicazione, ancora non esiste. Il pulsante di un negozio può aprire una pagina, come fa «Trova la mia taglia»; come raggiungerebbe un’app vault non è definito, né da Agio Fit né dalle piattaforme per negozi. Nella realtà i cartellini andrebbero disegnati dove il negozio non può leggerli.</span><span class="fr">Le vault est un panneau de cette page, et rien ne passe par le réseau entre boutique et vault. Un tel vault n’existe pas encore comme application. Le bouton d’une boutique peut ouvrir une page, comme « Trouver ma taille » ; comment il atteindrait une application de vault n’est défini ni par Agio Fit ni par les plateformes de vente. Dans la réalité, les étiquettes devraient être dessinées là où la boutique ne peut pas les lire.</span></p>
+        <p><span class="en">The vault is a panel of this page, and shop and vault never touch the network. A vault like this does not exist as an app yet. A shop’s button can open a page, as “Find my size” does; how it would reach a vault app is not defined, by Agio Fit or by the shop platforms. In real life the tickets would have to be drawn where the shop cannot read them. The shirts are drawn by computer, not photographed.</span><span class="it">Il vault è un riquadro di questa pagina, e fra negozio e vault non passa niente in rete. Un vault così, come applicazione, ancora non esiste. Il pulsante di un negozio può aprire una pagina, come fa «Trova la mia taglia»; come raggiungerebbe un’app vault non è definito, né da Agio Fit né dalle piattaforme per negozi. Nella realtà i biglietti andrebbero disegnati dove il negozio non può leggerli. Le camicie sono disegnate al computer, non fotografate.</span><span class="fr">Le vault est un panneau de cette page, et rien ne passe par le réseau entre boutique et vault. Un tel vault n’existe pas encore comme application. Le bouton d’une boutique peut ouvrir une page, comme « Trouver ma taille » ; comment il atteindrait une application de vault n’est défini ni par Agio Fit ni par les plateformes de vente. Dans la réalité, les tickets devraient être dessinés là où la boutique ne peut pas les lire. Les chemises sont dessinées par ordinateur, pas photographiées.</span></p>
       </div>
       <div>
-        <h3><span class="en">Missing</span><span class="it">Da dimostrare</span><span class="fr">À démontrer</span></h3>
-        <p><span class="en">We know of no shop that publishes Cut Profiles yet. That it would mean fewer returns is a hypothesis: nobody has measured it. If you run a shop and would like to try with a real shirt, open an <a href="https://github.com/agiofit/agiofit/issues">issue</a>: questions and objections are welcome too.</span><span class="it">Non conosciamo ancora negozi che pubblichino Cut Profile. Che così i resi diminuiscano è un’ipotesi: nessuno l’ha misurato. Se hai un negozio e vuoi provare con una camicia vera, apri una <a href="https://github.com/agiofit/agiofit/issues">issue</a>: sono benvenute anche domande e obiezioni.</span><span class="fr">Nous ne connaissons encore aucune boutique qui publie des Cut Profiles. Que cela réduise les retours est une hypothèse : personne ne l’a mesuré. Si vous avez une boutique et voulez essayer avec une vraie chemise, ouvrez une <span class="keep"><a href="https://github.com/agiofit/agiofit/issues">issue</a> :</span> questions et objections sont aussi bienvenues.</span></p>
+        <h3><span class="en">Still to be shown</span><span class="it">Ancora da dimostrare</span><span class="fr">Encore à démontrer</span></h3>
+        <p><span class="en">As of 27 December 2026 we know of no shop that publishes Cut Profiles. That it would mean fewer returns is a hypothesis: nobody has measured it. If you run a shop and would like to try with a real shirt, open an <a href="https://github.com/agiofit/agiofit/issues">issue</a>: questions and objections are welcome too.</span><span class="it">Al 27 dicembre 2026 non conosciamo negozi che pubblichino Cut Profile. Che così i resi diminuiscano è un’ipotesi: nessuno l’ha misurato. Se hai un negozio e vuoi provare con una camicia vera, apri una <a href="https://github.com/agiofit/agiofit/issues">issue</a>: sono benvenute anche domande e obiezioni.</span><span class="fr">Au 27 décembre 2026, nous ne connaissons aucune boutique qui publie des Cut Profiles. Que cela réduise les retours est une hypothèse : personne ne l’a mesuré. Si vous avez une boutique et voulez essayer avec une vraie chemise, ouvrez une <span class="keep"><a href="https://github.com/agiofit/agiofit/issues">issue</a> :</span> questions et objections sont aussi bienvenues.</span></p>
       </div>
+      <p class="aside"><span class="en">For the same idea with a software agent doing the shopping, see <a href="/ucp/">An agent buys a shirt</a>.</span><span class="it">Per la stessa idea con un agente software che compra al posto tuo c’è <a href="/ucp/">Un agente compra una camicia</a>.</span><span class="fr">Pour la même idée avec un agent logiciel qui achète à votre place, voir <a href="/ucp/">Un agent achète une chemise</a>.</span></p>
     </div>
-    <p><span class="en">For the same idea with a software agent doing the shopping, see <a href="/ucp/">An agent buys a shirt</a>.</span><span class="it">Per la stessa idea con un agente software che compra al posto tuo c’è <a href="/ucp/">Un agente compra una camicia</a>.</span><span class="fr">Pour la même idée avec un agent logiciel qui achète à votre place, voir <a href="/ucp/">Un agent achète une chemise</a>.</span></p>
   </section>
+  </div>
   </main>
 
+<div class="page">
   <footer>
     <div class="legal">
       <span><span class="en">© 2026 Antonio Ferraioli. Agio Fit, a personal project by </span><span class="it">© 2026 Antonio Ferraioli. Agio Fit, un progetto personale di </span><span class="fr">© 2026 Antonio Ferraioli. Agio Fit, un projet personnel d’</span><a href="https://github.com/antferr">antferr</a>.</span>
@@ -578,25 +624,19 @@ const ANSWERS = "/demo-shop/answers.json";
 const LOCALE = document.documentElement.lang;
 const COLUMN = { it: 1, fr: 2 }[LOCALE] || 0;
 
-/* What the shop has on its shelf: name and cloth in the three languages, the price, and how to draw
-   it. Everything about size is in the Cut Profile; the one shirt without has its labels here. */
+/* What the shop has on its shelf: name and cloth in the three languages, the price, and what the flat
+   drawing needs to know. The pictures are in shirts/, one for each key. Everything about size is in
+   the Cut Profile; the one shirt without has its labels here. */
+const PICTURES = "/demo-shop/shirts/";
 const SHIRTS = [
-  { key: "oxford-classic", price: 89, name: ["Classic Oxford shirt", "Camicia Oxford classica", "Chemise Oxford classique"], cloth: ["Cotton", "Cotone", "Coton"],
-    look: { color: "#B9D0E6", seam: "#4C6B8A", collar: "button", pockets: 1, repeat: 1.2, lines: [[0, .5, "#C9DCED"], [0, .5, "#A9C4DE", 1]] } },
-  { key: "linen-band", price: 105, name: ["Band collar linen shirt", "Camicia coreana in lino", "Chemise en lin à col officier"], cloth: ["Linen", "Lino", "Lin"],
-    look: { color: "#D9C7A3", seam: "#7D6A44", collar: "band", button: "#6B563A", repeat: 3, lines: [[0, .35, "#CDB98F"], [1.6, .25, "#E3D4B5", 1]] } },
-  { key: "twill-business", price: 95, name: ["Striped business shirt", "Camicia da ufficio a righe", "Chemise de bureau à rayures"], cloth: ["Cotton twill", "Twill di cotone", "Sergé de coton"],
-    look: { color: "#FFFFFF", seam: "#5F7690", collar: "spread", collarColor: "#FFFFFF", repeat: 1.7, lines: [[0, .55, "#5C86B5"]] } },
-  { key: "flannel-check", price: 79, name: ["Checked flannel shirt", "Camicia di flanella a quadri", "Chemise en flanelle à carreaux"], cloth: ["Brushed cotton", "Cotone garzato", "Coton gratté"],
-    look: { color: "#8E2F2B", seam: "#3B1614", collar: "button", pockets: 2, button: "#E9DFC8", repeat: 10, lines: [[0, 4, "rgba(28,30,44,.62)"], [0, 4, "rgba(28,30,44,.62)", 1], [6.8, .5, "#D9B45A"], [6.8, .5, "#D9B45A", 1]] } },
-  { key: "poplin-slim", price: 85, name: ["Slim poplin shirt", "Camicia slim in popeline", "Chemise slim en popeline"], cloth: ["Cotton", "Cotone", "Coton"],
-    look: { color: "#FDFDFB", seam: "#7E8A96", collar: "spread" } },
-  { key: "weekend-stripe", price: 59, brand: "Casa Muta", labels: ["S", "M", "L", "XL"], name: ["Wide stripe shirt", "Camicia a righe larghe", "Chemise à larges rayures"], cloth: ["Cotton", "Cotone", "Coton"],
-    look: { color: "#F6F4EC", seam: "#51685C", collar: "button", pockets: 1, repeat: 6, lines: [[0, 2.4, "#6E9080"]] } },
-  { key: "denim-western", price: 99, name: ["Western denim shirt", "Camicia western in denim", "Chemise western en denim"], cloth: ["Cotton denim", "Denim di cotone", "Denim de coton"],
-    look: { color: "#5F7F9F", seam: "#C08A3E", collar: "button", pockets: 2, yoke: true, button: "#E8E4DA", repeat: 1, lines: [[0, .4, "#54738F"], [0, .3, "#6E8DAB", 1]] } },
-  { key: "travel-stretch", price: 110, name: ["Stretch travel shirt", "Camicia elasticizzata da viaggio", "Chemise de voyage extensible"], cloth: ["Cotton with elastane", "Cotone con elastan", "Coton et élasthanne"],
-    look: { color: "#2E3F57", seam: "#131C2A", collar: "spread", button: "#8FA0B5" } }
+  { key: "oxford-classic", price: 89, name: ["Classic Oxford shirt", "Camicia Oxford classica", "Chemise Oxford classique"], cloth: ["Cotton", "Cotone", "Coton"], look: { collar: "button", pockets: 1 } },
+  { key: "linen-band", price: 105, name: ["Band collar linen shirt", "Camicia coreana in lino", "Chemise en lin à col officier"], cloth: ["Linen", "Lino", "Lin"], look: { collar: "band" } },
+  { key: "twill-business", price: 95, name: ["Striped business shirt", "Camicia da ufficio a righe", "Chemise de bureau à rayures"], cloth: ["Cotton twill", "Twill di cotone", "Sergé de coton"], look: { collar: "spread" } },
+  { key: "flannel-check", price: 79, name: ["Checked flannel shirt", "Camicia di flanella a quadri", "Chemise en flanelle à carreaux"], cloth: ["Brushed cotton", "Cotone garzato", "Coton gratté"], look: { collar: "button", pockets: 2 } },
+  { key: "poplin-slim", price: 85, name: ["Slim poplin shirt", "Camicia slim in popeline", "Chemise slim en popeline"], cloth: ["Cotton", "Cotone", "Coton"], look: { collar: "spread" } },
+  { key: "weekend-stripe", price: 59, brand: "Casa Muta", labels: ["S", "M", "L", "XL"], name: ["Wide stripe shirt", "Camicia a righe larghe", "Chemise à larges rayures"], cloth: ["Cotton", "Cotone", "Coton"], look: { collar: "button", pockets: 1 } },
+  { key: "denim-western", price: 99, name: ["Western denim shirt", "Camicia western in denim", "Chemise western en denim"], cloth: ["Cotton denim", "Denim di cotone", "Denim de coton"], look: { collar: "button", pockets: 2, yoke: true } },
+  { key: "travel-stretch", price: 110, name: ["Stretch travel shirt", "Camicia elasticizzata da viaggio", "Chemise de voyage extensible"], cloth: ["Cotton with elastane", "Cotone con elastan", "Coton et élasthanne"], look: { collar: "spread" } }
 ];
 
 const UI = {
@@ -617,7 +657,7 @@ const UI = {
     loadFail: "Python could not be loaded here. It takes a recent browser: Chrome 119, Firefox 124, Safari 17.4 or later. Luca, Tommaso and Andrea work without it.",
     range: (a, b) => "Check the highlighted fields: a number, in the unit you chose.", needOne: "Type at least one measurement.",
     ready: "Sizes shown on the shirts.", shirt: "Shirt", labels: "Sizes", by: "Measured by", nobody: "nobody",
-    publishers: { brand: "the brand", retailer: "the shop" }, fullTurn: "Collar, full turn", across: { shoulders: "Shoulders", chest: "Chest, across", waist: "Waist, across", sleeve: "Sleeve" },
+    publishers: { brand: "the brand", retailer: "the shop" }, closeUp: "close up", drawn: (size) => "The drawing shows size " + size + ".", fullTurn: "Collar, full turn", across: { shoulders: "Shoulders", chest: "Chest, across", waist: "Waist, across", sleeve: "Sleeve" },
     failed: "The files of the demo could not be loaded. Reload the page."
   },
   it: {
@@ -637,7 +677,7 @@ const UI = {
     loadFail: "Qui non è stato possibile caricare Python. Serve un browser recente: Chrome 119, Firefox 124, Safari 17.4 o successivi. Luca, Tommaso e Andrea funzionano anche senza.",
     range: () => "Controlla i campi evidenziati: serve un numero, nell’unità scelta.", needOne: "Scrivi almeno una misura.",
     ready: "Taglie mostrate sulle camicie.", shirt: "Camicia", labels: "Taglie", by: "Misurata da", nobody: "nessuno",
-    publishers: { brand: "la marca", retailer: "il negozio" }, fullTurn: "Collo, giro intero", across: { shoulders: "Spalle", chest: "Torace, da lato a lato", waist: "Vita, da lato a lato", sleeve: "Manica" },
+    publishers: { brand: "la marca", retailer: "il negozio" }, closeUp: "vista da vicino", drawn: (size) => "Nel disegno, la taglia " + size + ".", fullTurn: "Collo, giro intero", across: { shoulders: "Spalle", chest: "Torace, da lato a lato", waist: "Vita, da lato a lato", sleeve: "Manica" },
     failed: "Non è stato possibile caricare i file della demo. Ricarica la pagina."
   },
   fr: {
@@ -657,7 +697,7 @@ const UI = {
     loadFail: "Python n’a pas pu être chargé ici. Il faut un navigateur récent : Chrome 119, Firefox 124, Safari 17.4 ou plus. Luca, Tommaso et Andrea fonctionnent sans.",
     range: () => "Vérifiez les champs signalés : il faut un nombre, dans l’unité choisie.", needOne: "Écrivez au moins une mesure.",
     ready: "Tailles affichées sur les chemises.", shirt: "Chemise", labels: "Tailles", by: "Mesurée par", nobody: "personne",
-    publishers: { brand: "la marque", retailer: "la boutique" }, fullTurn: "Col, tour complet", across: { shoulders: "Épaules", chest: "Poitrine, à plat", waist: "Taille, à plat", sleeve: "Manche" },
+    publishers: { brand: "la marque", retailer: "la boutique" }, closeUp: "vue de près", drawn: (size) => "Sur le dessin, la taille " + size + ".", fullTurn: "Col, tour complet", across: { shoulders: "Épaules", chest: "Poitrine, à plat", waist: "Taille, à plat", sleeve: "Manche" },
     failed: "Les fichiers de la démo n’ont pas pu être chargés. Rechargez la page."
   }
 }[LOCALE] || null;
@@ -697,100 +737,88 @@ const path = (strings, ...numbers) => strings.map((s, i) => s + (i < numbers.len
 
 /* What a size measures, in centimetres, with every girth as the width of the garment laid flat. */
 function flat(cut, size) {
-  const cm = (name) => {
-    const m = size.finished_measurements[name];
-    return m.unit === "in" ? m.value * 2.54 : m.value;
-  };
+  const cm = (name) => centimetres(size.finished_measurements[name]);
   return { chest: cm("chest_width"), waist: cm("waist_width"), shoulders: cm("shoulder_width"),
            sleeve: cm("sleeve_length"), neck: cm("neck_circumference") };
 }
 
-/* A shirt on its hanger, one unit to the centimetre. The widths and the sleeves are the ones the
-   Cut Profile publishes; the length of the body, the collar and the cloth are the drawing's. */
-let drawn = 0;
-function shirt(look, m) {
-  const id = "cloth" + (++drawn);
+/* Half a shirt laid flat, one unit to the centimetre, mirrored by k. The widths and the sleeve are the
+   ones the Cut Profile publishes; the length of the body, the collar and the cuff are the drawing's. */
+const TILT = 15 * Math.PI / 180, OUT = Math.sin(TILT), DOWN = Math.cos(TILT), CUFF = 5.6;
+const wrist = (from, length) => ({ x: from + length * OUT, y: 6 + length * DOWN });
+function bodyLine(m) {
   const s = m.shoulders / 2, c = m.chest / 2, w = m.waist / 2, h = (c + w) / 2 + .8;
-  const tilt = 15 * Math.PI / 180, out = Math.sin(tilt), down = Math.cos(tilt);
-  const wrist = { x: s + m.sleeve * out + 1.5, y: 6 + m.sleeve * down };
-  const cuff = 5.6;    // half of a cuff laid flat
-  const n = look.collar === "band" ? 6.6 : 7;
+  return path`M${-7} 1 C${-11} 2.6 ${-s + 6} 4 ${-s} 6 C${-s - .6} 13 ${-s + .2} 20 ${-c} 27 C${-c + .3} 34 ${-w} 40 ${-w} 46 C${-w} 56 ${-h} 62 ${-h} 69 C${-h + 7} 71 ${-h / 2} 78 0 78 C${h / 2} 78 ${h - 7} 71 ${h} 69 C${h} 62 ${w} 56 ${w} 46 C${w} 40 ${c - .3} 34 ${c} 27 C${s - .2} 20 ${s + .6} 13 ${s} 6 C${s - 6} 4 11 2.6 7 1`;
+}
+function sleeveLine(m, k) {
+  const s = m.shoulders / 2, c = m.chest / 2, at = wrist(s + 1.5, m.sleeve);
+  return path`M${k * s} 6 C${k * (s + 4)} 8 ${k * (s + 6.5)} 15 ${k * (s + 9)} 25 L${k * (at.x + CUFF * DOWN)} ${at.y - CUFF * OUT} L${k * (at.x - CUFF * DOWN)} ${at.y + CUFF * OUT} L${k * c} 27`;
+}
 
-  const cloth = draw("pattern", { id, patternUnits: "userSpaceOnUse", width: look.repeat || 8, height: look.repeat || 8 },
-    draw("rect", { width: 40, height: 40, fill: look.color }),
-    ...(look.lines || []).map(([at, width, color, across]) => draw("rect", across
-      ? { x: 0, y: at, width: 40, height: width, fill: color }
-      : { x: at, y: 0, width, height: 40, fill: color })));
-  const sleeveCloth = (side) => draw("pattern", { id: id + side, href: "#" + id, patternTransform: `rotate(${side === "l" ? 15 : -15})` });
-  const seam = { fill: "none", stroke: look.seam, "stroke-width": .45, "stroke-linecap": "round", "stroke-linejoin": "round" };
-  const cut = { stroke: look.seam, "stroke-width": .5, "stroke-linejoin": "round" };
+/* The shirt as a pattern maker draws it: outline, seams, and the five measurements where the tape goes. */
+function technical(look, m, values) {
+  const s = m.shoulders / 2, c = m.chest / 2, w = m.waist / 2, at = wrist(s + 1.5, m.sleeve);
+  const line = { fill: "#fff", stroke: "#000", "stroke-width": .42, "stroke-linejoin": "round", "stroke-linecap": "round" };
+  const seam = { fill: "none", stroke: "#000", "stroke-width": .22, "stroke-dasharray": "1.1 .7" };
+  const n = 7, spread = look.collar === "spread";
+  const picture = draw("svg", { viewBox: "-53 -17 108 97", class: "flat", "aria-hidden": "true", focusable: "false" });
+  for (const k of [-1, 1]) {
+    const up = (d) => path`M${k * (at.x + CUFF * DOWN - d * OUT)} ${at.y - CUFF * OUT - d * DOWN} L${k * (at.x - CUFF * DOWN - d * OUT)} ${at.y + CUFF * OUT - d * DOWN}`;
+    picture.append(draw("path", { ...line, d: sleeveLine(m, k) }), draw("path", { ...line, d: up(6) }), draw("path", { ...seam, d: up(6.8) }));
+  }
+  picture.append(
+    draw("path", { ...line, d: bodyLine(m) + " C5 6 3 9 0 10.6 C-3 9 -5 6 -7 1 Z" }),
+    draw("path", { ...line, d: path`M${-n} 1 C${-n + 2} -3 ${n - 2} -3 ${n} 1 C5 6 3 9 0 10.6 C-3 9 -5 6 ${-n} 1 Z` }),
+    draw("path", { ...line, fill: "none", d: "M-5.6 1.4 C-4 4.2 4 4.2 5.6 1.4" }),
+    draw("path", { ...line, fill: "none", d: "M1.7 10 V77.8 M-1.7 10 V77.8" }),
+    ...[17, 28, 39, 50, 61].map(y => draw("circle", { ...line, cx: 0, cy: y, r: .8 })));
+  for (const k of [-1, 1]) {
+    if (look.yoke) for (const d of [0, .9]) picture.append(draw("path", { ...(d ? seam : { ...line, fill: "none" }), d: path`M${k * 1.9} ${17 - d} C${k * 5} ${17 - d} ${k * 7} ${19 - d} ${k * s / 2} ${23 - d} C${k * (s / 2 + 3)} ${19 - d} ${k * (s - 4)} ${17 - d} ${k * (s - .4)} ${17 - d}` }));
+    if (look.pockets === 2 || (look.pockets && k === 1)) picture.append(
+      draw("path", { ...line, d: path`M${k * 6.5} 33 H${k * 17.5} V44.5 L${k * 12} 46.5 L${k * 6.5} 44.5 Z` }),
+      draw("path", { ...(look.pockets === 2 ? { ...line, fill: "none" } : seam), d: look.pockets === 2 ? path`M${k * 6.5} 36 L${k * 12} 38 L${k * 17.5} 36` : path`M${k * 6.5} 35 H${k * 17.5}` }));
+    picture.append(look.collar === "band"
+      ? draw("path", { ...line, d: path`M${k * (n + .4)} 1.6 C${k * 6} 6.6 ${k * 3} 9.6 ${k * -1.7} 11.6 L${k * -1.7} 8.6 C${k * 2} 7 ${k * 4.4} 4.4 ${k * 5.6} -.6 Z` })
+      : draw("path", { ...line, d: path`M${k * 5.4} -1.6 C${k * 6.4} 0 ${k * 7.4} .6 ${k * 8.2} 1.8 L${k * (spread ? 10.6 : 8.2)} ${spread ? 12.6 : 15} L0 10.6 C${k * 3} 8 ${k * 4.6} 4 ${k * 5.4} -1.6 Z` }));
+  }
 
-  const sleeve = (side) => {
-    const k = side === "l" ? -1 : 1;
-    const x = (v) => k * v;
-    const outer = { x: wrist.x + cuff * down, y: wrist.y - cuff * out }, inner = { x: wrist.x - cuff * down, y: wrist.y + cuff * out };
-    const up = (p, d) => ({ x: p.x - d * out, y: p.y - d * down });
-    const o = up(outer, 6), i = up(inner, 6);
-    return draw("g", {},
-      draw("path", { ...cut, fill: `url(#${id + side})`,
-        d: path`M${x(s - 5)} 6 L${x(s - 1)} 5.4 C${x(s + 4)} 7 ${x(s + 6.5)} 15 ${x(s + 9)} 25 L${x(outer.x)} ${outer.y} L${x(inner.x)} ${inner.y} L${x(c - .5)} 29 L${x(s - 5)} 27 Z` }),
-      draw("path", { fill: look.seam, opacity: .1, d: path`M${x(c - .5)} 29 L${x(inner.x)} ${inner.y} L${x(inner.x + 3)} ${inner.y - .8} L${x(c + 3)} 26 Z` }),
-      draw("path", { ...seam, d: path`M${x(o.x)} ${o.y} L${x(i.x)} ${i.y}` }),
-      draw("circle", { cx: x(wrist.x + 2.6 - 3 * out), cy: wrist.y - 3 * down, r: .75, fill: look.button || "#fff", stroke: look.seam, "stroke-width": .25 }));
+  /* the tape: a line with two ends, and a letter that the table repeats */
+  const tape = { fill: "none", stroke: "#000", "stroke-width": .5 };
+  const measured = (letter, x1, y1, x2, y2, tx, ty) => {
+    const l = Math.hypot(x2 - x1, y2 - y1), nx = (y1 - y2) / l * 1.5, ny = (x2 - x1) / l * 1.5;
+    const text = draw("text", { x: round(tx), y: round(ty + 1.5), "text-anchor": "middle", "font-size": 4.3, fill: "#000" },
+      draw("tspan", { "font-weight": 700 }, letter), draw("tspan", { dx: 1.1 }, values[letter]));
+    const wide = 5.6 + values[letter].length * 2.2;
+    picture.append(draw("path", { ...tape, d: path`M${x1} ${y1} L${x2} ${y2} M${x1 - nx} ${y1 - ny} L${x1 + nx} ${y1 + ny} M${x2 - nx} ${y2 - ny} L${x2 + nx} ${y2 + ny}` }),
+      draw("rect", { x: round(tx - wide / 2), y: round(ty - 2.9), width: round(wide), height: 5.8, fill: "#fff" }), text);
   };
-
-  const body = path`M${-n} 1 C${-n - 4} 2.6 ${-s + 6} 4 ${-s} 6 C${-s - .6} 13 ${-s + .2} 20 ${-c} 27 C${-c + .3} 34 ${-w} 40 ${-w} 46 C${-w} 56 ${-h} 62 ${-h} 69 C${-h + 7} 71 ${-h / 2} 78 0 78 C${h / 2} 78 ${h - 7} 71 ${h} 69 C${h} 62 ${w} 56 ${w} 46 C${w} 40 ${c - .3} 34 ${c} 27 C${s - .2} 20 ${s + .6} 13 ${s} 6 C${s - 6} 4 ${n + 4} 2.6 ${n} 1 C${n - 2} 5 ${-n + 2} 5 ${-n} 1 Z`;
-
-  const picture = draw("svg", { viewBox: "-53 -14.8 106 97", "aria-hidden": "true", focusable: "false" },
-    draw("defs", {}, cloth, sleeveCloth("l"), sleeveCloth("r")),
-    /* the hanger, seen through the neck */
-    draw("path", { d: "M0 0 V-5.5 C0 -7.4 3.4 -7.4 3.4 -10 A3.4 3.4 0 0 0 -3.2 -11", fill: "none", stroke: "#5B6670", "stroke-width": .9, "stroke-linecap": "round" }),
-    sleeve("l"), sleeve("r"),
-    /* the inside of the back, below the collar */
-    draw("path", { d: path`M${-n} 1 C${-n + 2} -2.4 ${n - 2} -2.4 ${n} 1 C${n - 1} 7 2 9 0 11 C-2 9 ${-n + 1} 7 ${-n} 1 Z`, fill: look.inside || look.color, stroke: look.seam, "stroke-width": .4 }),
-    draw("path", { d: path`M${-n} 1 C${-n + 2} -2.4 ${n - 2} -2.4 ${n} 1 C${n - 1} 7 2 9 0 11 C-2 9 ${-n + 1} 7 ${-n} 1 Z`, fill: look.seam, opacity: .18 }),
-    draw("path", { ...cut, fill: `url(#${id})`, "fill-rule": "evenodd",
-      d: body.replace(/ C[^C]*Z$/, "") + (look.collar === "band" ? path` C${n - 1} 5 3 8 1 9.5 L-1 9.5 C-3 8 ${-n + 1} 5 ${-n} 1 Z` : path` C${n - 1} 6 3 9 0 11 C-3 9 ${-n + 1} 6 ${-n} 1 Z`) }),
-    /* folds and side shading */
-    draw("path", { fill: look.seam, opacity: .08, d: path`M${c} 27 C${c - .3} 34 ${w} 40 ${w} 46 C${w} 56 ${h} 62 ${h} 69 L${h - 5} 70 C${h - 5} 60 ${w - 6} 50 ${w - 5} 44 C${w - 4} 38 ${c - 6} 32 ${c} 27 Z` }),
-    draw("path", { ...seam, opacity: .28, d: path`M${-c + 1} 28 C${-c + 8} 31 ${-c + 12} 33 ${-c + 14} 38 M${c - 1} 28 C${c - 8} 31 ${c - 12} 33 ${c - 14} 38 M${-w + 5} 50 C${-w + 7} 58 ${-w + 6} 62 ${-w + 9} 67` }),
-    /* the placket and its buttons */
-    draw("path", { ...seam, d: path`M1.7 ${look.collar === "band" ? 9.5 : 10.6} V77.8 M-1.7 ${look.collar === "band" ? 9.5 : 10.6} V77.8`, opacity: .8 }),
-    ...[17, 27, 37, 47, 57, 66].map(y => draw("circle", { cx: 0, cy: y, r: .85, fill: look.button || "#fff", stroke: look.seam, "stroke-width": .3 })));
-
-  if (look.yoke) picture.append(
-    draw("path", { fill: `url(#${id})`, ...cut, d: path`M${s - .2} 9 C${s - 1} 17 ${s - 2} 20 ${s - 4} 20 L${s / 2 + 1} 24 L4 19 L3.6 11` , "fill-opacity": 0 }),
-    draw("path", { fill: "none", ...cut, d: path`M${-s + .2} 9 C${-s + 1} 17 ${-s + 2} 20 ${-s + 4} 20 L${-s / 2 - 1} 24 L-4 19 L-3.6 11` }));
-  for (const k of look.pockets === 2 ? [-1, 1] : look.pockets ? [1] : []) picture.append(
-    draw("path", { ...seam, opacity: .9, d: path`M${k * 7} 28 H${k * 17.5} V38.5 L${k * 12.25} 41 L${k * 7} 38.5 Z` + (look.pockets === 2 ? path` M${k * 7} 28 V31 L${k * 12.25} 33 L${k * 17.5} 31 V28` : "") }));
-
-  if (look.collar === "band") picture.append(
-    draw("path", { ...cut, fill: `url(#${id})`, d: path`M${-n - .4} 1.6 C${-n + 1} 6.6 -3 9.6 1.7 11.4 L1.7 8.4 C-2 7 ${-n + 2.6} 4.4 ${-n + 1.4} -.6 Z` }),
-    draw("path", { ...cut, fill: `url(#${id})`, d: path`M${n + .4} 1.6 C${n - 1} 6.6 3 9.6 -1.7 11.4 L-1.7 8.4 C2 7 ${n - 2.6} 4.4 ${n - 1.4} -.6 Z` }));
-  else for (const k of [-1, 1]) picture.append(
-    draw("path", { ...cut, fill: look.collarColor || `url(#${id})`, d: path`M${k * (n - 1.6)} -1.4 C${k * (n - .6)} 0 ${k * (n + .4)} .6 ${k * (n + 1.2)} 1.8 L${k * (look.collar === "spread" ? 10.6 : 8.4)} ${look.collar === "spread" ? 13 : 15} L0 10.8 C${k * 3} 8 ${k * (n - 2.4)} 4 ${k * (n - 1.6)} -1.4 Z` }),
-    ...(look.collar === "button" ? [draw("circle", { cx: k * 7.7, cy: 13.4, r: .5, fill: "#fff", stroke: look.seam, "stroke-width": .25 })] : []));
+  measured("B", -s, -12, s, -12, 0, -12);
+  picture.append(draw("path", { ...seam, d: path`M${-s} -10 V5 M${s} -10 V5` }));
+  measured("C", -c, 28, c, 28, -c / 2, 28);
+  measured("D", -w, 47, w, 47, -w / 2, 47);
+  const o = 13.5, a = { x: s + o * .92, y: 6 - o * .1 }, b = { x: at.x + CUFF * DOWN + 3.2, y: at.y - CUFF * OUT - .8 };
+  measured("E", a.x - 4.2, a.y + 1.5, b.x, b.y, (a.x - 4.2 + b.x) / 2 + 4.4, (a.y + b.y) / 2);
+  picture.append(draw("path", { ...tape, d: "M-4.4 5 C-9 -3.4 -16 -3.4 -27.5 -3.4" }));
+  picture.append(draw("rect", { x: -43, y: -6.4, width: 15.5, height: 5.8, fill: "#fff" }),
+    draw("text", { x: -28.6, y: -1.9, "text-anchor": "end", "font-size": 4.3 }, draw("tspan", { "font-weight": 700 }, "A"), draw("tspan", { dx: 1.1 }, values.A)));
   return picture;
 }
 
 /* The person in the shirt, to the same scale: shoulders and arms as measured, girths as the width
    they would have laid flat, like the shirt's. What shows between the two is the ease. */
-const JUDGED = { as_cut: "#9AD8AE", snug: "#E9BC3F", roomy: "#E9BC3F", short: "#E9BC3F", long: "#E9BC3F",
-                 too_tight: "#FFA497", too_loose: "#FFA497", too_short: "#FFA497", too_long: "#FFA497" };
+const judgedInk = (code) => code === "as_cut" ? "#1B2A6B" : code.startsWith("too_") ? "#A3001B" : code === "unknown" ? "#D9899A" : "#C2410C";
 function inside(body, m, zones) {
   const has = (key) => body[key] !== undefined;
-  const b = { s: body.shoulder_width / 2, c: body.chest_circumference / 4, w: body.waist_circumference / 4 };
   if (!has("chest_circumference") || !has("waist_circumference") || !has("shoulder_width")) return null;
-  const tilt = 15 * Math.PI / 180, out = Math.sin(tilt), down = Math.cos(tilt);
-  const s = m.shoulders / 2, c = m.chest / 2, w = m.waist / 2, h = (c + w) / 2 + .8;
-  const skin = "#66728A";
-  const at = (from, length) => [from + length * out, 6 + length * down];
+  const b = { s: body.shoulder_width / 2, c: body.chest_circumference / 4, w: body.waist_circumference / 4 };
+  const s = m.shoulders / 2, c = m.chest / 2, w = m.waist / 2;
+  const skin = "#E794A4";
   const parts = [];
   const both = (make) => { for (const k of [-1, 1]) parts.push(make(k)); };
 
   /* the body */
   if (has("arm_length")) both(k => {
-    const [x, y] = at(b.s - 1, body.arm_length);
+    const { x, y } = wrist(b.s - 1, body.arm_length);
     return draw("g", { fill: skin },
       draw("path", { d: path`M${k * (b.s - 4)} 6 C${k * (b.s + 1)} 6 ${k * (b.s + 3)} 12 ${k * (b.s + 4)} 18 L${k * (x + 2.6)} ${y - .6} L${k * (x - 2.6)} ${y + .8} L${k * (b.s - 5)} 26 Z` }),
       draw("ellipse", { cx: round(k * (x + 1)), cy: round(y + 5), rx: 3.4, ry: 6, transform: `rotate(${-k * 15} ${round(k * (x + 1))} ${round(y + 5)})` }));
@@ -800,25 +828,20 @@ function inside(body, m, zones) {
     draw("path", { fill: skin, d: path`M-5.6 -8 L-5.6 1 C-8 4 ${-b.s + 5} 4 ${-b.s} 7.5 C${-b.s} 15 ${-b.c} 20 ${-b.c} 27 C${-b.c} 35 ${-b.w} 40 ${-b.w} 46 C${-b.w} 56 ${-b.c + .5} 62 ${-b.c + .5} 72 V80 H${b.c - .5} V72 C${b.c - .5} 62 ${b.w} 56 ${b.w} 46 C${b.w} 40 ${b.c} 35 ${b.c} 27 C${b.c} 20 ${b.s} 15 ${b.s} 7.5 C${b.s - 5} 4 8 4 5.6 1 L5.6 -8 Z` }));
 
   /* the shirt over it */
-  const cloth = { fill: "rgba(245,240,232,.13)", stroke: "#F5F0E8", "stroke-width": .7, "stroke-linejoin": "round" };
-  const cuff = 5.6;
-  const [cx, cy] = at(s + 1.5, m.sleeve);
-  both(k => draw("path", { ...cloth, d: path`M${k * s} 6 C${k * (s + 4)} 8 ${k * (s + 6.5)} 15 ${k * (s + 9)} 25 L${k * (cx + cuff * down)} ${cy - cuff * out} L${k * (cx - cuff * down)} ${cy + cuff * out} L${k * c} 27` }));
-  parts.push(draw("path", { ...cloth, d: path`M${-7} 1 C${-11} 2.6 ${-s + 6} 4 ${-s} 6 C${-s - .6} 13 ${-s + .2} 20 ${-c} 27 C${-c + .3} 34 ${-w} 40 ${-w} 46 C${-w} 56 ${-h} 62 ${-h} 69 C${-h + 7} 71 ${-h / 2} 78 0 78 C${h / 2} 78 ${h - 7} 71 ${h} 69 C${h} 62 ${w} 56 ${w} 46 C${w} 40 ${c - .3} 34 ${c} 27 C${s - .2} 20 ${s + .6} 13 ${s} 6 C${s - 6} 4 11 2.6 7 1 C4 6 -4 6 -7 1 Z` }));
+  const cloth = { fill: "rgba(255,255,255,.42)", stroke: "#1B2A6B", "stroke-width": .6, "stroke-linejoin": "round" };
+  both(k => draw("path", { ...cloth, d: sleeveLine(m, k) }));
+  parts.push(draw("path", { ...cloth, d: bodyLine(m) + " C4 6 -4 6 -7 1 Z" }));
 
-  /* a tape across each gap, in the colour of the judgement */
-  const tape = (zone, x1, y1, x2, y2) => zones[zone] && parts.push(draw("path", {
-    d: path`M${x1} ${y1} L${x2} ${y2}`, stroke: JUDGED[zones[zone][0]] || "#B7BECB", "stroke-width": 2.6, "stroke-linecap": "butt" }));
+  /* a tape across each gap, in the ink of the judgement */
+  const tape = (zone, d) => zones[zone] && parts.push(draw("path", { d, fill: "none", stroke: judgedInk(zones[zone][0]), "stroke-width": 2.6 }));
+  const cuff = wrist(s + 1.5, m.sleeve);
   for (const k of [-1, 1]) {
-    tape("chest", k * b.c, 28, k * c, 28);
-    tape("waist", k * b.w, 46, k * w, 46);
-    if (zones.shoulders) parts.push(draw("circle", { cx: round(k * s), cy: 6, r: 2, fill: JUDGED[zones.shoulders[0]] || "#B7BECB" }));
-    if (zones.sleeve_length && has("arm_length")) {
-      parts.push(draw("path", { d: path`M${k * (cx + cuff * down)} ${cy - cuff * out} L${k * (cx - cuff * down)} ${cy + cuff * out}`,
-        stroke: JUDGED[zones.sleeve_length[0]] || "#B7BECB", "stroke-width": 2.6 }));
-    }
+    tape("chest", path`M${k * b.c} 28 H${k * c}`);
+    tape("waist", path`M${k * b.w} 46 H${k * w}`);
+    if (zones.shoulders) parts.push(draw("circle", { cx: round(k * s), cy: 6, r: 2, fill: judgedInk(zones.shoulders[0]) }));
+    if (has("arm_length")) tape("sleeve_length", path`M${k * (cuff.x + CUFF * DOWN)} ${cuff.y - CUFF * OUT} L${k * (cuff.x - CUFF * DOWN)} ${cuff.y + CUFF * OUT}`);
   }
-  if (zones.neck) parts.push(draw("path", { d: "M-7 1 C-4 6 4 6 7 1", fill: "none", stroke: JUDGED[zones.neck[0]] || "#B7BECB", "stroke-width": 2.6 }));
+  tape("neck", "M-7 1 C-4 6 4 6 7 1");
   return draw("svg", { viewBox: "-50 -26 100 107", class: "xray", role: "img", "aria-label": UI.figure }, ...parts);
 }
 
@@ -838,12 +861,16 @@ function receive(method, path, body) {
   shop.received.push(method + " " + path + (body ? "\n" + JSON.stringify(body, null, 2) : ""));
 }
 
-/* The shirt as drawn: in the size asked for, or in the middle one. */
-function picture(item, label) {
-  const cut = shop.cuts[item.key];
-  if (!cut) return shirt(item.look, { chest: 57, waist: 54, shoulders: 46, sleeve: 64, neck: 41 });
-  const size = cut.sizes.find(s => s.size_label === label) || cut.sizes[Math.floor((cut.sizes.length - 1) / 2)];
-  return shirt(item.look, flat(cut, size));
+/* A shirt from close up. The one that opens the shelf has a wide picture too. */
+function photo(item, sizes, wide, later) {
+  const img = el("img"), name = PICTURES + item.key + (wide ? "-wide" : "");
+  [img.width, img.height] = wide ? [1400, 875] : [800, 1000];
+  img.alt = "";
+  if (later) img.loading = "lazy";
+  img.sizes = sizes;
+  img.srcset = `${name}-half.webp ${img.width / 2}w, ${name}.webp ${img.width}w`;
+  img.src = name + ".webp";
+  return img;
 }
 
 /* -------------------------------------------------------------- the vault */
@@ -986,28 +1013,32 @@ function tag(item, order, isNew) {
   if (!answer) return null;
   const kind = outcome(answer), size = answer.report.recommended_size;
   const [word, below] = { sure: [size, UI.yours], closest: [size, UI.closest], unsure: [size + "?", UI.unsure], none: [UI.none, UI.noneFits], blank: [UI.blank, ""] }[kind];
-  const node = el("span", el("strong", word, kind === "none" || kind === "blank" ? "word" : ""), "tag " + kind.replace("none", "no"));
-  if (size && !inStock(item, size)) node.append(el("span", UI.soldOut));
-  else if (below) node.append(el("span", below));
+  const slip = el("span", el("strong", word, kind === "none" || kind === "blank" ? "word" : ""));
+  if (size && !inStock(item, size)) slip.append(el("small", UI.soldOut));
+  else if (below) slip.append(el("small", below));
+  const node = el("span", slip, "tag " + kind.replace("none", "no"));
   if (isNew) { node.classList.add("new"); node.style.setProperty("--i", order); }
   return node;
 }
 
+const hung = new Map();    // the pictures of the shelf, kept so that they do not blink when it is redrawn
 function showShelf(isNew) {
   $("legend").hidden = !vault.shown;
   const wanted = SHIRTS.filter(item => !(vault.shown && $("only").checked)
     || (answerFor(item.key) && outcome(answerFor(item.key)) === "sure"));
   $("empty").hidden = wanted.length > 0;
   $("shelf").replaceChildren(...wanted.map((item, i) => {
-    const hang = el("div", picture(item, (answerFor(item.key) || { report: {} }).report.recommended_size), "hang");
-    const tied = tag(item, i, isNew);
-    if (tied) hang.append(tied);
+    const wide = item === SHIRTS[0];
+    if (!hung.has(item)) hung.set(item, photo(item, wide ? "(max-width: 940px) 100vw, 50vw" : "(max-width: 940px) 50vw, 25vw", wide, i > 2));
+    const cloth = el("div", hung.get(item), "cloth");
+    const ticket = tag(item, i, isNew);
+    if (ticket) cloth.append(ticket);
     const link = el("a", item.name[COLUMN]);
     link.href = "#" + item.key;
     const all = labels(item);
-    const label = el("div", [link, brand(item), el("br"), el("b", money(item.price)), el("br"),
-      shop.cuts[item.key] ? UI.sizes(all[0], all[all.length - 1]) : UI.unpublished], "label");
-    return el("li", [hang, label]);
+    const label = el("div", [link, el("b", money(item.price)), el("span", brand(item)),
+      el("span", shop.cuts[item.key] ? UI.sizes(all[0], all[all.length - 1]) : UI.unpublished)], "label");
+    return el("li", [cloth, label], wide ? "wide" : "");
   }));
 }
 
@@ -1021,7 +1052,12 @@ function showShirt() {
   const item = named(state.shirt), cut = shop.cuts[item.key], answer = answerFor(item.key);
   const best = answer && answer.report.recommended_size;
   if (state.size === null && best) state.size = best;
-  $("p-art").replaceChildren(picture(item, state.size));
+  if ($("p-art").dataset.of !== item.key) {
+    const art = photo(item, "(max-width: 640px) 100vw, 40vw");
+    art.alt = item.name[COLUMN] + ", " + UI.closeUp;
+    $("p-art").replaceChildren(art);
+    $("p-art").dataset.of = item.key;
+  }
   $("p-name").textContent = item.name[COLUMN];
   $("p-by").textContent = brand(item) + ", " + item.cloth[COLUMN].toLocaleLowerCase(LOCALE);
   $("p-price").textContent = money(item.price);
@@ -1060,13 +1096,18 @@ function showShirt() {
   const head = table.createTHead().insertRow();
   head.append(el("th", UI.size), ...cut.sizes.map(s => el("th", s.size_label, "n" + here(s))));
   const rows = table.createTBody();
-  for (const [key, title] of [["neck_circumference", UI.fullTurn], ["shoulder_width", UI.across.shoulders], ["chest_width", UI.across.chest],
-                              ["waist_width", UI.across.waist], ["sleeve_length", UI.across.sleeve]]) {
+  const drawn = cut.sizes.find(s => s.size_label === state.size) || cut.sizes[Math.floor((cut.sizes.length - 1) / 2)];
+  const values = {};
+  for (const [letter, key, title] of [["A", "neck_circumference", UI.fullTurn], ["B", "shoulder_width", UI.across.shoulders], ["C", "chest_width", UI.across.chest],
+                                      ["D", "waist_width", UI.across.waist], ["E", "sleeve_length", UI.across.sleeve]]) {
     const unit = cut.sizes[0].finished_measurements[key].unit;
-    const name = el("th", title + ", " + unit);
+    const name = el("th", [el("b", letter), title + ", " + unit]);
     name.scope = "row";
     rows.insertRow().append(name, ...cut.sizes.map(s => el("td", number(s.finished_measurements[key].value), "n" + here(s))));
+    values[letter] = number(drawn.finished_measurements[key].value);
   }
+  $("p-flat").replaceChildren(technical(item.look, flat(cut, drawn), values));
+  $("p-drawn").textContent = UI.drawn(drawn.size_label);
 }
 
 function showCart() {
@@ -1083,7 +1124,7 @@ function showCart() {
       render();
       $("cart-title").focus({ preventScroll: true });
     });
-    return el("li", [picture(item, line.size), el("div", [el("b", item.name[COLUMN]), UI.size + " " + line.size]), el("span", money(item.price)), remove]);
+    return el("li", [photo(item, "76px"), el("div", [el("b", item.name[COLUMN]), UI.size + " " + line.size]), el("span", money(item.price)), remove]);
   }));
   $("total").textContent = money(shop.cart.reduce((sum, line) => sum + named(line.key).price, 0));
 }
