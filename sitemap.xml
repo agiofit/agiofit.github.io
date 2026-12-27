@@ -28,4 +28,8 @@
   <url><loc>https://agiofit.org/schemas/v0.2/cut-profile.schema.json</loc></url>
   <url><loc>https://agiofit.org/schemas/v0.2/match-report.schema.json</loc></url>
   <url><loc>https://agiofit.org/schemas/v0.2/match-request.schema.json</loc></url>
+  <url><loc>https://agiofit.org/schemas/v0.3/fit-profile.schema.json</loc></url>
+  <url><loc>https://agiofit.org/schemas/v0.3/cut-profile.schema.json</loc></url>
+  <url><loc>https://agiofit.org/schemas/v0.3/match-report.schema.json</loc></url>
+  <url><loc>https://agiofit.org/schemas/v0.3/match-request.schema.json</loc></url>
 </urlset>

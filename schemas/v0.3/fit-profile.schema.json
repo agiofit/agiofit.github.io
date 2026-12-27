@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agiofit.org/schemas/v0.3/fit-profile.schema.json",
+  "title": "Fit Profile",
+  "description": "A portable, person-owned description of how garments fit.",
+  "type": "object",
+  "required": ["schema_version", "profile_id", "updated_at", "units"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.3.0" },
+    "profile_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Pseudonymous identifier for this profile. MUST NOT be derived from, or resolvable to, a civil identity. Rotating it is a legitimate privacy action and consumers MUST NOT rely on its stability."
+    },
+    "updated_at": { "$ref": "#/$defs/date_time" },
+    "units": {
+      "type": "object",
+      "description": "The units the person prefers to be shown. It says nothing about how a value is written: each measurement carries its own unit, and a consumer MUST read it in that unit.",
+      "required": ["length"],
+      "additionalProperties": false,
+      "properties": {
+        "length": { "enum": ["cm", "in"] }
+      }
+    },
+    "body": {
+      "type": "object",
+      "description": "Layer 1: physical characteristics. Entirely optional. A profile with no body layer is valid and MUST still be usable.",
+      "additionalProperties": false,
+      "properties": {
+        "measurements": {
+          "type": "object",
+          "description": "Keyed by measurement name, from the list the specification defines, which states where to put the tape for each. A name outside that list is rejected here: it would be read by nobody, and nobody would be told. A measurement the list has no name for belongs under the x_ prefix, where it stays valid and is visibly an extension.",
+          "propertyNames": { "$ref": "#/$defs/measurement_name" },
+          "additionalProperties": { "$ref": "#/$defs/measurement" }
+        },
+        "morphology": {
+          "type": "object",
+          "description": "Qualitative shape traits that measurements do not capture.",
+          "additionalProperties": false,
+          "properties": {
+            "shoulder_slope": { "$ref": "#/$defs/qualitative" },
+            "torso_length": { "$ref": "#/$defs/qualitative" },
+            "posture": { "$ref": "#/$defs/qualitative" },
+            "limb_length": { "$ref": "#/$defs/qualitative" }
+          }
+        }
+      }
+    },
+    "preferences": {
+      "type": "array",
+      "description": "Layer 2: how the person wants things to fit, per category and per zone.",
+      "items": { "$ref": "#/$defs/fit_preference" }
+    },
+    "history": {
+      "type": "array",
+      "description": "Layer 3: outcomes, not intentions. It records what the person actually wore, returned, exchanged or kept \u2014 and kept_despite marks what they tolerated in order to keep it.",
+      "items": { "$ref": "#/$defs/wear_outcome" }
+    },
+    "disclosure_defaults": {
+      "type": "object",
+      "description": "The person's standing choices about disclosure. default_level is the level that applies when a request names none, or when the person authorises a request without naming one. It is a default, not a ceiling: a report is serialised at the lower of the level asked and the level the person authorised. Applying this is the vault's job, not this document's.",
+      "additionalProperties": false,
+      "properties": {
+        "default_level": { "$ref": "#/$defs/disclosure_level" },
+        "never_share": {
+          "type": "array",
+          "description": "What the person keeps back: body measurements, by the names they have in body.measurements, or whole layers. Nothing listed reaches a report as a number, a judgement or a name. The size still depends on it, counted to a step. An entry that names nothing would protect nothing, so it is rejected here: chest is a zone, and the measurement is chest_circumference. An x_ name is accepted as written, and nothing can tell a misspelled one.",
+          "items": {
+            "anyOf": [
+              { "enum": ["body", "preferences", "history"] },
+              { "$ref": "#/$defs/measurement_name" }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "date_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\\.[0-9]+)?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$",
+      "description": "A date and a time as RFC 3339 writes them, with Z or an offset. The pattern says it again, because a validator may read format as an annotation and check nothing."
+    },
+    "source": {
+      "description": "How this value came to exist. Never omit: a value without provenance is not interoperable, it is a rumour.",
+      "enum": [
+        "tape_measured",
+        "scan_3d",
+        "self_reported",
+        "inferred_from_history",
+        "imported_from_retailer",
+        "estimated_from_size_labels"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Producer's own estimate of how much this value should be trusted. Not a statistical guarantee."
+    },
+    "disclosure_level": {
+      "enum": ["result_only", "explained", "scoped", "full"],
+      "description": "How much of a Match Report a verifier receives, least to most. result_only: a size, a confidence and the caveats on the answer. explained: plus per-zone reasoning with no numbers, the alternatives, what the answer rests on and what would improve it. scoped: plus each zone's ease, from which the body measurements this garment needs follow. full: plus the band of each zone, and it should be rare. No level carries the profile itself."
+    },
+    "qualitative": {
+      "type": "object",
+      "required": ["value", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "enum": ["much_below_average", "below_average", "average", "above_average", "much_above_average"] },
+        "source": {
+          "enum": ["scan_3d", "self_reported", "inferred_from_history", "imported_from_retailer"],
+          "description": "How the trait was judged. The sources of a measurement, less the two that say nothing about a trait: a tape and a size label do not judge a posture."
+        },
+        "confidence": { "$ref": "#/$defs/confidence" }
+      }
+    },
+    "measurement_name": {
+      "description": "The body measurements this version defines, or an extension under x_.",
+      "anyOf": [
+        { "enum": [
+          "arm_length",
+          "chest_circumference",
+          "hip_circumference",
+          "inseam",
+          "neck_circumference",
+          "shoulder_width",
+          "thigh_circumference",
+          "trouser_waist_circumference",
+          "waist_circumference"
+        ] },
+        { "pattern": "^x_[a-z][a-z0-9_]*$" }
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "required": ["value", "unit", "source", "observed_at"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "enum": ["cm", "in"] },
+        "source": { "$ref": "#/$defs/source" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "observed_at": { "$ref": "#/$defs/date_time" },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Plus/minus uncertainty in the same unit. A self-reported waist deserves a wider tolerance than a scanned one, and saying so is the point."
+        },
+        "method": {
+          "type": "string",
+          "description": "Free text or an ISO 8559-1 measurement identifier where one applies."
+        }
+      }
+    },
+    "fit_preference": {
+      "type": "object",
+      "required": ["category", "zone", "preference", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "category": { "$ref": "#/$defs/category" },
+        "zone": { "$ref": "#/$defs/zone" },
+        "preference": { "enum": ["very_fitted", "fitted", "regular", "relaxed", "oversized"] },
+        "strength": { "type": "number", "minimum": 0, "maximum": 1, "description": "How firmly the person holds this, from 0 to 1. A taste and a constraint are not the same statement: a producer should write a constraint the person states at 1, and a stated taste below it." },
+        "source": { "enum": ["declared", "inferred_from_history"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "updated_at": { "$ref": "#/$defs/date_time" }
+      }
+    },
+    "wear_outcome": {
+      "type": "object",
+      "required": ["occurred_at", "garment_ref", "outcome", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "occurred_at": { "$ref": "#/$defs/date_time" },
+        "garment_ref": {
+          "type": "object",
+          "required": ["size_label"],
+          "additionalProperties": false,
+          "properties": {
+            "brand": { "type": "string" },
+            "style_id": { "type": "string" },
+            "gtin": { "type": "string" },
+            "cut_profile_id": {
+              "type": "string",
+              "minLength": 8,
+              "pattern": "^\\S{8,}$",
+              "description": "Reference to a Cut Profile document, when one existed. Shaped as the identifier in that document is: a reference that is empty, or carries a space, would never find it, and nobody would be told."
+            },
+            "category": { "$ref": "#/$defs/category" },
+            "size_label": { "type": "string" },
+            "size_system": { "$ref": "#/$defs/size_system" }
+          }
+        },
+        "outcome": {
+          "enum": ["kept", "returned_too_small", "returned_too_large", "returned_wrong_shape", "returned_other", "exchanged_for_smaller", "exchanged_for_larger"]
+        },
+        "zone_feedback": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["zone", "verdict"],
+            "additionalProperties": false,
+            "properties": {
+              "zone": { "$ref": "#/$defs/zone" },
+              "verdict": {
+                "enum": ["too_tight", "snug", "right", "roomy", "too_loose", "too_short", "short", "long", "too_long"],
+                "description": "Which words go with a zone depends on what the zone is: a length is short or long, any other zone snug or roomy."
+              }
+            },
+            "if": { "properties": { "zone": { "enum": ["sleeve_length", "inseam", "rise", "total_length", "foot_length"] } } },
+            "then": { "properties": { "verdict": { "enum": ["too_short", "short", "right", "long", "too_long"] } } },
+            "else": { "properties": { "verdict": { "enum": ["too_tight", "snug", "right", "roomy", "too_loose"] } } }
+          }
+        },
+        "kept_despite": {
+          "type": "array",
+          "description": "Zones that were imperfect on a garment the person kept anyway. This is the signal that separates a tolerated compromise from a dealbreaker, and no other field carries it.",
+          "items": { "$ref": "#/$defs/zone" }
+        },
+        "source": { "enum": ["user", "retailer_import", "marketplace_import"] },
+        "import_ref": {
+          "type": "string",
+          "description": "Opaque reference to the import batch, so a person can revoke or delete everything that came from one source at once."
+        }
+      }
+    },
+    "category": {
+      "enum": ["tops", "shirts", "knitwear", "outerwear", "tailoring", "dresses", "trousers", "jeans", "skirts", "activewear", "underwear", "swimwear", "footwear", "accessories"]
+    },
+    "zone": {
+      "enum": ["overall", "neck", "shoulders", "chest", "bust", "waist", "hip", "thigh", "calf", "sleeve_length", "arm_width", "inseam", "rise", "total_length", "foot_length", "foot_width"]
+    },
+    "size_system": {
+      "enum": ["EU", "IT", "FR", "UK", "US", "JP", "alpha", "numeric_waist_inseam", "brand_specific"]
+    }
+  }
+}

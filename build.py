@@ -562,6 +562,7 @@ def main() -> int:
     published = {
         "v0.1": ["fit-profile", "cut-profile", "match-report"],
         "v0.2": ["fit-profile", "cut-profile", "match-report", "match-request"],
+        "v0.3": ["fit-profile", "cut-profile", "match-report", "match-request"],
     }
     sitemap_urls = urls + [f"{SITE}/schemas/{v}/{s}.schema.json"
                            for v, names in published.items() for s in names]

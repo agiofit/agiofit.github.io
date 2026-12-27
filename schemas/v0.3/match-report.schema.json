@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agiofit.org/schemas/v0.3/match-report.schema.json",
+  "title": "Match Report",
+  "description": "What the matcher reports after reading a Fit Profile and a Cut Profile. Designed to be the ONLY thing that crosses the boundary in the common case.",
+  "type": "object",
+  "required": ["schema_version", "cut_profile_id", "disclosure_level", "confidence", "computed_at", "correctable"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.3.0" },
+    "cut_profile_id": { "type": "string" },
+    "computed_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "The day the report was computed, in UTC, and never the time: two verifiers holding reports computed together could tell from it that they hold the same person's."
+    },
+    "disclosure_level": { "enum": ["result_only", "explained", "scoped", "full"] },
+    "recommended_size": {
+      "type": ["string", "null"],
+      "description": "Null is a legitimate answer. 'I do not know enough to tell you' beats a confident guess, and the schema makes it expressible."
+    },
+    "recommended_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "The recommended size's own score, on the scale of the alternatives' and with the same limits: from scoped up, and not a confidence. Absent when no size is named, and when the answer rests on past purchases alone and no size was compared."
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["size_label"],
+        "additionalProperties": false,
+        "properties": {
+          "size_label": { "type": "string" },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Required at scoped and full, and absent below: it is computed from the same distances as the ease, and gives them back. How well this size meets its ease bands, from 0 to 1. Not a confidence, and a consumer MUST NOT present it as one."
+          },
+          "reason": {
+            "anyOf": [
+              { "enum": ["already_returned", "too_tight_to_alter", "outside_person_limit", "not_measured"] },
+              { "pattern": "^x_[a-z][a-z0-9_]*$" }
+            ],
+            "description": "Why this size was not a candidate. Absent on a size that was one."
+          }
+        }
+      }
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "explanation": {
+      "type": "array",
+      "description": "Per-zone reasoning. Absent at result_only. At explained it MUST NOT carry ease values: an ease plus the garment's published measurements gives the body measurement by subtraction, which defeats the point of not sending it. Ease appears from scoped, the band of a zone only at full, and no band at any level when the person lists preferences or history in never_share. The conditions at the end of this schema check the levels. They cannot check never_share, which this document does not carry.",
+      "items": {
+        "type": "object",
+        "required": ["zone", "assessment"],
+        "additionalProperties": false,
+        "properties": {
+          "zone": {
+            "anyOf": [
+              { "$ref": "#/$defs/zone" },
+              { "pattern": "^x_[a-z][a-z0-9_]*$" }
+            ]
+          },
+          "assessment": {
+            "enum": ["too_tight", "snug", "as_cut", "roomy", "too_loose", "too_short", "short", "long", "too_long", "unknown"],
+            "description": "Which words go with a zone depends on what the zone is: a length is short or long, any other zone snug or roomy. A zone under x_ takes either."
+          },
+          "critical": { "type": "boolean" },
+          "ease_cm": { "type": "number" },
+          "intended_ease_cm": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "reason": {
+            "anyOf": [
+              { "enum": ["garment_not_measured", "body_not_measured", "from_history"] },
+              { "pattern": "^x_[a-z][a-z0-9_]*$" }
+            ],
+            "description": "Why there is no judgement: the garment does not publish the measurement, the profile does not have it, or the size comes from past purchases and no zone was compared. Required with unknown, and absent with any other assessment."
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "assessment": { "const": "unknown" } } },
+            "then": { "required": ["reason"] },
+            "else": { "properties": { "reason": false } }
+          },
+          {
+            "if": { "properties": { "zone": { "enum": ["sleeve_length", "inseam", "rise", "total_length", "foot_length"] } } },
+            "then": { "properties": { "assessment": { "enum": ["too_short", "short", "as_cut", "long", "too_long", "unknown"] } } }
+          },
+          {
+            "if": { "properties": { "zone": { "enum": ["overall", "neck", "shoulders", "chest", "bust", "waist", "hip", "thigh", "calf", "arm_width", "foot_width"] } } },
+            "then": { "properties": { "assessment": { "enum": ["too_tight", "snug", "as_cut", "roomy", "too_loose", "unknown"] } } }
+          }
+        ]
+      }
+    },
+    "based_on": {
+      "type": "object",
+      "description": "What the answer used, in counts rather than in content: the measurements the garment was compared on, the preferences that decided a zone, the past purchases that were read. It counts what the answer used, not what the profile holds, and says nothing about where a value came from. Not sent at result_only.",
+      "additionalProperties": false,
+      "properties": {
+        "body_signals": { "type": "integer", "minimum": 0 },
+        "preference_signals": { "type": "integer", "minimum": 0 },
+        "history_signals": { "type": "integer", "minimum": 0 },
+        "brand_specific_history_signals": { "type": "integer", "minimum": 0 },
+        "learned_offset_applied": { "type": "boolean" }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/caveat" },
+      "description": "What the reader has to know about the answer, as codes and not as sentences: whoever shows them to a person says them in the person's language. The specification says what each means. A code of a producer's own goes under the x_ prefix, and a producer MUST NOT write into one what the level leaves out."
+    },
+    "improve_by": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/suggestion" },
+      "description": "What the person could add to raise confidence, as codes too. The cold-start path out."
+    },
+    "correctable": {
+      "const": true,
+      "description": "Normative: every report is correctable, and says so. A consumer that presents this output as final is not conformant."
+    }
+  },
+  "dependentSchemas": {
+    "recommended_score": {
+      "required": ["recommended_size"],
+      "properties": { "recommended_size": { "type": "string" } }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "disclosure_level": { "const": "result_only" } } },
+      "then": {
+        "properties": {
+          "recommended_score": false,
+          "explanation": false,
+          "alternatives": false,
+          "based_on": false,
+          "improve_by": false,
+          "caveats": {
+            "items": {
+              "properties": {
+                "code": { "not": { "enum": ["profile_measurements_unknown", "zones_kept_private", "reasons_kept_private"] } }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "disclosure_level": { "const": "explained" } } },
+      "then": {
+        "properties": {
+          "recommended_score": false,
+          "explanation": { "items": { "properties": { "ease_cm": false, "intended_ease_cm": false } } },
+          "alternatives": { "items": { "properties": { "score": false } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "disclosure_level": { "const": "scoped" } } },
+      "then": {
+        "properties": {
+          "explanation": { "items": { "properties": { "intended_ease_cm": false } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "disclosure_level": { "enum": ["scoped", "full"] } } },
+      "then": {
+        "properties": {
+          "alternatives": { "items": { "required": ["score"] } }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "zone": {
+      "enum": ["overall", "neck", "shoulders", "chest", "bust", "waist", "hip", "thigh", "calf", "sleeve_length", "arm_width", "inseam", "rise", "total_length", "foot_length", "foot_width"]
+    },
+    "caveat": {
+      "type": "object",
+      "required": ["code"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            {
+              "enum": [
+                "no_size_low_signal", "no_size_all_returned", "no_size_history_returned",
+                "no_size_fits", "no_history_for_brand", "no_history_for_garment",
+                "history_other_size_system", "low_confidence", "history_only",
+                "measurements_estimated", "closest_size_only", "outside_generic_ease",
+                "critical_zone_off", "returned_sizes_removed", "size_out_of_stock",
+                "garment_without_measurements", "critical_zones_not_published",
+                "zones_not_published", "sizes_incomplete", "intended_ease_missing",
+                "intended_ease_reversed", "stretch_missing", "tolerance_missing",
+                "duplicate_size_labels", "profile_without_usable_measurements",
+                "profile_measurements_missing", "profile_measurements_unknown",
+                "zones_kept_private", "reasons_kept_private", "garment_measurements_not_used",
+                "intended_ease_not_used", "critical_zones_not_supported",
+                "no_critical_zones_for_category", "profile_version_newer", "garment_version_newer"
+              ]
+            },
+            { "pattern": "^x_[a-z][a-z0-9_]*$" }
+          ]
+        },
+        "zones": {
+          "type": "array",
+          "items": { "anyOf": [{ "$ref": "#/$defs/zone" }, { "pattern": "^x_[a-z][a-z0-9_]*$" }] },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "measurements": { "$ref": "#/$defs/measurement_names" },
+        "size_labels": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
+        "reasons": {
+          "type": "array",
+          "items": { "enum": ["too_tight_to_alter", "outside_person_limit", "not_measured"] },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "critical_zones_not_published", "zones_not_published",
+                  "intended_ease_reversed", "intended_ease_not_used",
+                  "critical_zones_not_supported"
+                ]
+              }
+            }
+          },
+          "then": { "required": ["zones"] },
+          "else": { "anyOf": [{ "properties": { "zones": false } }, { "properties": { "code": { "pattern": "^x_" } } }] }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "profile_measurements_unknown", "garment_measurements_not_used"
+                ]
+              }
+            }
+          },
+          "then": { "required": ["measurements"] },
+          "else": { "anyOf": [{ "properties": { "measurements": false } }, { "properties": { "code": { "pattern": "^x_" } } }] }
+        },
+        {
+          "if": {
+            "properties": {
+              "code": {
+                "enum": [
+                  "returned_sizes_removed", "sizes_incomplete", "duplicate_size_labels"
+                ]
+              }
+            }
+          },
+          "then": { "required": ["size_labels"] },
+          "else": { "anyOf": [{ "properties": { "size_labels": false } }, { "properties": { "code": { "pattern": "^x_" } } }] }
+        },
+        {
+          "if": { "properties": { "code": { "enum": ["no_size_fits"] } } },
+          "then": { "required": ["reasons"] },
+          "else": { "anyOf": [{ "properties": { "reasons": false } }, { "properties": { "code": { "pattern": "^x_" } } }] }
+        }
+      ]
+    },
+    "suggestion": {
+      "type": "object",
+      "required": ["code"],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "anyOf": [
+            { "enum": ["add_measurements", "remeasure", "record_outcomes"] },
+            { "pattern": "^x_[a-z][a-z0-9_]*$" }
+          ]
+        },
+        "measurements": { "$ref": "#/$defs/measurement_names" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "code": { "enum": ["add_measurements", "remeasure"] } } },
+          "then": { "required": ["measurements"] },
+          "else": { "anyOf": [{ "properties": { "measurements": false } }, { "properties": { "code": { "pattern": "^x_" } } }] }
+        }
+      ]
+    },
+    "measurement_names": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Names and never values."
+    }
+  }
+}
