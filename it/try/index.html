@@ -186,8 +186,8 @@ th:last-child,td:last-child{padding-right:0}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td small{display:block;font-size:12.5px;color:var(--ink-70)}
 .v-as_cut{color:var(--ok);font-weight:600}
-.v-too_tight,.v-too_loose{color:var(--danger);font-weight:600}
-.v-snug,.v-roomy{color:var(--tape-ink);font-weight:600}
+.v-too_tight,.v-too_loose,.v-too_short,.v-too_long{color:var(--danger);font-weight:600}
+.v-snug,.v-roomy,.v-short,.v-long{color:var(--tape-ink);font-weight:600}
 .table-note{margin:10px 0 0;font-size:13px;color:var(--ink-70)}
 .said{margin-top:18px;font-size:14px}
 .said h3{margin:0;font-size:14px}
@@ -255,7 +255,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
       <a href="/it/try/" hreflang="it" lang="it" aria-label="IT, Italiano" aria-current="true">IT</a>
       <a href="/fr/try/" hreflang="fr" lang="fr" aria-label="FR, Français">FR</a>
     </div>
-    <span class="sitenav-ver">v0.2 draft</span>
+    <span class="sitenav-ver">v0.3 draft</span>
     <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
   </div>
 </nav>
@@ -380,7 +380,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
     <div class="facts">
       <div>
         <h3>Il programma pubblicato</h3>
-        <p>La risposta viene da <a href="https://pypi.org/project/agiofit/0.2.4/">agiofit 0.2.4</a>, lo stesso file che sta su PyPI, invariato, eseguito in <a href="https://pyodide.org/">Pyodide</a>. Se cambia un byte, il browser lo rifiuta. La pagina non ha un algoritmo suo.</p>
+        <p>La risposta viene da <a href="https://pypi.org/project/agiofit/0.3.0/">agiofit 0.3.0</a>, lo stesso file che sta su PyPI, invariato, eseguito in <a href="https://pyodide.org/">Pyodide</a>. Se cambia un byte, il browser lo rifiuta. La pagina non ha un algoritmo suo.</p>
       </div>
       <div>
         <h3>Nulla viene inviato o conservato</h3>
@@ -413,6 +413,7 @@ python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained</code><
 <script src="/builder/ajv2020.bundle.js"
         integrity="sha384-BD14ZYKsZds1BCMmD60Ia0dGf/TSWRFJVKHkaSGpeJH0tXm3I9A5KTO0ym42fg00"
         crossorigin="anonymous"></script>
+<script src="/assets/report-words.js"></script>
 <script>
 "use strict";
 
@@ -421,8 +422,8 @@ python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained</code><
 
 /* The wheel as published on PyPI. build.py checks that this file is in try/ and has this hash;
    the browser checks the hash again. */
-const WHEEL = "/try/agiofit-0.2.4-py3-none-any.whl";
-const WHEEL_SHA256 = "sha256-jjVrYXoaIA6UvXWE1GfB8nmpQjsjYqjEmqTHtpGw6PA=";
+const WHEEL = "/try/agiofit-0.3.0-py3-none-any.whl";
+const WHEEL_SHA256 = "sha256-fo8S5O50rSBkpzp9zw1czugfLWNwURoNm4f5fHNmg1s=";
 
 const EXAMPLES = {
   "mature": "/try/examples/profile-mature.json",
@@ -430,8 +431,8 @@ const EXAMPLES = {
   "example": "/try/examples/cut-shirt.json"
 };
 const SCHEMAS = {
-  profile: "/schemas/v0.2/fit-profile.schema.json",
-  garment: "/schemas/v0.2/cut-profile.schema.json"
+  profile: "/schemas/v0.3/fit-profile.schema.json",
+  garment: "/schemas/v0.3/cut-profile.schema.json"
 };
 const MAX_FILE = 1000000;
 
@@ -444,19 +445,17 @@ const UI_BY_LANG = {
     fileBig: "The file is larger than 1 MB: it is not one of these documents.",
     notNumber: "Write just the number, such as 98 or 41.5.",
     needOne: "Type at least one measurement.",
-    english: "",
+    codes: "The report says these in codes, which you can read in what travels. The words are this page’s.",
     schema: { profile: "The Fit Profile does not follow its schema. The answer below may rest on less than the file says:",
               garment: "The Cut Profile does not follow its schema. The answer below may rest on less than the file says:" },
     schemaFail: "The files could not be checked against their schemas.",
     more: (n) => "and " + n + " more",
-    noSize: "No size named", confidence: "confidence", others: "Other sizes, with their score: ",
+    noSize: "No size named", confidence: "confidence", score: "Fit score: ", others: "Other sizes: ",
     zone: "Zone", verdict: "Assessment", ease: "Ease", intended: "Intended",
     caption: "Zone by zone",
     easeNote: "Ease is the room between body and garment, in cm.",
     critical: "critical for this garment",
     caveats: "Worth knowing", improve: "To be surer",
-    assessment: { as_cut: "As cut", snug: "Snug", roomy: "Roomy", too_tight: "Too tight", too_loose: "Too loose", unknown: "Not assessable" },
-    zones: { chest: "Chest", waist: "Waist", hip: "Hip", thigh: "Thigh", neck: "Neck", shoulders: "Shoulders", sleeve_length: "Sleeve", inseam: "Inseam", overall: "Overall" },
     byDefault: "This person’s default. ",
     levels: {
       result_only: "A size, how sure it is, and any caveat. No measurement, no reason.",
@@ -473,8 +472,7 @@ const UI_BY_LANG = {
     fileBig: "Il file supera 1 MB: non è uno di questi documenti.",
     notNumber: "Scrivi solo il numero, come 98 o 41,5.",
     needOne: "Scrivi almeno una misura.",
-    english: "Frasi tradotte da questa pagina: il programma le scrive in inglese, come nel report per il negozio.",
-    body: { neck_circumference: "collo", shoulder_width: "spalle", chest_circumference: "torace", waist_circumference: "vita", arm_length: "braccio", trouser_waist_circumference: "vita dei pantaloni", hip_circumference: "fianchi", thigh_circumference: "coscia", inseam: "interno gamba" },
+    codes: "Il report dice queste cose con dei codici, che puoi leggere in ciò che viaggia. Le parole sono di questa pagina.",
     colon: ": ",
     types: { number: "un numero", string: "un testo", array: "un elenco", object: "un oggetto" },
     objection: {
@@ -492,14 +490,12 @@ const UI_BY_LANG = {
               garment: "Il Cut Profile non segue il suo schema. La risposta qui sotto può basarsi su meno di quanto dice il file:" },
     schemaFail: "Non è stato possibile verificare i file con i loro schemi.",
     more: (n) => "e altri " + n,
-    noSize: "Nessuna taglia indicata", confidence: "confidenza", others: "Altre taglie, con il punteggio: ",
+    noSize: "Nessuna taglia indicata", confidence: "confidenza", score: "Punteggio di vestibilità: ", others: "Altre taglie: ",
     zone: "Zona", verdict: "Giudizio", ease: "Agio", intended: "Previsto",
     caption: "Zona per zona",
     easeNote: "L’agio è lo spazio tra corpo e capo, in cm.",
     critical: "critica per questo capo",
     caveats: "Da sapere", improve: "Per una risposta più sicura",
-    assessment: { as_cut: "Come da taglio", snug: "Aderente", roomy: "Abbondante", too_tight: "Troppo stretto", too_loose: "Troppo largo", unknown: "Non valutabile" },
-    zones: { chest: "Torace", waist: "Vita", hip: "Fianchi", thigh: "Coscia", neck: "Collo", shoulders: "Spalle", sleeve_length: "Manica", inseam: "Interno gamba", overall: "Complessiva" },
     byDefault: "Il livello predefinito di questa persona. ",
     levels: {
       result_only: "Una taglia, quanto è sicura ed eventuali avvertenze. Nessuna misura, nessun motivo.",
@@ -516,8 +512,7 @@ const UI_BY_LANG = {
     fileBig: "Le fichier dépasse 1 Mo : ce n’est pas un de ces documents.",
     notNumber: "Écrivez seulement le nombre, comme 98 ou 41,5.",
     needOne: "Écrivez au moins une mesure.",
-    english: "Phrases traduites par cette page : le programme les écrit en anglais, comme dans le rapport pour la boutique.",
-    body: { neck_circumference: "cou", shoulder_width: "épaules", chest_circumference: "poitrine", waist_circumference: "taille", arm_length: "bras", trouser_waist_circumference: "taille du pantalon", hip_circumference: "hanches", thigh_circumference: "cuisse", inseam: "entrejambe" },
+    codes: "Le rapport dit cela avec des codes, que vous pouvez lire dans ce qui circule. Les mots sont ceux de cette page.",
     colon: " : ",
     types: { number: "un nombre", string: "du texte", array: "une liste", object: "un objet" },
     objection: {
@@ -535,14 +530,12 @@ const UI_BY_LANG = {
               garment: "Le Cut Profile ne suit pas son schéma. La réponse ci-dessous peut reposer sur moins que ce que dit le fichier :" },
     schemaFail: "Les fichiers n’ont pas pu être vérifiés avec leurs schémas.",
     more: (n) => "et " + n + " de plus",
-    noSize: "Aucune taille indiquée", confidence: "confiance", others: "Autres tailles, avec leur score : ",
+    noSize: "Aucune taille indiquée", confidence: "confiance", score: "Score de bien-aller : ", others: "Autres tailles : ",
     zone: "Zone", verdict: "Jugement", ease: "Aisance", intended: "Prévue",
     caption: "Zone par zone",
     easeNote: "L’aisance est l’espace entre le corps et le vêtement, en cm.",
     critical: "critique pour ce vêtement",
     caveats: "À savoir", improve: "Pour une réponse plus sûre",
-    assessment: { as_cut: "Conforme à la coupe", snug: "Ajusté", roomy: "Ample", too_tight: "Trop serré", too_loose: "Trop large", unknown: "Non évaluable" },
-    zones: { chest: "Poitrine", waist: "Taille", hip: "Hanches", thigh: "Cuisse", neck: "Col", shoulders: "Épaules", sleeve_length: "Manche", inseam: "Entrejambe", overall: "Ensemble" },
     byDefault: "Le niveau par défaut de cette personne. ",
     levels: {
       result_only: "Une taille, son degré de certitude et d’éventuels avertissements. Aucune mesure, aucune raison.",
@@ -553,65 +546,17 @@ const UI_BY_LANG = {
   }
 };
 const UI = UI_BY_LANG[document.documentElement.lang] || UI_BY_LANG.en;
+const SAY = reportWords(document.documentElement.lang);
 
-/* What the program can say, in English as it writes it, then in Italian and in French. It is
-   translated for the person alone: the report for the shop is shown as it is. A name in braces is
-   a part that varies; one that starts with "said" is itself in this table. build.py checks that
-   the wheel still writes the English, so this list is JSON between its brackets. */
+/* What the program writes beside a report, or in place of one, in English as it writes it, then in
+   Italian and in French. What a report itself says is in codes, and their words are in
+   assets/report-words.js. A name in braces is a part that varies; one that starts with "said" is
+   itself in this table. build.py checks that the wheel still writes the English, so this list is
+   JSON between its brackets. */
 const SENTENCES = [
   ["{said}; {said2}", "{said}; {said2}", "{said} ; {said2}"],
-  ["the garment does not publish this measurement", "il capo non pubblica questa misura", "le vêtement ne publie pas cette mesure"],
-  ["no matching body measurement in the profile", "nel profilo manca la misura del corpo corrispondente", "la mesure du corps correspondante manque dans le profil"],
-  ["Derived from {n} {said}, no measurements used.", "Ricavata da {said} ({n}), senza usare misure.", "Déduite d’{said} ({n}), sans aucune mesure."],
-  ["past {brand} purchase(s) in this category", "acquisti passati di {brand} in questa categoria", "achats passés {brand} dans cette catégorie"],
-  ["past purchase(s) of this very garment", "acquisti passati di questo stesso capo", "achats passés de ce même vêtement"],
-  ["Every size that past purchases point to has already been returned for this garment. No size is named, deliberately.", "Ogni taglia indicata dagli acquisti passati è già stata restituita per questo capo. Di proposito non viene indicata nessuna taglia.", "Chaque taille indiquée par les achats passés a déjà été renvoyée pour ce vêtement. Aucune taille n’est indiquée, volontairement."],
-  ["No usable purchase history for this brand and category.", "Nessuno storico di acquisti utilizzabile per questa marca e questa categoria.", "Aucun historique d’achats utilisable pour cette marque et cette catégorie."],
-  ["The garment names no brand, so only past purchases of this very garment could say something about its sizes, and there are none that do.", "Il capo non indica una marca, quindi solo gli acquisti passati di questo stesso capo potrebbero dire qualcosa sulle sue taglie, e non ce ne sono.", "Le vêtement n’indique pas de marque : seuls des achats passés de ce même vêtement pourraient renseigner sur ses tailles, et il n’y en a pas."],
-  ["History for this {said} exists but is labelled in a different size system, so it was not used.", "Lo storico di {said} c’è, ma usa un altro sistema di taglie: non è stato usato.", "L’historique de {said} existe, mais dans un autre système de tailles : il n’a pas été utilisé."],
-  ["brand", "questa marca", "cette marque"],
-  ["garment", "questo capo", "ce vêtement"],
-  ["No zone could be compared: this garment publishes no measurements.", "Nessuna zona confrontabile: questo capo non pubblica misure.", "Aucune zone comparable : ce vêtement ne publie pas de mesures."],
-  ["No zone could be compared: the profile has no measurements this garment can be matched against.", "Nessuna zona confrontabile: il profilo non ha misure da confrontare con questo capo.", "Aucune zone comparable : le profil n’a pas de mesures à comparer avec ce vêtement."],
-  ["Answer derived from past purchases alone.", "Risposta ricavata solo dagli acquisti passati.", "Réponse déduite des seuls achats passés."],
-  ["Sizes already returned for this exact garment were removed from the candidates: {sizes}.", "Taglie escluse perché già restituite per questo stesso capo: {sizes}.", "Tailles écartées, car déjà renvoyées pour ce même vêtement : {sizes}."],
-  ["Some of the measurements used were estimated from size labels, so confidence is capped as it is for an answer drawn from purchase history alone.", "Alcune delle misure usate sono stimate dalle etichette di taglia: la confidenza ha lo stesso tetto di una risposta ricavata solo dallo storico degli acquisti.", "Certaines des mesures utilisées sont estimées à partir des étiquettes de taille : la confiance est plafonnée comme pour une réponse déduite du seul historique d’achats."],
-  ["The recommended size is clearly too tight or too loose somewhere: it is the closest size, not one that fits.", "La taglia consigliata è chiaramente troppo stretta o troppo larga in qualche zona: è la più vicina, non una che calza.", "La taille conseillée est nettement trop serrée ou trop large quelque part : c’est la plus proche, pas une taille qui va."],
-  ["Nothing says how much ease this kind of garment is meant to have somewhere, and the recommended size is outside a generic range there: it may be meant to fit that way, and it may not.", "In qualche zona niente dice quanto agio debba avere questo tipo di capo, e lì la taglia consigliata è fuori da un intervallo generico: può essere voluto, oppure no.", "Quelque part, rien ne dit combien d’aisance ce type de vêtement doit avoir, et la taille conseillée y sort d’une plage générique : c’est peut-être voulu, peut-être pas."],
-  ["The recommended size is somewhat tight or loose at a zone that decides the fit, and no size of this garment comes closer there.", "La taglia consigliata è un po’ stretta o abbondante in una zona che decide la vestibilità, e lì nessuna taglia di questo capo va meglio.", "La taille conseillée est un peu serrée ou ample dans une zone qui décide du bien-aller, et aucune taille de ce vêtement n’y convient mieux."],
-  ["The garment does not publish an intended ease for every zone; category defaults were used.", "Il capo non pubblica l’agio previsto per ogni zona: sono stati usati i valori tipici della categoria.", "Le vêtement ne publie pas l’aisance prévue pour chaque zone : les valeurs habituelles de la catégorie ont été utilisées."],
-  ["The garment does not say whether its fabric stretches, so it was judged as if it did not.", "Il capo non dice se il tessuto è elastico: è stato giudicato come se non lo fosse.", "Le vêtement ne dit pas si son tissu est extensible : il a été jugé comme s’il ne l’était pas."],
-  ["The garment does not declare a production tolerance, so 1 cm was assumed.", "Il capo non dichiara una tolleranza di produzione: è stato supposto 1 cm.", "Le vêtement ne déclare pas de tolérance de production : 1 cm a été supposé."],
-  ["The garment lists more than one size under the same label, so the recommendation does not identify a single size: {sizes}.", "Il capo elenca più taglie con la stessa etichetta, quindi il consiglio non identifica una sola taglia: {sizes}.", "Le vêtement liste plusieurs tailles sous la même étiquette : le conseil n’identifie donc pas une seule taille : {sizes}."],
-  ["The garment declares an intended ease whose minimum exceeds its maximum, so no value could satisfy it. Category defaults were used instead for: {zones}.", "Il capo dichiara un agio previsto con il minimo più alto del massimo, che nessun valore può rispettare. Al suo posto sono stati usati i valori tipici della categoria per: {zones}.", "Le vêtement déclare une aisance prévue dont le minimum dépasse le maximum, qu’aucune valeur ne peut respecter. Les valeurs habituelles de la catégorie ont été utilisées pour : {zones}."],
-  ["The garment publishes measurements this implementation does not use: {fields}.", "Il capo pubblica misure che questo programma non usa: {fields}.", "Le vêtement publie des mesures que ce programme n’utilise pas : {fields}."],
-  ["This implementation has no critical zones for this category, so nothing in the answer was weighted as harder to alter than the rest.", "Questo programma non ha zone critiche per questa categoria: nella risposta nessuna zona pesa di più perché più difficile da modificare.", "Ce programme n’a pas de zones critiques pour cette catégorie : dans la réponse, aucune zone ne pèse davantage parce qu’elle est plus difficile à retoucher."],
-  ["These zones count as critical here, but this implementation has no mapping for them and did not evaluate them: {zones}.", "Queste zone qui sono critiche, ma il programma non sa confrontarle e non le ha valutate: {zones}.", "Ces zones sont critiques ici, mais le programme ne sait pas les comparer et ne les a pas évaluées : {zones}."],
-  ["The garment declares an intended ease for zones this implementation does not use: {zones}.", "Il capo dichiara un agio previsto per zone che questo programma non usa: {zones}.", "Le vêtement déclare une aisance prévue pour des zones que ce programme n’utilise pas : {zones}."],
-  ["The garment does not publish a measurement for these critical zones, so they were not evaluated: {zones}.", "Il capo non pubblica una misura per queste zone critiche, che non sono state valutate: {zones}.", "Le vêtement ne publie pas de mesure pour ces zones critiques, qui n’ont pas été évaluées : {zones}."],
-  ["The garment does not publish a measurement for these zones, so they were not evaluated: {zones}.", "Il capo non pubblica una misura per queste zone, che non sono state valutate: {zones}.", "Le vêtement ne publie pas de mesure pour ces zones, qui n’ont pas été évaluées : {zones}."],
-  ["Some zones could not be evaluated because the profile has no matching measurement.", "Alcune zone non sono state valutate perché nel profilo manca la misura corrispondente.", "Certaines zones n’ont pas pu être évaluées, car la mesure correspondante manque dans le profil."],
-  ["Low confidence: treat this as a starting point, not an answer.", "Confidenza bassa: prendila come un punto di partenza, non come una risposta.", "Confiance faible : à prendre comme un point de départ, pas comme une réponse."],
-  ["These sizes leave out a measurement that decides the fit and that other sizes publish, so they were not candidates: {sizes}.", "A queste taglie manca una misura che decide la vestibilità e che le altre pubblicano, quindi sono state escluse: {sizes}.", "Il manque à ces tailles une mesure qui décide du bien-aller et que d’autres publient : elles ont été écartées : {sizes}."],
-  ["Every size of this garment has already been returned by this person. No size is named, deliberately.", "Questa persona ha già restituito ogni taglia di questo capo. Di proposito non viene indicata nessuna taglia.", "Cette personne a déjà renvoyé chaque taille de ce vêtement. Aucune taille n’est indiquée, volontairement."],
-  ["{said} of this garment is {said2}. No size is named, deliberately.", "{said} di questo capo è {said2}. Di proposito non viene indicata nessuna taglia.", "{said} de ce vêtement est {said2}. Aucune taille n’est indiquée, volontairement."],
-  ["Every size", "Ogni taglia", "Chaque taille"],
-  ["Every other size", "Ogni altra taglia", "Chaque autre taille"],
-  ["either {said}, {said2} or {said3}", "{said}, {said2} o {said3}", "{said}, {said2} ou {said3}"],
-  ["either {said} or {said2}", "{said} o {said2}", "{said} ou {said2}"],
-  ["too tight where it cannot be let out", "troppo stretta dove non si può allargare", "trop serrée là où elle ne peut pas être élargie"],
-  ["outside a limit the person has set", "fuori da un limite posto dalla persona", "hors d’une limite fixée par la personne"],
-  ["not measured where it decides the fit", "non misurata dove si decide la vestibilità", "non mesurée là où se décide le bien-aller"],
-  ["Not enough signal to name a size. Returning alternatives only, deliberately.", "Troppo poche informazioni per indicare una taglia. Di proposito vengono date solo le alternative.", "Trop peu d’informations pour indiquer une taille. Seules les autres tailles sont données, volontairement."],
-  ["The {said} is version {declared}, newer than the {known} this implementation knows. Anything added since was ignored.", "Il {said} è alla versione {declared}, più recente della {known} che questo programma conosce. Ciò che è stato aggiunto dopo è stato ignorato.", "Le {said} est à la version {declared}, plus récente que la {known} que ce programme connaît. Ce qui a été ajouté depuis a été ignoré."],
   ["fit profile", "Fit Profile", "Fit Profile"],
   ["cut profile", "Cut Profile", "Cut Profile"],
-  ["Some zones are not explained here, at the person's request.", "Alcune zone qui non sono spiegate, per scelta della persona.", "Certaines zones ne sont pas expliquées ici, à la demande de la personne."],
-  ["Some of the reasoning is not given here, at the person's request.", "Una parte dei motivi qui non è riportata, per scelta della persona.", "Une partie des raisons n’est pas donnée ici, à la demande de la personne."],
-  ["The profile has measurements under names this implementation does not know, so they were not used: {fields}.", "Il profilo ha misure con nomi che questo programma non conosce, e che non sono state usate: {fields}.", "Le profil a des mesures sous des noms que ce programme ne connaît pas, et qui n’ont pas été utilisées : {fields}."],
-  ["Add a measurement for {body}.", "Aggiungi una misura: {body}.", "Ajoutez une mesure : {body}."],
-  ["Re-measure with a tape: {body}.", "Rimisura con il metro: {body}.", "Reprenez avec un mètre ruban : {body}."],
-  ["Record how past garments actually fitted — it is the strongest signal available.", "Registra come calzano davvero i capi che hai avuto: è l’informazione che aiuta di più.", "Notez comment vos vêtements passés allaient vraiment : c’est l’information la plus utile."],
   ["No report. {said}", "Nessun report. {said}", "Pas de rapport. {said}"],
   ["{file} is not valid JSON: {detail}, {said}.", "{file} non è un JSON valido: {said}.", "{file} n’est pas un JSON valide : {said}."],
   ["line {line}, column {column}", "riga {line}, colonna {column}", "ligne {line}, colonne {column}"],
@@ -638,7 +583,7 @@ const SENTENCES = [
   ["{key} is not a key of a Fit Profile", "{key} non è una chiave di un Fit Profile", "{key} n’est pas une clé d’un Fit Profile"],
   ["disclosure_defaults.{key} is not default_level or never_share", "disclosure_defaults.{key} non è default_level né never_share", "disclosure_defaults.{key} n’est ni default_level ni never_share"],
   ["disclosure_defaults.never_share is not a list", "disclosure_defaults.never_share non è un elenco", "disclosure_defaults.never_share n’est pas une liste"],
-  ["disclosure_defaults.never_share names {names}, which is not a layer ({layers}), nor a measurement the profile holds, nor one of {known}", "disclosure_defaults.never_share contiene {names}: non è una parte del profilo ({layers}), né una misura che il profilo contiene, né una di {known}", "disclosure_defaults.never_share contient {names} : ce n’est ni une partie du profil ({layers}), ni une mesure que le profil contient, ni l’une de {known}"],
+  ["disclosure_defaults.never_share names {names}, which is not a layer ({layers}), nor an x_ name, nor one of {known}", "disclosure_defaults.never_share contiene {names}: non è una parte del profilo ({layers}), né un nome che comincia con x_, né una di {known}", "disclosure_defaults.never_share contient {names} : ce n’est ni une partie du profil ({layers}), ni un nom qui commence par x_, ni l’une de {known}"],
   ["Not read, check the spelling: {said}.", "Non letto, controlla come è scritto: {said}.", "Non lu, vérifiez l’orthographe : {said}."],
   ["fit profile: {field}", "Fit Profile: {field}", "Fit Profile : {field}"],
   ["cut profile: {field}", "Cut Profile: {field}", "Cut Profile : {field}"]
@@ -772,13 +717,10 @@ function translated(text) {
   return null;
 }
 
-/* The part of a sentence that varies: a sentence in turn, names of zones or of measurements of the
-   body, or something to leave as it is, such as a size or the name of a field. */
+/* The part of a sentence that varies: a sentence in turn, or something to leave as it is, such as
+   the name of a field. */
 function part(name, value) {
-  if (name.startsWith("said")) return translated(value);
-  const known = { zones: UI.zones, body: UI.body }[name];
-  if (!known) return value;
-  return value.split(", ").map(v => (known[v.replaceAll(" ", "_")] || v).toLocaleLowerCase()).join(", ");
+  return name.startsWith("said") ? translated(value) : value;
 }
 
 /* A sentence of the program: in the language of the page, or in English and marked as such. */
@@ -822,9 +764,13 @@ function showAnswer(r) {
   outcome.append(confidence);
   box.append(outcome);
 
-  if (r.alternatives && r.alternatives.length) {
-    box.append(el("p", UI.others + r.alternatives.map(a =>
-      a.size_label + (a.score === undefined ? "" : " (" + a.score.toFixed(2) + ")")).join(", ") + ".", "others"));
+  /* this is the person's own view, at full: every size compared has its score */
+  if (r.recommended_score !== undefined) box.append(el("p", UI.score + r.recommended_score.toFixed(2) + ".", "others"));
+  /* the other sizes, then the ones set aside, together with why */
+  for (const reason of new Set(r.alternatives.map(a => a.reason))) {
+    const title = reason ? SAY.reason(reason) + ": " : UI.others;
+    const sizes = r.alternatives.filter(a => a.reason === reason).map(a => a.size_label + " (" + a.score.toFixed(2) + ")");
+    box.append(el("p", title[0].toLocaleUpperCase() + title.slice(1) + sizes.join(", ") + ".", "others"));
   }
 
   const lines = r.explanation || [];
@@ -841,11 +787,11 @@ function showAnswer(r) {
     const rows = table.createTBody();
     for (const l of lines) {
       const tr = rows.insertRow();
-      const zone = el("td", UI.zones[l.zone] || l.zone);
+      const zone = el("td", SAY.zone(l.zone));
       if (l.critical) zone.append(el("small", UI.critical));
       const verdict = el("td");
-      verdict.append(el("span", UI.assessment[l.assessment] || l.assessment, "v-" + l.assessment));
-      if (l.note) verdict.append(program("small", l.note));
+      verdict.append(el("span", SAY.assessment(l.assessment), "v-" + l.assessment));
+      if (l.reason) verdict.append(el("small", SAY.reason(l.reason)));
       tr.append(zone, verdict);
       if (measured) {
         tr.append(el("td", l.ease_cm === undefined ? "" : cm(l.ease_cm), "n"));
@@ -857,12 +803,13 @@ function showAnswer(r) {
   }
 
   const said = el("div", undefined, "said");
-  for (const [title, items] of [[UI.caveats, r.caveats], [UI.improve, r.improve_by]]) {
-    if (items && items.length) said.append(el("h3", title), list(items.map(i => program("li", i))));
+  for (const [title, items, say] of [[UI.caveats, r.caveats, SAY.caveat], [UI.improve, r.improve_by, SAY.suggestion]]) {
+    if (items.length) said.append(el("h3", title), list(items.map(i => el("li", say(i)))));
   }
-  const sentences = said.childNodes.length || lines.some(l => l.note);
-  if (sentences && UI.english) said.append(el("p", UI.english, "table-note"));
-  if (said.childNodes.length) box.append(said);
+  if (said.childNodes.length) {
+    said.append(el("p", UI.codes, "table-note"));
+    box.append(said);
+  }
 }
 
 function showReport(text, level, isDefault) {
@@ -1029,7 +976,7 @@ function writeOwn() {
     return false;
   }
   $("profile").value = JSON.stringify({
-    schema_version: "0.2.0",
+    schema_version: "0.3.0",
     profile_id: crypto.randomUUID(),
     updated_at: now,
     units: { length: unit },

@@ -8,8 +8,8 @@ The path is a clone of agiofit/agiofit, ../agiofit by default (next to this repo
 The clone is only read. Its reference implementation is imported and asked for the Match
 Report of each example profile against the example shirt, at every disclosure level.
 The reports go into the guide source as a JSON block, together with the commit they came
-from, the number of tests, each profile's default level and the Italian and French text for
-the reference's sentences.
+from, the number of tests and each profile's default level. A report says what it has to say in
+codes, and the page takes their words from assets/report-words.js.
 The numbers a page quotes from the reference sit between <!-- ref:NAME --> markers and
 are rewritten from the same reports: in the guide source, the names in MARKERS; in the home
 source, the mature profile's size and confidence at each level, the names in HOME_MARKERS.
@@ -60,7 +60,6 @@ MARKERS = [
     "mature/explained/recommended_size",
     "mature/explained/confidence",
     "mature/explained/alternatives/0/size_label",
-    "mature/explained/alternatives/0/score",
     "mature/explained/explanation/zone=shoulders/zone",
     "mature/explained/explanation/zone=shoulders/assessment",
     "cold-start/result_only/recommended_size",
@@ -76,40 +75,6 @@ HOME_MARKERS = [f"mature/{level}/{key}"
 BAR = re.compile(r'data-ref="([^"]*)"(\s+style="--value:[^"]*")?')
 # The bars the home must carry, each exactly once: the confidence bar of its header.
 HOME_BARS = ["mature/result_only/confidence"]
-
-# The sentences the reference writes into caveats, improve_by and notes, in the other two
-# languages. A report with a sentence missing here stops the script.
-TRANSLATIONS = {
-    "No zone could be compared: the profile has no measurements this garment can be matched against.": {
-        "it": "Nessuna zona confrontabile: il profilo non ha misure da confrontare con questo capo.",
-        "fr": "Aucune zone comparable : le profil n'a pas de mesures à comparer avec ce vêtement.",
-    },
-    "Answer derived from past purchases alone.": {
-        "it": "Risposta ricavata solo dagli acquisti passati.",
-        "fr": "Réponse tirée des seuls achats passés.",
-    },
-    "Add a measurement for neck circumference.": {
-        "it": "Aggiungi la circonferenza del collo.",
-        "fr": "Ajoutez le tour de cou.",
-    },
-    "Add a measurement for shoulder width.": {
-        "it": "Aggiungi la larghezza delle spalle.",
-        "fr": "Ajoutez la largeur d'épaules.",
-    },
-    "Add a measurement for arm length.": {
-        "it": "Aggiungi la lunghezza del braccio.",
-        "fr": "Ajoutez la longueur de bras.",
-    },
-    "Re-measure with a tape: arm_length.": {
-        "it": "Rimisura col metro: arm_length.",
-        "fr": "Reprenez au mètre ruban : arm_length.",
-    },
-    "Derived from 1 past Sartoria Esempio purchase(s) in this category, no measurements used.": {
-        "it": "Ricavata da 1 acquisto passato di Sartoria Esempio in questa categoria, senza misure.",
-        "fr": "Déduite d'un achat passé chez Sartoria Esempio dans cette catégorie, sans mesures.",
-    },
-}
-
 
 class Stop(Exception):
     """Something is wrong: say what, and write nothing."""
@@ -156,14 +121,6 @@ def count_tests(clone: Path) -> int:
             raise Stop(f"{f.name} uses parametrize: counting def test_ would no longer be true")
         n += len(re.findall(r"^\s*def test_", text, flags=re.M))
     return n
-
-
-def sentences(report: dict) -> list:
-    """The English sentences a report carries that the page shows translated."""
-    out = list(report.get("caveats", [])) + list(report.get("improve_by", []))
-    out += [x["note"] for x in report.get("explanation", []) if x.get("note")]
-    out += [x["note"] for x in report.get("alternatives", []) if x.get("note")]
-    return out
 
 
 def lookup(data: dict, name: str):
@@ -266,11 +223,6 @@ def run(clone: Path, write: bool) -> int:
             r.pop("computed_at", None)    # changes at every run
             reports[key][level] = r
 
-    used = sorted({s for p in reports.values() for r in p.values() for s in sentences(r)})
-    untranslated = [s for s in used if s not in TRANSLATIONS]
-    if untranslated:
-        raise Stop("sentences without a translation:\n      " + "\n      ".join(untranslated))
-
     data = {
         "commit": commit,
         "tests": tests,
@@ -279,7 +231,6 @@ def run(clone: Path, write: bool) -> int:
         # the same reports as the CLI prints them: parsed in the browser, 16.0 would show as 16
         "reports_text": {k: {lvl: json.dumps(r, indent=2, ensure_ascii=False) for lvl, r in v.items()}
                          for k, v in reports.items()},
-        "translations": {s: TRANSLATIONS[s] for s in used},
     }
 
     # the guide: the JSON block, then its markers
@@ -311,7 +262,6 @@ def run(clone: Path, write: bool) -> int:
         row = "  ".join(f"{lvl} {r['recommended_size']} @ {r['confidence']:.2f}"
                         for lvl, r in reports[key].items())
         print(f"  {key:10} default {defaults[key]:11}  {row}")
-    print(f"  sentences  {len(used)}, all translated")
     for path, names, found, bars in ((GUIDE, MARKERS, guide_found, guide_bars),
                                      (HOME, HOME_MARKERS, home_found, home_bars)):
         print(f"\n  {rel(path)}")

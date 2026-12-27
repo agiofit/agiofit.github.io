@@ -511,7 +511,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
       <a href="/it/guide/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
       <a href="/fr/guide/" hreflang="fr" lang="fr" aria-label="FR, Français" aria-current="true">FR</a>
     </div>
-    <span class="sitenav-ver">v0.2 draft</span>
+    <span class="sitenav-ver">v0.3 draft</span>
     <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
   </div>
 </nav>
@@ -530,7 +530,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
     Ici, c’est un standard ouvert : <strong>quatre documents JSON</strong>, un algorithme de référence et une règle :
     le profil reste à vous ; par défaut, une boutique reçoit une taille et son degré de certitude, jamais vos mesures.
   </p>
-  <p class="byline">Standard ouvert, v0.2 draft. Un projet personnel d’<a class="credit" href="https://github.com/antferr">antferr</a>.</p>
+  <p class="byline">Standard ouvert, v0.3 draft. Un projet personnel d’<a class="credit" href="https://github.com/antferr">antferr</a>.</p>
   <nav class="toc" aria-labelledby="toc-title">
     <p class="toc-title" id="toc-title">Sur cette page</p>
     <div class="toc-links">
@@ -829,7 +829,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   <span class="k">"confidence"</span>: <span class="n"><!-- ref:mature/explained/confidence -->0.84<!-- /ref:mature/explained/confidence --></span>,
   <span class="k">"disclosure_level"</span>: <span class="s">"explained"</span>,
   <span class="k">"alternatives"</span>: [
-    { <span class="k">"size_label"</span>: <span class="s">"<!-- ref:mature/explained/alternatives/0/size_label -->42<!-- /ref:mature/explained/alternatives/0/size_label -->"</span>, <span class="k">"score"</span>: <span class="n"><!-- ref:mature/explained/alternatives/0/score -->0.95<!-- /ref:mature/explained/alternatives/0/score --></span> },
+    { <span class="k">"size_label"</span>: <span class="s">"<!-- ref:mature/explained/alternatives/0/size_label -->42<!-- /ref:mature/explained/alternatives/0/size_label -->"</span> },
     ...
   ],
   <span class="k">"explanation"</span>: [{
@@ -1070,7 +1070,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   </div>
   <div class="levels">
     <div class="level"><h4>result_only</h4><p>Taille, confiance et les avertissements sur la réponse. Tout ce qu’il faut à une boutique pour vous vendre une chemise.</p></div>
-    <div class="level"><h4>explained</h4><p>Ajoute le jugement par zone (<em>conforme à la coupe</em>, <em>ajusté</em>, <em>ample</em>…) mais <b>sans centimètres</b>. Avec lui viennent les alternatives, ce sur quoi repose la réponse et ce qui l’améliorerait.</p></div>
+    <div class="level"><h4>explained</h4><p>Ajoute le jugement par zone (<em>conforme à la coupe</em>, <em>ajusté</em>, <em>ample</em>…) mais <b>sans centimètres</b>. Avec lui viennent les alternatives sans leur score, ce sur quoi repose la réponse et ce qui l’améliorerait.</p></div>
     <div class="level"><h4>scoped</h4><p>Ajoute l’aisance de chaque zone en centimètres, d’où se déduisent vos mesures pour ce vêtement. Pour les services de plus grande confiance.</p></div>
     <div class="level"><h4>full</h4><p>Ajoute l’aisance prévue de chaque zone, que vos préférences et votre historique ont pu déplacer. Il devrait être rare, et qui le demande devrait le justifier.</p></div>
   </div>
@@ -1119,11 +1119,11 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 <span class="prompt">$</span> pip install agiofit
 <span class="prompt">$</span> python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained
 
-<span class="cmt"># depuis un clone du dépôt : installation et vérification (<!-- ref:tests -->141<!-- /ref:tests --> tests, tous doivent passer)</span>
+<span class="cmt"># depuis un clone du dépôt : installation et vérification (<!-- ref:tests -->164<!-- /ref:tests --> tests, tous doivent passer)</span>
 <span class="prompt">$</span> cd agiofit/reference
 <span class="prompt">$</span> pip install -e ".[dev]"
 <span class="prompt">$</span> pytest
-<span class="out"><!-- ref:tests -->141<!-- /ref:tests --> passed</span>
+<span class="out"><!-- ref:tests -->164<!-- /ref:tests --> passed</span>
 
 <span class="cmt"># profil mature : sans niveau, c’est celui de la personne qui s’applique (result_only), ici on demande explained</span>
 <span class="prompt">$</span> python -m agiofit.cli ../examples/profile-mature.json ../examples/cut-shirt.json explained
@@ -1165,7 +1165,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 
 <footer>
   <p class="demo-note">
-  Agio Fit v0.2, interface de démonstration : les réponses affichées sont générées par l’implémentation de référence (agiofit@<!-- ref:commit -->b440ba5<!-- /ref:commit -->) ; l’algorithme n’est pas normatif, la forme de la réponse l’est</p>
+  Agio Fit v0.3, interface de démonstration : les réponses affichées sont générées par l’implémentation de référence (agiofit@<!-- ref:commit -->415a02a<!-- /ref:commit -->) ; l’algorithme n’est pas normatif, la forme de la réponse l’est</p>
   <div class="legal">
     <span>© 2026 Antonio Ferraioli. Agio Fit, un projet personnel d’<a href="https://github.com/antferr">antferr</a>.</span>
     <span>spec: CC BY 4.0, code: Apache-2.0, <a href="https://github.com/agiofit">github.com/agiofit</a></span>
@@ -1176,8 +1176,8 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 <!-- reference-reports:start -->
 <script type="application/json" id="reference-reports">
 {
-  "commit": "b440ba5",
-  "tests": 141,
+  "commit": "415a02a",
+  "tests": 164,
   "default_level": {
     "mature": "result_only",
     "cold-start": "result_only"
@@ -1185,7 +1185,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   "reports": {
     "mature": {
       "result_only": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "cut_profile_id": "sartoria-esempio:OXF-CLASSIC:2026",
         "disclosure_level": "result_only",
         "recommended_size": "41",
@@ -1194,7 +1194,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
         "caveats": []
       },
       "explained": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "cut_profile_id": "sartoria-esempio:OXF-CLASSIC:2026",
         "disclosure_level": "explained",
         "recommended_size": "41",
@@ -1209,20 +1209,22 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
         },
         "caveats": [],
         "improve_by": [
-          "Re-measure with a tape: arm_length."
+          {
+            "code": "remeasure",
+            "measurements": [
+              "arm_length"
+            ]
+          }
         ],
         "alternatives": [
           {
-            "size_label": "42",
-            "score": 0.95
+            "size_label": "42"
           },
           {
-            "size_label": "40",
-            "score": 0.86
+            "size_label": "40"
           },
           {
-            "size_label": "39",
-            "score": 0.65
+            "size_label": "39"
           }
         ],
         "explanation": [
@@ -1254,7 +1256,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
         ]
       },
       "scoped": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "cut_profile_id": "sartoria-esempio:OXF-CLASSIC:2026",
         "disclosure_level": "scoped",
         "recommended_size": "41",
@@ -1269,8 +1271,14 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
         },
         "caveats": [],
         "improve_by": [
-          "Re-measure with a tape: arm_length."
+          {
+            "code": "remeasure",
+            "measurements": [
+              "arm_length"
+            ]
+          }
         ],
+        "recommended_score": 1.0,
         "alternatives": [
           {
             "size_label": "42",
@@ -1319,7 +1327,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
         ]
       },
       "full": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "cut_profile_id": "sartoria-esempio:OXF-CLASSIC:2026",
         "disclosure_level": "full",
         "recommended_size": "41",
@@ -1334,8 +1342,14 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
         },
         "caveats": [],
         "improve_by": [
-          "Re-measure with a tape: arm_length."
+          {
+            "code": "remeasure",
+            "measurements": [
+              "arm_length"
+            ]
+          }
         ],
+        "recommended_score": 1.0,
         "alternatives": [
           {
             "size_label": "42",
@@ -1406,19 +1420,23 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
     },
     "cold-start": {
       "result_only": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "cut_profile_id": "sartoria-esempio:OXF-CLASSIC:2026",
         "disclosure_level": "result_only",
         "recommended_size": "41",
         "confidence": 0.25,
         "correctable": true,
         "caveats": [
-          "No zone could be compared: the profile has no measurements this garment can be matched against.",
-          "Answer derived from past purchases alone."
+          {
+            "code": "profile_without_usable_measurements"
+          },
+          {
+            "code": "history_only"
+          }
         ]
       },
       "explained": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "cut_profile_id": "sartoria-esempio:OXF-CLASSIC:2026",
         "disclosure_level": "explained",
         "recommended_size": "41",
@@ -1432,13 +1450,22 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
           "learned_offset_applied": false
         },
         "caveats": [
-          "No zone could be compared: the profile has no measurements this garment can be matched against.",
-          "Answer derived from past purchases alone."
+          {
+            "code": "profile_without_usable_measurements"
+          },
+          {
+            "code": "history_only"
+          }
         ],
         "improve_by": [
-          "Add a measurement for neck circumference.",
-          "Add a measurement for shoulder width.",
-          "Add a measurement for arm length."
+          {
+            "code": "add_measurements",
+            "measurements": [
+              "neck_circumference",
+              "shoulder_width",
+              "arm_length"
+            ]
+          }
         ],
         "alternatives": [],
         "explanation": [
@@ -1446,12 +1473,12 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
             "zone": "overall",
             "assessment": "unknown",
             "critical": false,
-            "note": "Derived from 1 past Sartoria Esempio purchase(s) in this category, no measurements used."
+            "reason": "from_history"
           }
         ]
       },
       "scoped": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "cut_profile_id": "sartoria-esempio:OXF-CLASSIC:2026",
         "disclosure_level": "scoped",
         "recommended_size": "41",
@@ -1465,13 +1492,22 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
           "learned_offset_applied": false
         },
         "caveats": [
-          "No zone could be compared: the profile has no measurements this garment can be matched against.",
-          "Answer derived from past purchases alone."
+          {
+            "code": "profile_without_usable_measurements"
+          },
+          {
+            "code": "history_only"
+          }
         ],
         "improve_by": [
-          "Add a measurement for neck circumference.",
-          "Add a measurement for shoulder width.",
-          "Add a measurement for arm length."
+          {
+            "code": "add_measurements",
+            "measurements": [
+              "neck_circumference",
+              "shoulder_width",
+              "arm_length"
+            ]
+          }
         ],
         "alternatives": [],
         "explanation": [
@@ -1479,12 +1515,12 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
             "zone": "overall",
             "assessment": "unknown",
             "critical": false,
-            "note": "Derived from 1 past Sartoria Esempio purchase(s) in this category, no measurements used."
+            "reason": "from_history"
           }
         ]
       },
       "full": {
-        "schema_version": "0.2.0",
+        "schema_version": "0.3.0",
         "cut_profile_id": "sartoria-esempio:OXF-CLASSIC:2026",
         "disclosure_level": "full",
         "recommended_size": "41",
@@ -1498,13 +1534,22 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
           "learned_offset_applied": false
         },
         "caveats": [
-          "No zone could be compared: the profile has no measurements this garment can be matched against.",
-          "Answer derived from past purchases alone."
+          {
+            "code": "profile_without_usable_measurements"
+          },
+          {
+            "code": "history_only"
+          }
         ],
         "improve_by": [
-          "Add a measurement for neck circumference.",
-          "Add a measurement for shoulder width.",
-          "Add a measurement for arm length."
+          {
+            "code": "add_measurements",
+            "measurements": [
+              "neck_circumference",
+              "shoulder_width",
+              "arm_length"
+            ]
+          }
         ],
         "alternatives": [],
         "explanation": [
@@ -1512,7 +1557,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
             "zone": "overall",
             "assessment": "unknown",
             "critical": false,
-            "note": "Derived from 1 past Sartoria Esempio purchase(s) in this category, no measurements used."
+            "reason": "from_history"
           }
         ]
       }
@@ -1520,60 +1565,31 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   },
   "reports_text": {
     "mature": {
-      "result_only": "{\n  \"schema_version\": \"0.2.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"result_only\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.84,\n  \"correctable\": true,\n  \"caveats\": []\n}",
-      "explained": "{\n  \"schema_version\": \"0.2.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"explained\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.84,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 5,\n    \"preference_signals\": 2,\n    \"history_signals\": 3,\n    \"brand_specific_history_signals\": 3,\n    \"learned_offset_applied\": true\n  },\n  \"caveats\": [],\n  \"improve_by\": [\n    \"Re-measure with a tape: arm_length.\"\n  ],\n  \"alternatives\": [\n    {\n      \"size_label\": \"42\",\n      \"score\": 0.95\n    },\n    {\n      \"size_label\": \"40\",\n      \"score\": 0.86\n    },\n    {\n      \"size_label\": \"39\",\n      \"score\": 0.65\n    }\n  ],\n  \"explanation\": [\n    {\n      \"zone\": \"chest\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false\n    },\n    {\n      \"zone\": \"waist\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false\n    },\n    {\n      \"zone\": \"neck\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true\n    },\n    {\n      \"zone\": \"shoulders\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true\n    },\n    {\n      \"zone\": \"sleeve_length\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false\n    }\n  ]\n}",
-      "scoped": "{\n  \"schema_version\": \"0.2.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"scoped\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.84,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 5,\n    \"preference_signals\": 2,\n    \"history_signals\": 3,\n    \"brand_specific_history_signals\": 3,\n    \"learned_offset_applied\": true\n  },\n  \"caveats\": [],\n  \"improve_by\": [\n    \"Re-measure with a tape: arm_length.\"\n  ],\n  \"alternatives\": [\n    {\n      \"size_label\": \"42\",\n      \"score\": 0.95\n    },\n    {\n      \"size_label\": \"40\",\n      \"score\": 0.86\n    },\n    {\n      \"size_label\": \"39\",\n      \"score\": 0.65\n    }\n  ],\n  \"explanation\": [\n    {\n      \"zone\": \"chest\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 16.0\n    },\n    {\n      \"zone\": \"waist\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 20.0\n    },\n    {\n      \"zone\": \"neck\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true,\n      \"ease_cm\": 2.0\n    },\n    {\n      \"zone\": \"shoulders\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true,\n      \"ease_cm\": 0.5\n    },\n    {\n      \"zone\": \"sleeve_length\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 2.0\n    }\n  ]\n}",
-      "full": "{\n  \"schema_version\": \"0.2.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"full\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.84,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 5,\n    \"preference_signals\": 2,\n    \"history_signals\": 3,\n    \"brand_specific_history_signals\": 3,\n    \"learned_offset_applied\": true\n  },\n  \"caveats\": [],\n  \"improve_by\": [\n    \"Re-measure with a tape: arm_length.\"\n  ],\n  \"alternatives\": [\n    {\n      \"size_label\": \"42\",\n      \"score\": 0.95\n    },\n    {\n      \"size_label\": \"40\",\n      \"score\": 0.86\n    },\n    {\n      \"size_label\": \"39\",\n      \"score\": 0.65\n    }\n  ],\n  \"explanation\": [\n    {\n      \"zone\": \"chest\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 16.0,\n      \"intended_ease_cm\": [\n        12.0,\n        20.0\n      ]\n    },\n    {\n      \"zone\": \"waist\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 20.0,\n      \"intended_ease_cm\": [\n        12.0,\n        26.0\n      ]\n    },\n    {\n      \"zone\": \"neck\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true,\n      \"ease_cm\": 2.0,\n      \"intended_ease_cm\": [\n        1.0,\n        2.5\n      ]\n    },\n    {\n      \"zone\": \"shoulders\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true,\n      \"ease_cm\": 0.5,\n      \"intended_ease_cm\": [\n        0.5,\n        2.5\n      ]\n    },\n    {\n      \"zone\": \"sleeve_length\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 2.0,\n      \"intended_ease_cm\": [\n        -1.0,\n        2.5\n      ]\n    }\n  ]\n}"
+      "result_only": "{\n  \"schema_version\": \"0.3.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"result_only\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.84,\n  \"correctable\": true,\n  \"caveats\": []\n}",
+      "explained": "{\n  \"schema_version\": \"0.3.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"explained\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.84,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 5,\n    \"preference_signals\": 2,\n    \"history_signals\": 3,\n    \"brand_specific_history_signals\": 3,\n    \"learned_offset_applied\": true\n  },\n  \"caveats\": [],\n  \"improve_by\": [\n    {\n      \"code\": \"remeasure\",\n      \"measurements\": [\n        \"arm_length\"\n      ]\n    }\n  ],\n  \"alternatives\": [\n    {\n      \"size_label\": \"42\"\n    },\n    {\n      \"size_label\": \"40\"\n    },\n    {\n      \"size_label\": \"39\"\n    }\n  ],\n  \"explanation\": [\n    {\n      \"zone\": \"chest\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false\n    },\n    {\n      \"zone\": \"waist\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false\n    },\n    {\n      \"zone\": \"neck\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true\n    },\n    {\n      \"zone\": \"shoulders\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true\n    },\n    {\n      \"zone\": \"sleeve_length\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false\n    }\n  ]\n}",
+      "scoped": "{\n  \"schema_version\": \"0.3.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"scoped\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.84,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 5,\n    \"preference_signals\": 2,\n    \"history_signals\": 3,\n    \"brand_specific_history_signals\": 3,\n    \"learned_offset_applied\": true\n  },\n  \"caveats\": [],\n  \"improve_by\": [\n    {\n      \"code\": \"remeasure\",\n      \"measurements\": [\n        \"arm_length\"\n      ]\n    }\n  ],\n  \"recommended_score\": 1.0,\n  \"alternatives\": [\n    {\n      \"size_label\": \"42\",\n      \"score\": 0.95\n    },\n    {\n      \"size_label\": \"40\",\n      \"score\": 0.86\n    },\n    {\n      \"size_label\": \"39\",\n      \"score\": 0.65\n    }\n  ],\n  \"explanation\": [\n    {\n      \"zone\": \"chest\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 16.0\n    },\n    {\n      \"zone\": \"waist\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 20.0\n    },\n    {\n      \"zone\": \"neck\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true,\n      \"ease_cm\": 2.0\n    },\n    {\n      \"zone\": \"shoulders\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true,\n      \"ease_cm\": 0.5\n    },\n    {\n      \"zone\": \"sleeve_length\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 2.0\n    }\n  ]\n}",
+      "full": "{\n  \"schema_version\": \"0.3.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"full\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.84,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 5,\n    \"preference_signals\": 2,\n    \"history_signals\": 3,\n    \"brand_specific_history_signals\": 3,\n    \"learned_offset_applied\": true\n  },\n  \"caveats\": [],\n  \"improve_by\": [\n    {\n      \"code\": \"remeasure\",\n      \"measurements\": [\n        \"arm_length\"\n      ]\n    }\n  ],\n  \"recommended_score\": 1.0,\n  \"alternatives\": [\n    {\n      \"size_label\": \"42\",\n      \"score\": 0.95\n    },\n    {\n      \"size_label\": \"40\",\n      \"score\": 0.86\n    },\n    {\n      \"size_label\": \"39\",\n      \"score\": 0.65\n    }\n  ],\n  \"explanation\": [\n    {\n      \"zone\": \"chest\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 16.0,\n      \"intended_ease_cm\": [\n        12.0,\n        20.0\n      ]\n    },\n    {\n      \"zone\": \"waist\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 20.0,\n      \"intended_ease_cm\": [\n        12.0,\n        26.0\n      ]\n    },\n    {\n      \"zone\": \"neck\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true,\n      \"ease_cm\": 2.0,\n      \"intended_ease_cm\": [\n        1.0,\n        2.5\n      ]\n    },\n    {\n      \"zone\": \"shoulders\",\n      \"assessment\": \"as_cut\",\n      \"critical\": true,\n      \"ease_cm\": 0.5,\n      \"intended_ease_cm\": [\n        0.5,\n        2.5\n      ]\n    },\n    {\n      \"zone\": \"sleeve_length\",\n      \"assessment\": \"as_cut\",\n      \"critical\": false,\n      \"ease_cm\": 2.0,\n      \"intended_ease_cm\": [\n        -1.0,\n        2.5\n      ]\n    }\n  ]\n}"
     },
     "cold-start": {
-      "result_only": "{\n  \"schema_version\": \"0.2.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"result_only\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.25,\n  \"correctable\": true,\n  \"caveats\": [\n    \"No zone could be compared: the profile has no measurements this garment can be matched against.\",\n    \"Answer derived from past purchases alone.\"\n  ]\n}",
-      "explained": "{\n  \"schema_version\": \"0.2.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"explained\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.25,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 0,\n    \"preference_signals\": 0,\n    \"history_signals\": 1,\n    \"brand_specific_history_signals\": 1,\n    \"learned_offset_applied\": false\n  },\n  \"caveats\": [\n    \"No zone could be compared: the profile has no measurements this garment can be matched against.\",\n    \"Answer derived from past purchases alone.\"\n  ],\n  \"improve_by\": [\n    \"Add a measurement for neck circumference.\",\n    \"Add a measurement for shoulder width.\",\n    \"Add a measurement for arm length.\"\n  ],\n  \"alternatives\": [],\n  \"explanation\": [\n    {\n      \"zone\": \"overall\",\n      \"assessment\": \"unknown\",\n      \"critical\": false,\n      \"note\": \"Derived from 1 past Sartoria Esempio purchase(s) in this category, no measurements used.\"\n    }\n  ]\n}",
-      "scoped": "{\n  \"schema_version\": \"0.2.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"scoped\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.25,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 0,\n    \"preference_signals\": 0,\n    \"history_signals\": 1,\n    \"brand_specific_history_signals\": 1,\n    \"learned_offset_applied\": false\n  },\n  \"caveats\": [\n    \"No zone could be compared: the profile has no measurements this garment can be matched against.\",\n    \"Answer derived from past purchases alone.\"\n  ],\n  \"improve_by\": [\n    \"Add a measurement for neck circumference.\",\n    \"Add a measurement for shoulder width.\",\n    \"Add a measurement for arm length.\"\n  ],\n  \"alternatives\": [],\n  \"explanation\": [\n    {\n      \"zone\": \"overall\",\n      \"assessment\": \"unknown\",\n      \"critical\": false,\n      \"note\": \"Derived from 1 past Sartoria Esempio purchase(s) in this category, no measurements used.\"\n    }\n  ]\n}",
-      "full": "{\n  \"schema_version\": \"0.2.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"full\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.25,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 0,\n    \"preference_signals\": 0,\n    \"history_signals\": 1,\n    \"brand_specific_history_signals\": 1,\n    \"learned_offset_applied\": false\n  },\n  \"caveats\": [\n    \"No zone could be compared: the profile has no measurements this garment can be matched against.\",\n    \"Answer derived from past purchases alone.\"\n  ],\n  \"improve_by\": [\n    \"Add a measurement for neck circumference.\",\n    \"Add a measurement for shoulder width.\",\n    \"Add a measurement for arm length.\"\n  ],\n  \"alternatives\": [],\n  \"explanation\": [\n    {\n      \"zone\": \"overall\",\n      \"assessment\": \"unknown\",\n      \"critical\": false,\n      \"note\": \"Derived from 1 past Sartoria Esempio purchase(s) in this category, no measurements used.\"\n    }\n  ]\n}"
-    }
-  },
-  "translations": {
-    "Add a measurement for arm length.": {
-      "it": "Aggiungi la lunghezza del braccio.",
-      "fr": "Ajoutez la longueur de bras."
-    },
-    "Add a measurement for neck circumference.": {
-      "it": "Aggiungi la circonferenza del collo.",
-      "fr": "Ajoutez le tour de cou."
-    },
-    "Add a measurement for shoulder width.": {
-      "it": "Aggiungi la larghezza delle spalle.",
-      "fr": "Ajoutez la largeur d'épaules."
-    },
-    "Answer derived from past purchases alone.": {
-      "it": "Risposta ricavata solo dagli acquisti passati.",
-      "fr": "Réponse tirée des seuls achats passés."
-    },
-    "Derived from 1 past Sartoria Esempio purchase(s) in this category, no measurements used.": {
-      "it": "Ricavata da 1 acquisto passato di Sartoria Esempio in questa categoria, senza misure.",
-      "fr": "Déduite d'un achat passé chez Sartoria Esempio dans cette catégorie, sans mesures."
-    },
-    "No zone could be compared: the profile has no measurements this garment can be matched against.": {
-      "it": "Nessuna zona confrontabile: il profilo non ha misure da confrontare con questo capo.",
-      "fr": "Aucune zone comparable : le profil n'a pas de mesures à comparer avec ce vêtement."
-    },
-    "Re-measure with a tape: arm_length.": {
-      "it": "Rimisura col metro: arm_length.",
-      "fr": "Reprenez au mètre ruban : arm_length."
+      "result_only": "{\n  \"schema_version\": \"0.3.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"result_only\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.25,\n  \"correctable\": true,\n  \"caveats\": [\n    {\n      \"code\": \"profile_without_usable_measurements\"\n    },\n    {\n      \"code\": \"history_only\"\n    }\n  ]\n}",
+      "explained": "{\n  \"schema_version\": \"0.3.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"explained\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.25,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 0,\n    \"preference_signals\": 0,\n    \"history_signals\": 1,\n    \"brand_specific_history_signals\": 1,\n    \"learned_offset_applied\": false\n  },\n  \"caveats\": [\n    {\n      \"code\": \"profile_without_usable_measurements\"\n    },\n    {\n      \"code\": \"history_only\"\n    }\n  ],\n  \"improve_by\": [\n    {\n      \"code\": \"add_measurements\",\n      \"measurements\": [\n        \"neck_circumference\",\n        \"shoulder_width\",\n        \"arm_length\"\n      ]\n    }\n  ],\n  \"alternatives\": [],\n  \"explanation\": [\n    {\n      \"zone\": \"overall\",\n      \"assessment\": \"unknown\",\n      \"critical\": false,\n      \"reason\": \"from_history\"\n    }\n  ]\n}",
+      "scoped": "{\n  \"schema_version\": \"0.3.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"scoped\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.25,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 0,\n    \"preference_signals\": 0,\n    \"history_signals\": 1,\n    \"brand_specific_history_signals\": 1,\n    \"learned_offset_applied\": false\n  },\n  \"caveats\": [\n    {\n      \"code\": \"profile_without_usable_measurements\"\n    },\n    {\n      \"code\": \"history_only\"\n    }\n  ],\n  \"improve_by\": [\n    {\n      \"code\": \"add_measurements\",\n      \"measurements\": [\n        \"neck_circumference\",\n        \"shoulder_width\",\n        \"arm_length\"\n      ]\n    }\n  ],\n  \"alternatives\": [],\n  \"explanation\": [\n    {\n      \"zone\": \"overall\",\n      \"assessment\": \"unknown\",\n      \"critical\": false,\n      \"reason\": \"from_history\"\n    }\n  ]\n}",
+      "full": "{\n  \"schema_version\": \"0.3.0\",\n  \"cut_profile_id\": \"sartoria-esempio:OXF-CLASSIC:2026\",\n  \"disclosure_level\": \"full\",\n  \"recommended_size\": \"41\",\n  \"confidence\": 0.25,\n  \"correctable\": true,\n  \"based_on\": {\n    \"body_signals\": 0,\n    \"preference_signals\": 0,\n    \"history_signals\": 1,\n    \"brand_specific_history_signals\": 1,\n    \"learned_offset_applied\": false\n  },\n  \"caveats\": [\n    {\n      \"code\": \"profile_without_usable_measurements\"\n    },\n    {\n      \"code\": \"history_only\"\n    }\n  ],\n  \"improve_by\": [\n    {\n      \"code\": \"add_measurements\",\n      \"measurements\": [\n        \"neck_circumference\",\n        \"shoulder_width\",\n        \"arm_length\"\n      ]\n    }\n  ],\n  \"alternatives\": [],\n  \"explanation\": [\n    {\n      \"zone\": \"overall\",\n      \"assessment\": \"unknown\",\n      \"critical\": false,\n      \"reason\": \"from_history\"\n    }\n  ]\n}"
     }
   }
 }
 </script>
 <!-- reference-reports:end -->
+<script src="/assets/report-words.js"></script>
 <script>
 // ---------- current language ----------
 var LANG = 'fr';
 
 // ---------- dynamic string dictionary ----------
-// the demo's own words; the reference's sentences come with the data and go through tr()
+// the demo's own words; what the report says in codes is in assets/report-words.js
 var T = {
   it: {
-    size:'taglia consigliata', confidence:'confidenza', based_on:'Basata su: ', alternatives:'Alternative: ',
+    size:'taglia consigliata', confidence:'confidenza', based_on:'Basata su: ', score:'Punteggio: ', alternatives:'Alternative: ',
     based:function(b){
       var parts = [];
       if('body_signals' in b) parts.push(count(b.body_signals,'misura','misure'));
@@ -1583,21 +1599,19 @@ var T = {
       return parts.join(', ');
     },
     note_result_only:'<b>result_only</b>: al negozio arrivano la taglia, la confidenza e le avvertenze sulla risposta. Nient’altro: nessuna zona, nessuna misura, e nemmeno su quante misure e quanti acquisti passati poggia la risposta.',
-    note_explained:'<b>explained</b>: le colonne numeriche sono state rimosse in serializzazione: con le misure del capo (pubbliche) e l’agio in cm, una sottrazione ricostruirebbe le tue misure corporee. Arrivano invece le alternative, su cosa poggia la risposta (<span class="mono">based_on</span>) e cosa la migliorerebbe (<span class="mono">improve_by</span>).',
-    note_scoped:'<b>scoped</b>: l’agio in centimetri è visibile. Da concedere solo a chi ti fidi: vedi la sezione sulla perdita aritmetica. L’agio previsto no: le tue preferenze e la tua storia possono averlo spostato, ed esce solo a <b>full</b>.',
+    note_explained:'<b>explained</b>: le colonne numeriche sono state rimosse in serializzazione: con le misure del capo (pubbliche) e l’agio in cm, una sottrazione ricostruirebbe le tue misure corporee. Per lo stesso motivo manca il punteggio delle alternative. Arrivano invece le alternative in ordine, su cosa poggia la risposta (<span class="mono">based_on</span>) e cosa la migliorerebbe (<span class="mono">improve_by</span>).',
+    note_scoped:'<b>scoped</b>: l’agio in centimetri è visibile, e con esso il punteggio delle taglie. Da concedere solo a chi ti fidi: vedi la sezione sulla perdita aritmetica. L’agio previsto no: le tue preferenze e la tua storia possono averlo spostato, ed esce solo a <b>full</b>.',
     note_full:'<b>full</b>: arriva anche l’agio previsto di ogni zona, la fascia rispetto a cui la zona è stata giudicata. Dovrebbe essere raro, e chi lo chiede dovrebbe giustificarlo. Il profilo non arriva nemmeno qui: nessun livello lo porta, e <b>full</b> è tutto ciò che un report contiene.',
     th:['Zona','Giudizio','Agio','Previsto'],
-    assessment:{as_cut:'Come da taglio',snug:'Aderente',roomy:'Abbondante',too_tight:'Troppo stretto',too_loose:'Troppo largo',unknown:'Non valutabile'},
     critical_note:'zona critica per questo capo: pesa il triplo nel punteggio.',
     improve:'Per migliorare',
-    zones:{chest:'Torace',waist:'Vita',hip:'Fianchi',thigh:'Coscia',neck:'Collo',shoulders:'Spalle',sleeve_length:'Manica',inseam:'Interno gamba',overall:'Complessiva'},
     zones_caption:'Spiegazione per zona',
     stripped:'rimosso',
     not_in_result_only:'explanation · alternatives · based_on · improve_by: non ci sono in un report result_only',
     cold_start_cap:'tetto del cold start: 0.40'
   },
   en: {
-    size:'recommended size', confidence:'confidence', based_on:'Based on: ', alternatives:'Alternatives: ',
+    size:'recommended size', confidence:'confidence', based_on:'Based on: ', score:'Score: ', alternatives:'Alternatives: ',
     based:function(b){
       var parts = [];
       if('body_signals' in b) parts.push(count(b.body_signals,'measurement','measurements'));
@@ -1607,21 +1621,19 @@ var T = {
       return parts.join(', ');
     },
     note_result_only:'<b>result_only</b>: the shop receives the size, the confidence and the caveats on the answer. Nothing else: no zones, no measurements, not even how many measurements and past purchases the answer rests on.',
-    note_explained:'<b>explained</b>: the numeric columns were stripped at serialisation: with the garment’s (public) measurements and the ease in cm, one subtraction would reconstruct your body measurements. The alternatives arrive instead, with what the answer rests on (<span class="mono">based_on</span>) and what would improve it (<span class="mono">improve_by</span>).',
-    note_scoped:'<b>scoped</b>: the ease in centimetres is visible. Grant it only to services you trust: see the arithmetic-leak section. The intended ease is not: your preferences and your history may have moved it, and it leaves only at <b>full</b>.',
+    note_explained:'<b>explained</b>: the numeric columns were stripped at serialisation: with the garment’s (public) measurements and the ease in cm, one subtraction would reconstruct your body measurements. The score of the alternatives is left out for the same reason. The alternatives arrive instead, in order, with what the answer rests on (<span class="mono">based_on</span>) and what would improve it (<span class="mono">improve_by</span>).',
+    note_scoped:'<b>scoped</b>: the ease in centimetres is visible, and with it the score of the sizes. Grant it only to services you trust: see the arithmetic-leak section. The intended ease is not: your preferences and your history may have moved it, and it leaves only at <b>full</b>.',
     note_full:'<b>full</b>: the intended ease of each zone arrives too, the band the zone was judged against. It should be rare, and whoever asks for it should justify it. The profile does not arrive even here: no level carries it, and <b>full</b> is all a report holds.',
     th:['Zone','Assessment','Ease','Intended'],
-    assessment:{as_cut:'As cut',snug:'Snug',roomy:'Roomy',too_tight:'Too tight',too_loose:'Too loose',unknown:'Not assessable'},
     critical_note:'critical zone for this garment: counts triple in the score.',
     improve:'To improve',
-    zones:{chest:'Chest',waist:'Waist',hip:'Hip',thigh:'Thigh',neck:'Neck',shoulders:'Shoulders',sleeve_length:'Sleeve',inseam:'Inseam',overall:'Overall'},
     zones_caption:'Per-zone explanation',
     stripped:'stripped',
     not_in_result_only:'explanation · alternatives · based_on · improve_by — not in a result_only report',
     cold_start_cap:'cold-start cap 0.40'
   },
   fr: {
-    size:'taille conseillée', confidence:'confiance', based_on:'Fondée sur : ', alternatives:'Alternatives : ',
+    size:'taille conseillée', confidence:'confiance', based_on:'Fondée sur : ', score:'Score : ', alternatives:'Alternatives : ',
     based:function(b){
       var parts = [];
       if('body_signals' in b) parts.push(count(b.body_signals,'mesure','mesures'));
@@ -1631,14 +1643,12 @@ var T = {
       return parts.join(', ');
     },
     note_result_only:'<b>result_only</b> : la boutique reçoit la taille, la confiance et les avertissements sur la réponse. Rien d’autre : aucune zone, aucune mesure, pas même le nombre de mesures et d’achats passés sur lesquels repose la réponse.',
-    note_explained:'<b>explained</b> : les colonnes chiffrées ont été supprimées à la sérialisation : avec les mesures (publiques) du vêtement et l’aisance en cm, une soustraction reconstruirait vos mensurations. Arrivent en revanche les alternatives, ce sur quoi repose la réponse (<span class="mono">based_on</span>) et ce qui l’améliorerait (<span class="mono">improve_by</span>).',
-    note_scoped:'<b>scoped</b> : l’aisance en centimètres est visible. À n’accorder qu’aux services de confiance : voir la section sur la fuite arithmétique. L’aisance prévue, non : vos préférences et votre historique ont pu la déplacer, et elle ne sort qu’à <b>full</b>.',
+    note_explained:'<b>explained</b> : les colonnes chiffrées ont été supprimées à la sérialisation : avec les mesures (publiques) du vêtement et l’aisance en cm, une soustraction reconstruirait vos mensurations. Le score des alternatives est retiré pour la même raison. Arrivent en revanche les alternatives, dans l’ordre, ce sur quoi repose la réponse (<span class="mono">based_on</span>) et ce qui l’améliorerait (<span class="mono">improve_by</span>).',
+    note_scoped:'<b>scoped</b> : l’aisance en centimètres est visible, et avec elle le score des tailles. À n’accorder qu’aux services de confiance : voir la section sur la fuite arithmétique. L’aisance prévue, non : vos préférences et votre historique ont pu la déplacer, et elle ne sort qu’à <b>full</b>.',
     note_full:'<b>full</b> : l’aisance prévue de chaque zone arrive aussi, la fourchette par rapport à laquelle la zone a été jugée. Il devrait être rare, et qui le demande devrait le justifier. Le profil n’arrive pas même ici : aucun niveau ne le porte, et <b>full</b> est tout ce que contient un rapport.',
     th:['Zone','Jugement','Aisance','Prévue'],
-    assessment:{as_cut:'Conforme à la coupe',snug:'Ajusté',roomy:'Ample',too_tight:'Trop serré',too_loose:'Trop large',unknown:'Non évaluable'},
     critical_note:'zone critique pour ce vêtement : compte triple dans le score.',
     improve:'Pour progresser',
-    zones:{chest:'Poitrine',waist:'Tour de taille',hip:'Hanches',thigh:'Cuisse',neck:'Col',shoulders:'Épaules',sleeve_length:'Manche',inseam:'Entrejambe',overall:'Ensemble'},
     zones_caption:'Explication par zone',
     stripped:'supprimé',
     not_in_result_only:'explanation · alternatives · based_on · improve_by : absents d’un rapport result_only',
@@ -1724,21 +1734,17 @@ document.querySelectorAll('.leak a[data-level]').forEach(function(a){
 });
 
 // ---------- showing a report ----------
-// the reference writes its sentences in English; the page shows them translated
-function tr(s){
-  if(LANG==='en') return s;
-  var t = DATA.translations[s];
-  return t && t[LANG] ? t[LANG] : s;
-}
 function esc(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 function cm(x){ return String(x).replace('-', '−'); }
-var BADGE = {as_cut:'ok', snug:'watch', roomy:'watch', too_tight:'critical', too_loose:'critical', unknown:'unknown'};
+var BADGE = {as_cut:'ok', snug:'watch', roomy:'watch', short:'watch', long:'watch',
+  too_tight:'critical', too_loose:'critical', too_short:'critical', too_long:'critical', unknown:'unknown'};
 
 // the report is shown as it is in the data: nothing here is computed
 function render(){
   var t = T[LANG];
+  var say = reportWords(LANG);
   var profile = state.profile, level = state.level;
   var r = DATA.reports[profile][level];
   var pct = Math.round(r.confidence*100);
@@ -1757,10 +1763,13 @@ function render(){
   // what the answer rests on, from explained up; a layer the person keeps private has no count
   var rests = r.based_on ? t.based(r.based_on) : '';
   if(rests) html += '<p class="based-on">'+t.based_on+rests+'.</p>';
+  if('recommended_score' in r){
+    html += '<div class="alternatives"><span>'+t.score+'</span><span class="alt">'+esc(r.recommended_size)+' · '+r.recommended_score.toFixed(2)+'</span></div>';
+  }
   if(r.alternatives && r.alternatives.length){
     html += '<div class="alternatives"><span>'+t.alternatives+'</span>'+r.alternatives.map(function(a){
-      return '<span class="alt">'+esc(a.size_label)+' · '+a.score.toFixed(2)+'</span>'
-        + (a.note ? '<span class="alt-note">'+esc(tr(a.note))+'</span>' : '');
+      return '<span class="alt">'+esc(a.size_label)+('score' in a ? ' · '+a.score.toFixed(2) : '')+'</span>'
+        + (a.reason ? '<span class="alt-note">'+esc(say.reason(a.reason))+'</span>' : '');
     }).join('')+'</div>';
   }
   html += '<div class="level-note">'+t['note_'+level]+'</div>';
@@ -1785,9 +1794,9 @@ function render(){
          + (columns ? '<th scope="col">'+t.th[2]+'</th><th scope="col">'+t.th[3]+'</th>' : '')
          + '</tr></thead><tbody>';
     r.explanation.forEach(function(z){
-      html += '<tr><td>'+esc(t.zones[z.zone]||z.zone)+(z.critical ? ' <span class="critical-mark">*</span>' : '')+'</td>'
-           + '<td><span class="badge '+(BADGE[z.assessment]||'unknown')+'">'+esc(t.assessment[z.assessment]||z.assessment)+'</span>'
-           + (z.note ? '<small>'+esc(tr(z.note))+'</small>' : '')+'</td>';
+      html += '<tr><td>'+esc(say.zone(z.zone))+(z.critical ? ' <span class="critical-mark">*</span>' : '')+'</td>'
+           + '<td><span class="badge '+(BADGE[z.assessment]||'unknown')+'">'+esc(say.assessment(z.assessment))+'</span>'
+           + (z.reason ? '<small>'+esc(say.reason(z.reason))+'</small>' : '')+'</td>';
       if(columns){
         var tag = '<td><span class="stripped">'+esc(t.stripped)+'</span></td>';
         if('ease_cm' in z){
@@ -1808,14 +1817,14 @@ function render(){
   }
 
   if(r.caveats.length){
-    html += '<div class="caveats"><ul>'+r.caveats.map(function(c){ return '<li>'+esc(tr(c))+'</li>'; }).join('')+'</ul></div>';
+    html += '<div class="caveats"><ul>'+r.caveats.map(function(c){ return '<li>'+esc(say.caveat(c))+'</li>'; }).join('')+'</ul></div>';
   }
   if(r.improve_by && r.improve_by.length){
     html += '<div class="caveats"><p class="improve-title">'+t.improve+'</p><ul>'
-         + r.improve_by.map(function(c){ return '<li>'+esc(tr(c))+'</li>'; }).join('')+'</ul></div>';
+         + r.improve_by.map(function(c){ return '<li>'+esc(say.suggestion(c))+'</li>'; }).join('')+'</ul></div>';
   }
   document.getElementById('demo-result').innerHTML = html;
-  // the exact report, in English: it is what travels
+  // the exact report, as it travels: its codes and not their words
   document.getElementById('report-json').textContent = DATA.reports_text[profile][level];
 }
 

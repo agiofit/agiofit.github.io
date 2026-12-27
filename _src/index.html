@@ -336,7 +336,7 @@ footer .legal a{color:var(--accent-ink)}
       "name": "Agio Fit: an open data model for a portable fit profile",
       "description": "An open data model for a portable, person-owned fit profile. Four JSON Schema 2020-12 documents: Fit Profile (the person), Cut Profile (how a garment is cut, size by size), Match Report (the explained recommendation) and Match Request (what a shop sends to ask for one). The profile stays with the person; only the result is disclosed.",
       "url": "https://agiofit.org/",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "author": {"@id": "https://agiofit.org/#author"},
       "sameAs": "https://doi.org/10.5281/zenodo.21922898"
@@ -368,7 +368,7 @@ footer .legal a{color:var(--accent-ink)}
       <button type="button" id="btn-it" aria-pressed="false" onclick="setLang('it')">IT</button>
       <button type="button" id="btn-fr" aria-pressed="false" onclick="setLang('fr')">FR</button>
     </div>
-    <span class="sitenav-ver">v0.2 draft</span>
+    <span class="sitenav-ver">v0.3 draft</span>
     <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
   </div>
 </nav>
@@ -391,7 +391,7 @@ footer .legal a{color:var(--accent-ink)}
         <a class="textlink" href="/try/"><span class="it">Prova un confronto</span><span class="en">Try a comparison</span><span class="fr">Essayez une comparaison</span></a>
         <a class="textlink" href="guide/"><span class="it">Come funziona</span><span class="en">How it works</span><span class="fr">Comment ça marche</span></a>
       </div>
-      <p class="byline"><span class="en">Open standard, v0.2 draft. A personal project by <a href="https://github.com/antferr">antferr</a>.</span><span class="it">Standard aperto, v0.2 draft. Un progetto personale di <a href="https://github.com/antferr">antferr</a>.</span><span class="fr">Standard ouvert, v0.2 draft. Un projet personnel d'<a href="https://github.com/antferr">antferr</a>.</span></p>
+      <p class="byline"><span class="en">Open standard, v0.3 draft. A personal project by <a href="https://github.com/antferr">antferr</a>.</span><span class="it">Standard aperto, v0.3 draft. Un progetto personale di <a href="https://github.com/antferr">antferr</a>.</span><span class="fr">Standard ouvert, v0.3 draft. Un projet personnel d'<a href="https://github.com/antferr">antferr</a>.</span></p>
       <p class="agio"><span class="word">agio</span> <span class="ipa">/ˈadʒo/</span><span class="en">: in tailoring, the ease designed between body and garment. The logo draws it as the space between the ring and the disc.</span><span class="it">: in sartoria, il margine progettato tra corpo e capo. Il logo lo disegna come lo spazio tra l'anello e il disco.</span><span class="fr"> : en couture, l'aisance ménagée entre le corps et le vêtement. Le logo le dessine comme l'espace entre l'anneau et le disque.</span></p>
     </div>
 
@@ -738,7 +738,7 @@ footer .legal a{color:var(--accent-ink)}
   <span class="k">"tolerance"</span>: <span class="n">1.0</span>,
   ...
 }</pre>
-      <a class="schema" href="schemas/v0.2/fit-profile.schema.json">schemas/v0.2/fit-profile.schema.json</a>
+      <a class="schema" href="schemas/v0.3/fit-profile.schema.json">schemas/v0.3/fit-profile.schema.json</a>
     </div>
     <div class="doc">
       <div class="doc-head">
@@ -754,7 +754,7 @@ footer .legal a{color:var(--accent-ink)}
   },
   ...
 }</pre>
-      <a class="schema" href="schemas/v0.2/cut-profile.schema.json">schemas/v0.2/cut-profile.schema.json</a>
+      <a class="schema" href="schemas/v0.3/cut-profile.schema.json">schemas/v0.3/cut-profile.schema.json</a>
     </div>
     <div class="doc">
       <div class="doc-head">
@@ -770,7 +770,7 @@ footer .legal a{color:var(--accent-ink)}
 <span class="k">"confidence"</span>: <span class="n"><!-- ref:mature/result_only/confidence -->0.84<!-- /ref:mature/result_only/confidence --></span>,
 <span class="k">"correctable"</span>: <span class="n">true</span>,
 ...</pre>
-      <a class="schema" href="schemas/v0.2/match-report.schema.json">schemas/v0.2/match-report.schema.json</a>
+      <a class="schema" href="schemas/v0.3/match-report.schema.json">schemas/v0.3/match-report.schema.json</a>
     </div>
     <div class="doc">
       <div class="doc-head">
@@ -786,7 +786,7 @@ footer .legal a{color:var(--accent-ink)}
   ...
 },
 <span class="k">"disclosure_level"</span>: <span class="s">"explained"</span></pre>
-      <a class="schema" href="schemas/v0.2/match-request.schema.json">schemas/v0.2/match-request.schema.json</a>
+      <a class="schema" href="schemas/v0.3/match-request.schema.json">schemas/v0.3/match-request.schema.json</a>
     </div>
   </div>
   <p class="docs-note"><span class="en">The match runs where the profile lives, and only the report leaves it. The excerpts come from the repository's examples; the guide shows the exact report at every level.</span><span class="it">Il confronto avviene dove vive il profilo, e da lì esce solo il report. Gli estratti vengono dagli esempi del repository; la guida mostra il report esatto a ogni livello.</span><span class="fr">La comparaison se fait là où vit le profil, et seul le rapport en sort. Les extraits viennent des exemples du dépôt ; le guide montre le rapport exact à chaque niveau.</span></p>
@@ -893,10 +893,10 @@ footer .legal a{color:var(--accent-ink)}
 
 <!-- ============ status and getting involved ============ -->
 <section class="section" id="status">
-  <h2><span class="it">v0.2 draft, in pubblico</span><span class="en">v0.2 draft, in the open</span><span class="fr">v0.2 draft, au grand jour</span></h2>
+  <h2><span class="it">v0.3 draft, in pubblico</span><span class="en">v0.3 draft, in the open</span><span class="fr">v0.3 draft, au grand jour</span></h2>
   <div class="status">
     <dl>
-      <div><dt><span class="en">Version</span><span class="it">Versione</span><span class="fr">Version</span></dt><dd><span class="badge-draft">v0.2 draft</span> <span class="en">nothing is stable before 1.0</span><span class="it">niente è stabile prima della 1.0</span><span class="fr">rien n'est stable avant la 1.0</span></dd></div>
+      <div><dt><span class="en">Version</span><span class="it">Versione</span><span class="fr">Version</span></dt><dd><span class="badge-draft">v0.3 draft</span> <span class="en">nothing is stable before 1.0</span><span class="it">niente è stabile prima della 1.0</span><span class="fr">rien n'est stable avant la 1.0</span></dd></div>
       <div><dt><span class="en">Schema identifiers</span><span class="it">Identificatori degli schemi</span><span class="fr">Identifiants des schémas</span></dt><dd><span class="en">stay resolvable; breaking changes bump the version</span><span class="it">restano risolvibili; le rotture incrementano la versione</span><span class="fr">restent résolubles ; les ruptures incrémentent la version</span></dd></div>
       <div><dt><span class="en">Specification</span><span class="it">Specifica</span><span class="fr">Spécification</span></dt><dd>CC BY 4.0</dd></div>
       <div><dt><span class="en">Reference implementation</span><span class="it">Implementazione di riferimento</span><span class="fr">Implémentation de référence</span></dt><dd><span class="en">Python, Apache 2.0, zero runtime dependencies</span><span class="it">Python, Apache 2.0, zero dipendenze a runtime</span><span class="fr">Python, Apache 2.0, zéro dépendance à l'exécution</span></dd></div>

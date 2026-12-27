@@ -362,7 +362,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
       <a href="/it/builder/cut-profile/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
       <a href="/fr/builder/cut-profile/" hreflang="fr" lang="fr" aria-label="FR, Français" aria-current="true">FR</a>
     </div>
-    <span class="sitenav-ver">v0.2 draft</span>
+    <span class="sitenav-ver">v0.3 draft</span>
     <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
   </div>
 </nav>
@@ -396,7 +396,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
     <div class="status">
       <dl>
         <div><dt id="s-writes-t">Écrit</dt><dd id="s-writes">Cut Profile, un vêtement</dd></div>
-        <div><dt id="s-schema-t">Vérifié avec</dt><dd id="s-schema">cut-profile.schema.json v0.2.0</dd></div>
+        <div><dt id="s-schema-t">Vérifié avec</dt><dd id="s-schema">cut-profile.schema.json v0.3.0</dd></div>
         <div><dt id="s-status-t">État</dt><dd id="s-status">brouillon : le modèle peut encore changer</dd></div>
         <div><dt id="s-data-t">Vos données</dt><dd id="s-data">restent dans ce navigateur, rien n’est envoyé. Un brouillon est gardé ici jusqu’au téléchargement du fichier.</dd></div>
       </dl>
@@ -518,6 +518,18 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
             <div class="val"><input id="m-1-sleeve_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="sleeve_length" aria-describedby="how-1-sleeve_length"><span class="u">cm</span></div>
             <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
           </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">6</span><label for="m-1-back_length">Longueur dos</label><code class="code">back_length</code></div>
+            <div class="how" id="how-1-back_length">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Le calcul de la taille n’utilise pas les deux longueurs : elles servent à qui compare ce vêtement avec un des siens.</em></div>
+            <div class="val"><input id="m-1-back_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="back_length" aria-describedby="how-1-back_length"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">7</span><label for="m-1-front_length">Longueur devant</label><code class="code">front_length</code></div>
+            <div class="how" id="how-1-front_length">Sur le devant, parallèlement à la ligne médiane, du point le plus haut de l’épaule, là où la couture d’épaule rejoint le col, jusqu’au bord inférieur de l’ourlet.<em> Elle part d’un autre point que la longueur dos : sur un même vêtement, les deux diffèrent de quelques centimètres.</em></div>
+            <div class="val"><input id="m-1-front_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="front_length" aria-describedby="how-1-front_length"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
           <!-- Italian and French only: the English definitions are the specification's own words.
                addSize() leaves it out of the sizes it adds. -->
           <p class="translation-note">Les définitions sont traduites : seul le texte anglais de la <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md#measurement-names">spécification</a> fait foi.</p>
@@ -560,6 +572,18 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
             <div class="val"><input id="m-tops-hip_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="hip_width" aria-describedby="how-tops-hip_width"><span class="u">cm</span></div>
             <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
           </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-tops-back_length">Longueur dos</label><code class="code">back_length</code></div>
+            <div class="how" id="how-tops-back_length">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Le calcul de la taille n’utilise pas les deux longueurs : elles servent à qui compare ce vêtement avec un des siens.</em></div>
+            <div class="val"><input id="m-tops-back_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="back_length" aria-describedby="how-tops-back_length"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">6</span><label for="m-tops-front_length">Longueur devant</label><code class="code">front_length</code></div>
+            <div class="how" id="how-tops-front_length">Sur le devant, parallèlement à la ligne médiane, du point le plus haut de l’épaule, là où la couture d’épaule rejoint le col, jusqu’au bord inférieur de l’ourlet.<em> Elle part d’un autre point que la longueur dos : sur un même vêtement, les deux diffèrent de quelques centimètres.</em></div>
+            <div class="val"><input id="m-tops-front_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="front_length" aria-describedby="how-tops-front_length"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
           <p class="translation-note">Les définitions sont traduites : seul le texte anglais de la <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md#measurement-names">spécification</a> fait foi.</p>
         </div>
         <div class="sizeblock" data-size="1" data-category="knitwear">
@@ -594,6 +618,18 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
             <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-knitwear-sleeve_length">Manche</label><code class="code">sleeve_length</code></div>
             <div class="how" id="how-knitwear-sleeve_length">De la couture d’épaule au bord du poignet, ou de l’ourlet sur une manche qui n’en a pas, en suivant la manche. Sur une manche raglan ou kimono, ou montée sur une épaule tombante, cette mesure doit être omise. Prise depuis le départ de la manche, elle serait comparée à un bras mesuré depuis la pointe de l’épaule, et jugée fausse de toute la différence.</div>
             <div class="val"><input id="m-knitwear-sleeve_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="sleeve_length" aria-describedby="how-knitwear-sleeve_length"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-knitwear-back_length">Longueur dos</label><code class="code">back_length</code></div>
+            <div class="how" id="how-knitwear-back_length">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Le calcul de la taille n’utilise pas les deux longueurs : elles servent à qui compare ce vêtement avec un des siens.</em></div>
+            <div class="val"><input id="m-knitwear-back_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="back_length" aria-describedby="how-knitwear-back_length"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">6</span><label for="m-knitwear-front_length">Longueur devant</label><code class="code">front_length</code></div>
+            <div class="how" id="how-knitwear-front_length">Sur le devant, parallèlement à la ligne médiane, du point le plus haut de l’épaule, là où la couture d’épaule rejoint le col, jusqu’au bord inférieur de l’ourlet.<em> Elle part d’un autre point que la longueur dos : sur un même vêtement, les deux diffèrent de quelques centimètres.</em></div>
+            <div class="val"><input id="m-knitwear-front_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="front_length" aria-describedby="how-knitwear-front_length"><span class="u">cm</span></div>
             <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
           </div>
           <p class="translation-note">Les définitions sont traduites : seul le texte anglais de la <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md#measurement-names">spécification</a> fait foi.</p>
@@ -650,8 +686,8 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
       <!-- The drawing shows the size being filled in. Its labels start empty and are
            written by paintTape(); the dash means "not measured". -->
       <aside class="tapeguide" aria-label="Où passe le mètre ruban">
-        <div class="tg-head"><h3>Où passe le mètre ruban</h3><span class="tg-size" id="tape-size">taille — · 0 sur 5</span></div>
-        <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="shirts" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Une chemise posée à plat avec cinq points de mesure : 1 tour de col, 2 largeur d’épaules, 3 largeur de poitrine, 4 largeur de taille, 5 longueur de manche.">
+        <div class="tg-head"><h3>Où passe le mètre ruban</h3><span class="tg-size" id="tape-size">taille — · 0 sur 7</span></div>
+        <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="shirts" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Une chemise posée à plat avec sept points de mesure : 1 tour de col, 2 largeur d’épaules, 3 largeur de poitrine, 4 largeur de taille, 5 longueur de manche, 6 longueur dos, 7 longueur devant.">
           <!-- the garment -->
           <g class="garment">
             <path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/>
@@ -707,20 +743,20 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           <g class="m" data-key="chest_width">
             <line class="dim" x1="172.4" y1="209" x2="427.6" y2="209"/>
             <path class="dim" d="M168.4 213 L176.4 205 M423.6 213 L431.6 205"/>
-            <rect class="label-bg" x="268" y="199" width="39" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="209" r="8"/>
-            <text class="badge-n" x="279" y="209" text-anchor="middle" dominant-baseline="central">3</text>
-            <text class="val" x="291" y="213.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+            <rect class="label-bg" x="289" y="199" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="300" cy="209" r="8"/>
+            <text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">3</text>
+            <text class="val" x="312" y="213.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
 
           <!-- 4 waist_width: across, half the way round -->
           <g class="m" data-key="waist_width">
             <line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/>
             <path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/>
-            <rect class="label-bg" x="268" y="290" width="39" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="300" r="8"/>
-            <text class="badge-n" x="279" y="300" text-anchor="middle" dominant-baseline="central">4</text>
-            <text class="val" x="291" y="304.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+            <rect class="label-bg" x="289" y="290" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="300" cy="300" r="8"/>
+            <text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">4</text>
+            <text class="val" x="312" y="304.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
 
           <!-- 5 sleeve_length: shoulder seam to the edge of the cuff -->
@@ -734,8 +770,32 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
             <text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">5</text>
             <text class="val" x="500" y="219.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
+
+          <!-- 6 back_length: along the centre of the back, which only the small view shows -->
+          <g class="m" data-key="back_length">
+            <rect class="inset" x="468" y="26" width="126" height="122" rx="6"/>
+            <path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 101 Q498 106 505 106 Q528 113 551 106 Q558 106 558 101 L558 69 L566 74 L574 61 L556 47 L540 42 L516 42 Z"/>
+            <path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/>
+            <path class="seam" d="M499 55 H557"/>
+            <line class="dim" x1="528" y1="45.5" x2="528" y2="109.5"/>
+            <path class="dim" d="M524 49.5 L532 41.5 M524 113.5 L532 105.5"/>
+            <rect class="label-bg" x="477" y="120" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="488" cy="130" r="8"/>
+            <text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">6</text>
+            <text class="val" x="500" y="134.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 7 front_length: from the highest point of the shoulder, parallel to the centre line -->
+          <g class="m" data-key="front_length">
+            <line class="dim" x1="268" y1="78" x2="268" y2="416.6"/>
+            <path class="dim" d="M264 82 L272 74 M264 420.6 L272 412.6"/>
+            <rect class="label-bg" x="257" y="240" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="268" cy="250" r="8"/>
+            <text class="badge-n" x="268" y="250" text-anchor="middle" dominant-baseline="central">7</text>
+            <text class="val" x="280" y="254.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
         </svg>
-        <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="tops" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Un t-shirt posé à plat avec quatre points de mesure : 1 largeur de poitrine, 2 largeur d’épaules, 3 largeur de taille, 4 largeur de hanches, à l’ourlet." hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="tops" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Un t-shirt posé à plat avec six points de mesure : 1 largeur de poitrine, 2 largeur d’épaules, 3 largeur de taille, 4 largeur de hanches, à l’ourlet, 5 longueur dos, 6 longueur devant." hidden>
           <!-- the garment -->
           <g class="garment">
             <path class="cloth" d="M190 104 L112 186 L148 222 L180 178 Q176 140 190 104 Z"/>
@@ -753,10 +813,10 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           <g class="m" data-key="chest_width">
             <line class="dim" x1="180.2" y1="190" x2="419.8" y2="190"/>
             <path class="dim" d="M176.2 194 L184.2 186 M415.8 194 L423.8 186"/>
-            <rect class="label-bg" x="268" y="180" width="39" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="190" r="8"/>
-            <text class="badge-n" x="279" y="190" text-anchor="middle" dominant-baseline="central">1</text>
-            <text class="val" x="291" y="194.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+            <rect class="label-bg" x="289" y="180" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="300" cy="190" r="8"/>
+            <text class="badge-n" x="300" y="190" text-anchor="middle" dominant-baseline="central">1</text>
+            <text class="val" x="312" y="194.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
 
           <!-- 2 shoulder_width: seam to seam, a straight line -->
@@ -775,23 +835,47 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           <g class="m" data-key="waist_width">
             <line class="dim" x1="182" y1="291" x2="418" y2="291"/>
             <path class="dim" d="M178 295 L186 287 M414 295 L422 287"/>
-            <rect class="label-bg" x="268" y="281" width="39" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="291" r="8"/>
-            <text class="badge-n" x="279" y="291" text-anchor="middle" dominant-baseline="central">3</text>
-            <text class="val" x="291" y="295.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+            <rect class="label-bg" x="289" y="281" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="300" cy="291" r="8"/>
+            <text class="badge-n" x="300" y="291" text-anchor="middle" dominant-baseline="central">3</text>
+            <text class="val" x="312" y="295.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
 
           <!-- 4 hip_width: across at the hem -->
           <g class="m" data-key="hip_width">
             <line class="dim" x1="183.8" y1="389" x2="416.2" y2="389"/>
             <path class="dim" d="M179.8 393 L187.8 385 M412.2 393 L420.2 385"/>
-            <rect class="label-bg" x="268" y="379" width="39" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="389" r="8"/>
-            <text class="badge-n" x="279" y="389" text-anchor="middle" dominant-baseline="central">4</text>
-            <text class="val" x="291" y="393.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+            <rect class="label-bg" x="289" y="379" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="300" cy="389" r="8"/>
+            <text class="badge-n" x="300" y="389" text-anchor="middle" dominant-baseline="central">4</text>
+            <text class="val" x="312" y="393.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 5 back_length: along the centre of the back, which only the small view shows -->
+          <g class="m" data-key="back_length">
+            <rect class="inset" x="468" y="26" width="126" height="122" rx="6"/>
+            <path class="cloth" d="M500 47 L480 65 L490 75 L498 69 L498 108 L558 108 L558 69 L566 75 L576 65 L556 47 L542 41 Q528 47 514 41 Z"/>
+            <path class="band" d="M514 41 Q528 47 542 41 L540 38 Q528 43 516 38 Z"/>
+            <line class="seam" x1="498" y1="105" x2="558" y2="105"/>
+            <line class="dim" x1="528" y1="44" x2="528" y2="108"/>
+            <path class="dim" d="M524 48 L532 40 M524 112 L532 104"/>
+            <rect class="label-bg" x="477" y="120" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="488" cy="130" r="8"/>
+            <text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text>
+            <text class="val" x="500" y="134.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 6 front_length: from the highest point of the shoulder, parallel to the centre line -->
+          <g class="m" data-key="front_length">
+            <line class="dim" x1="262" y1="82" x2="262" y2="404"/>
+            <path class="dim" d="M258 86 L266 78 M258 408 L266 400"/>
+            <rect class="label-bg" x="251" y="230" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="262" cy="240" r="8"/>
+            <text class="badge-n" x="262" y="240" text-anchor="middle" dominant-baseline="central">6</text>
+            <text class="val" x="274" y="244.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
         </svg>
-        <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="knitwear" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Un pull posé à plat avec quatre points de mesure : 1 largeur de poitrine, 2 largeur de taille, 3 largeur d’épaules, 4 longueur de manche." hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="knitwear" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Un pull posé à plat avec six points de mesure : 1 largeur de poitrine, 2 largeur de taille, 3 largeur d’épaules, 4 longueur de manche, 5 longueur dos, 6 longueur devant." hidden>
           <!-- the garment: set-in sleeves, ribbed neck, hem and cuffs -->
           <g class="garment">
             <path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/>
@@ -809,20 +893,20 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
           <g class="m" data-key="chest_width">
             <line class="dim" x1="173.2" y1="209" x2="426.8" y2="209"/>
             <path class="dim" d="M169.2 213 L177.2 205 M422.8 213 L430.8 205"/>
-            <rect class="label-bg" x="268" y="199" width="39" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="209" r="8"/>
-            <text class="badge-n" x="279" y="209" text-anchor="middle" dominant-baseline="central">1</text>
-            <text class="val" x="291" y="213.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+            <rect class="label-bg" x="289" y="199" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="300" cy="209" r="8"/>
+            <text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text>
+            <text class="val" x="312" y="213.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
 
           <!-- 2 waist_width: across, half the way round -->
           <g class="m" data-key="waist_width">
             <line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/>
             <path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/>
-            <rect class="label-bg" x="268" y="290" width="39" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="300" r="8"/>
-            <text class="badge-n" x="279" y="300" text-anchor="middle" dominant-baseline="central">2</text>
-            <text class="val" x="291" y="304.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+            <rect class="label-bg" x="289" y="290" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="300" cy="300" r="8"/>
+            <text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">2</text>
+            <text class="val" x="312" y="304.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
 
           <!-- 3 shoulder_width: seam to seam, a straight line -->
@@ -847,6 +931,30 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
             <circle class="badge" cx="488" cy="215" r="8"/>
             <text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text>
             <text class="val" x="500" y="219.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 5 back_length: along the centre of the back, which only the small view shows -->
+          <g class="m" data-key="back_length">
+            <rect class="inset" x="468" y="26" width="126" height="122" rx="6"/>
+            <path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 108 L558 108 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/>
+            <path class="band" d="M514 41 Q528 47 542 41 L540 37 Q528 42 516 37 Z"/>
+            <path class="band" d="M498 103 H558 V108 H498 Z"/>
+            <line class="dim" x1="528" y1="44" x2="528" y2="108"/>
+            <path class="dim" d="M524 48 L532 40 M524 112 L532 104"/>
+            <rect class="label-bg" x="477" y="120" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="488" cy="130" r="8"/>
+            <text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text>
+            <text class="val" x="500" y="134.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 6 front_length: from the highest point of the shoulder, parallel to the centre line -->
+          <g class="m" data-key="front_length">
+            <line class="dim" x1="262" y1="82" x2="262" y2="396"/>
+            <path class="dim" d="M258 86 L266 78 M258 400 L266 392"/>
+            <rect class="label-bg" x="251" y="240" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="262" cy="250" r="8"/>
+            <text class="badge-n" x="262" y="250" text-anchor="middle" dominant-baseline="central">6</text>
+            <text class="val" x="274" y="254.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
         </svg>
         <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="trousers jeans" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Un pantalon posé à plat, jambes réunies, avec six points de mesure : 1 largeur de taille, 2 largeur de hanches, 3 largeur de cuisse, 4 entrejambe, 5 montant devant, 6 largeur du bas." hidden>
@@ -1173,7 +1281,9 @@ const CATEGORIES = {
       shoulder_width:     [30, 65],
       chest_width:        [35, 85],
       waist_width:        [30, 85],
-      sleeve_length:      [35, 95]
+      sleeve_length:      [35, 95],
+      back_length:        [45, 120],
+      front_length:       [45, 120]
     }
   },
   tops: {
@@ -1188,7 +1298,9 @@ const CATEGORIES = {
       chest_width:        [35, 85],
       shoulder_width:     [30, 65],
       waist_width:        [30, 85],
-      hip_width:          [30, 85]
+      hip_width:          [30, 85],
+      back_length:        [30, 120],
+      front_length:       [30, 120]
     }
   },
   knitwear: {
@@ -1203,7 +1315,9 @@ const CATEGORIES = {
       chest_width:        [35, 85],
       waist_width:        [30, 85],
       shoulder_width:     [30, 65],
-      sleeve_length:      [35, 95]
+      sleeve_length:      [35, 95],
+      back_length:        [30, 120],
+      front_length:       [30, 120]
     }
   },
   trousers: Object.assign({ label: WORDS.trousers }, LEGS),
@@ -1217,7 +1331,7 @@ const CATEGORIES = {
    English one.                                                             */
 const UI_BY_LANG = {
   en: {
-    valid: "The file is ready: download it. It is valid against cut-profile.schema.json v0.2. The text for a listing is below it.",
+    valid: "The file is ready: download it. It is valid against cut-profile.schema.json v0.3. The text for a listing is below it.",
     toCheck: "Before you download it, check:",
     notMeasured: (size, names) => size + ", not measured: " + names.join(", ") + ".",
     looksDoubled: (half) => "That looks like the whole way round. Write what the tape reads across the flat garment, without doubling it: here about " + half + ". If it is right, the file will still be made.",
@@ -1256,8 +1370,8 @@ const UI_BY_LANG = {
     schemaSays: (path, message) => "The schema says: " + path + " " + message,
     notJsonFile: (name) => name + " is not a JSON file this page can read.",
     openSchemaFail: "Could not load the schema to check the file against. It was not opened.",
-    notValidProfile: (name) => name + " is not a valid Cut Profile v0.2, so it was not opened:",
-    oldVersion: (name) => name + " was written for version 0.1. This page reads and writes version 0.2, so it was not opened. What changed between the two is listed at https://github.com/agiofit/agiofit/blob/main/spec/07-changes.md",
+    notValidProfile: (name) => name + " is not a valid Cut Profile v0.3, so it was not opened:",
+    oldVersion: (name) => name + " was written for version 0.1. This page reads and writes version 0.3, so it was not opened. What changed between the two is listed at https://github.com/agiofit/agiofit/blob/main/spec/07-changes.md",
     cannotHold: (name) => name + " is a valid Cut Profile, but this form cannot hold all of it, so it was not opened. Correcting it here would drop:",
     otherCategory: (category) => "category " + category + ": this page writes shirts, tops, knitwear, trousers and jeans only.",
     flatOnly: (method) => "measurement_method " + method + ": this page writes flat-laid measurements only.",
@@ -1267,6 +1381,7 @@ const UI_BY_LANG = {
     replaceForm: "Opening a file replaces what is in the form. Continue?",
     changeCategory: "Changing the category empties the measurements you have written. Continue?",
     readBackFail: (paths) => "This page could not read the file back as it was (" + paths.join(", ") + "). The form has been cleared; nothing was changed in your file.",
+    fromV02: "It was written for version 0.2. Nothing else changed for a garment, so the file you download will say 0.3.",
     opened: (name, id) => "Opened " + name + ". You are correcting it: when you download, it keeps the id " + id + ".",
     makeNew: "Make it a new file instead",
     madeNew: "This will be a new file, with an id of its own.",
@@ -1278,7 +1393,7 @@ const UI_BY_LANG = {
     notCopied: "This browser did not allow copying. The text is selected: copy it from there."
   },
   it: {
-    valid: "Il file è pronto: scaricalo. È valido secondo cut-profile.schema.json v0.2. Sotto trovi il testo per l’annuncio.",
+    valid: "Il file è pronto: scaricalo. È valido secondo cut-profile.schema.json v0.3. Sotto trovi il testo per l’annuncio.",
     toCheck: "Prima di scaricarlo, controlla:",
     notMeasured: (size, names) => size + ", senza misura: " + names.join(", ") + ".",
     looksDoubled: (half) => "Sembra il giro intero. Scrivi quello che leggi sul metro con il capo steso, senza raddoppiarlo: qui circa " + half + ". Se è corretto, il file viene creato comunque.",
@@ -1317,8 +1432,8 @@ const UI_BY_LANG = {
     schemaSays: (path, message) => "Lo schema dice (in inglese): " + path + " " + message,
     notJsonFile: (name) => name + " non è un file JSON che questa pagina sa leggere.",
     openSchemaFail: "Non è stato possibile caricare lo schema con cui verificare il file. Il file non è stato aperto.",
-    notValidProfile: (name) => name + " non è un Cut Profile v0.2 valido, quindi non è stato aperto:",
-    oldVersion: (name) => name + " è scritto per la versione 0.1. Questa pagina legge e scrive la versione 0.2, quindi non è stato aperto. Cosa cambia fra le due è elencato in https://github.com/agiofit/agiofit/blob/main/spec/07-changes.md",
+    notValidProfile: (name) => name + " non è un Cut Profile v0.3 valido, quindi non è stato aperto:",
+    oldVersion: (name) => name + " è scritto per la versione 0.1. Questa pagina legge e scrive la versione 0.3, quindi non è stato aperto. Cosa cambia fra le due è elencato in https://github.com/agiofit/agiofit/blob/main/spec/07-changes.md",
     cannotHold: (name) => name + " è un Cut Profile valido, ma questo modulo non può contenerlo tutto, quindi non è stato aperto. Correggendolo qui si perderebbe:",
     flatOnly: (method) => "measurement_method " + method + ": questa pagina scrive solo misure prese con il capo steso.",
     noPlace: (at) => at + ": nel modulo non c’è un posto per questo.",
@@ -1328,6 +1443,7 @@ const UI_BY_LANG = {
     replaceForm: "Aprire un file sostituisce quello che c’è nel modulo. Continuare?",
     changeCategory: "Cambiare categoria svuota le misure che hai scritto. Continuare?",
     readBackFail: (paths) => "Questa pagina non è riuscita a rileggere il file così com’era (" + paths.join(", ") + "). Il modulo è stato svuotato; nel tuo file non è cambiato nulla.",
+    fromV02: "Era scritto per la versione 0.2. Per un capo non è cambiato altro: il file che scarichi dirà 0.3.",
     opened: (name, id) => "Aperto " + name + ". Lo stai correggendo: quando lo scarichi, conserva l’id " + id + ".",
     makeNew: "Fanne invece un file nuovo",
     madeNew: "Sarà un file nuovo, con un id tutto suo.",
@@ -1339,7 +1455,7 @@ const UI_BY_LANG = {
     notCopied: "Il browser non ha permesso la copia. Il testo è selezionato: copialo da lì."
   },
   fr: {
-    valid: "Le fichier est prêt : téléchargez-le. Il est valide selon cut-profile.schema.json v0.2. Le texte pour une annonce est dessous.",
+    valid: "Le fichier est prêt : téléchargez-le. Il est valide selon cut-profile.schema.json v0.3. Le texte pour une annonce est dessous.",
     toCheck: "Avant de le télécharger, vérifiez :",
     notMeasured: (size, names) => size + ", sans mesure : " + names.join(", ") + ".",
     looksDoubled: (half) => "Cela ressemble au tour complet. Écrivez ce que vous lisez sur le mètre, vêtement à plat, sans le doubler : ici environ " + half + ". Si c’est juste, le fichier sera quand même créé.",
@@ -1378,8 +1494,8 @@ const UI_BY_LANG = {
     schemaSays: (path, message) => "Le schéma indique (en anglais) : " + path + " " + message,
     notJsonFile: (name) => name + " n’est pas un fichier JSON que cette page sait lire.",
     openSchemaFail: "Impossible de charger le schéma pour vérifier le fichier. Il n’a pas été ouvert.",
-    notValidProfile: (name) => name + " n’est pas un Cut Profile v0.2 valide, il n’a donc pas été ouvert :",
-    oldVersion: (name) => name + " est écrit pour la version 0.1. Cette page lit et écrit la version 0.2, il n’a donc pas été ouvert. Ce qui change entre les deux est listé sur https://github.com/agiofit/agiofit/blob/main/spec/07-changes.md",
+    notValidProfile: (name) => name + " n’est pas un Cut Profile v0.3 valide, il n’a donc pas été ouvert :",
+    oldVersion: (name) => name + " est écrit pour la version 0.1. Cette page lit et écrit la version 0.3, il n’a donc pas été ouvert. Ce qui change entre les deux est listé sur https://github.com/agiofit/agiofit/blob/main/spec/07-changes.md",
     cannotHold: (name) => name + " est un Cut Profile valide, mais ce formulaire ne peut pas tout contenir, il n’a donc pas été ouvert. Le corriger ici ferait perdre :",
     flatOnly: (method) => "measurement_method " + method + " : cette page n’écrit que des mesures prises à plat.",
     noPlace: (at) => at + " : le formulaire n’a pas de place pour cela.",
@@ -1389,6 +1505,7 @@ const UI_BY_LANG = {
     replaceForm: "Ouvrir un fichier remplace le contenu du formulaire. Continuer ?",
     changeCategory: "Changer de catégorie vide les mesures saisies. Continuer ?",
     readBackFail: (paths) => "Cette page n’a pas pu relire le fichier tel qu’il était (" + paths.join(", ") + "). Le formulaire a été vidé ; rien n’a changé dans votre fichier.",
+    fromV02: "Il était écrit pour la version 0.2. Rien d’autre n’a changé pour un vêtement : le fichier téléchargé indiquera 0.3.",
     opened: (name, id) => name + " est ouvert. Vous le corrigez : au téléchargement, il garde l’id " + id + ".",
     makeNew: "En faire plutôt un nouveau fichier",
     madeNew: "Ce sera un nouveau fichier, avec son propre id.",
@@ -1420,7 +1537,9 @@ const LISTING_BY_LANG = {
       chest_width: "side to side, 2 cm below the armhole",
       waist_width: "side to side, at the narrowest point, or halfway down if it is straight",
       hip_width: "side to side, at the hem",
-      sleeve_length: "from the shoulder seam to the end of the sleeve"
+      sleeve_length: "from the shoulder seam to the end of the sleeve",
+      back_length: "from the collar or neckband seam to the hem, along the centre",
+      front_length: "from the highest point of the shoulder to the hem, straight down"
     },
     whereLegs: {
       waist_width: "side to side, top of the waistband, fastened",
@@ -1445,7 +1564,9 @@ const LISTING_BY_LANG = {
       chest_width: "da un lato all’altro, 2 cm sotto il giromanica",
       waist_width: "da un lato all’altro, nel punto più stretto, o a metà se il capo è dritto",
       hip_width: "da un lato all’altro, all’orlo",
-      sleeve_length: "dalla cucitura della spalla al fondo della manica"
+      sleeve_length: "dalla cucitura della spalla al fondo della manica",
+      back_length: "dalla cucitura del collo o dello scollo all’orlo, lungo il centro",
+      front_length: "dal punto più alto della spalla all’orlo, in verticale"
     },
     whereLegs: {
       waist_width: "da un lato all’altro, sul bordo alto del cinturino, chiuso",
@@ -1470,7 +1591,9 @@ const LISTING_BY_LANG = {
       chest_width: "d’un bord à l’autre, 2 cm sous l’emmanchure",
       waist_width: "d’un bord à l’autre, au point le plus étroit, ou à mi-hauteur si le vêtement est droit",
       hip_width: "d’un bord à l’autre, à l’ourlet",
-      sleeve_length: "de la couture d’épaule au bas de la manche"
+      sleeve_length: "de la couture d’épaule au bas de la manche",
+      back_length: "de la couture du col ou de l’encolure à l’ourlet, au milieu",
+      front_length: "du point le plus haut de l’épaule à l’ourlet, à la verticale"
     },
     whereLegs: {
       waist_width: "d’un bord à l’autre, en haut de la ceinture fermée",
@@ -1484,7 +1607,7 @@ const LISTING_BY_LANG = {
 };
 const LISTING = LISTING_BY_LANG[PAGE_LANG] || LISTING_BY_LANG.en;
 
-const SCHEMA_URL = "/schemas/v0.2/cut-profile.schema.json";
+const SCHEMA_URL = "/schemas/v0.3/cut-profile.schema.json";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1761,7 +1884,7 @@ let keptId = null;
 function collect() {
   const unit = $("unit").value;
   const doc = {
-    schema_version: "0.2.0",
+    schema_version: "0.3.0",
     cut_profile_id: keptId || crypto.randomUUID()
   };
 
@@ -2289,6 +2412,9 @@ async function openFile(file) {
     openMessage("bad", UI.oldVersion(name));
     return;
   }
+  /* From 0.2 to 0.3 a Cut Profile changes only in the version it names (spec/07-changes.md). */
+  const fromV02 = doc.schema_version === "0.2.0";
+  if (fromV02) doc.schema_version = "0.3.0";
   try { await loadValidator(); } catch (e) { openMessage("bad", UI.openSchemaFail); return; }
   if (!validator(doc)) { openMessage("bad", UI.notValidProfile(name), explain(validator.errors, doc)); return; }
   const drops = cannotHold(doc);
@@ -2303,7 +2429,7 @@ async function openFile(file) {
     openMessage("bad", UI.readBackFail([...new Set(lost.map(p => where(p, doc)))]));
     return;
   }
-  const d = openMessage("ok", UI.opened(name, keptId) + " ");
+  const d = openMessage("ok", UI.opened(name, keptId) + " " + (fromV02 ? UI.fromV02 + " " : ""));
   d.append(linkButton(UI.makeNew, () => {
     keptId = null;
     clearResult();

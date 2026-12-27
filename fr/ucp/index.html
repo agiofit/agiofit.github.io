@@ -152,8 +152,8 @@ th:last-child,td:last-child{padding-right:0}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td small{display:block;font-size:12.5px;color:var(--ink-70)}
 .v-as_cut{color:var(--ok);font-weight:600}
-.v-too_tight,.v-too_loose{color:var(--danger);font-weight:600}
-.v-snug,.v-roomy{color:var(--tape-ink);font-weight:600}
+.v-too_tight,.v-too_loose,.v-too_short,.v-too_long{color:var(--danger);font-weight:600}
+.v-snug,.v-roomy,.v-short,.v-long{color:var(--tape-ink);font-weight:600}
 .staged{margin:14px 0 0;padding-left:14px;border-left:3px solid var(--accent);max-width:62ch}
 .btn.quiet{background:transparent;color:var(--ink)}
 .btn.quiet:hover{background:var(--highlight);border-color:var(--ink)}
@@ -238,7 +238,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
       <a href="/it/ucp/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
       <a href="/fr/ucp/" hreflang="fr" lang="fr" aria-label="FR, Français" aria-current="true">FR</a>
     </div>
-    <span class="sitenav-ver">v0.2 draft</span>
+    <span class="sitenav-ver">v0.3 draft</span>
     <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
   </div>
 </nav>
@@ -389,7 +389,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
     <div class="facts">
       <div>
         <h3>Réel</h3>
-        <p>La taille vient d’<a href="https://pypi.org/project/agiofit/0.2.4/">agiofit 0.2.4</a>, identique à celui de PyPI, exécuté dans cette page. Les messages suivent les schémas d’UCP version 2026-08-25, plus un champ facultatif de notre <a href="https://github.com/agiofit/agiofit/blob/main/extensions/ucp/cut-profile.md">projet d’extension</a>.</p>
+        <p>La taille vient d’<a href="https://pypi.org/project/agiofit/0.3.0/">agiofit 0.3.0</a>, identique à celui de PyPI, exécuté dans cette page. Les messages suivent les schémas d’UCP version 2026-08-25, plus un champ facultatif de notre <a href="https://github.com/agiofit/agiofit/blob/main/extensions/ucp/cut-profile.md">projet d’extension</a>.</p>
       </div>
       <div>
         <h3>Mis en scène</h3>
@@ -429,6 +429,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
   </footer>
 </div>
 
+<script src="/assets/report-words.js"></script>
 <script>
 "use strict";
 
@@ -438,8 +439,8 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
 
 /* The wheel as published on PyPI, the one the Try page runs. build.py checks that this file is in
    try/ and has this hash; the browser checks the hash again. */
-const WHEEL = "/try/agiofit-0.2.4-py3-none-any.whl";
-const WHEEL_SHA256 = "sha256-jjVrYXoaIA6UvXWE1GfB8nmpQjsjYqjEmqTHtpGw6PA=";
+const WHEEL = "/try/agiofit-0.3.0-py3-none-any.whl";
+const WHEEL_SHA256 = "sha256-fo8S5O50rSBkpzp9zw1czugfLWNwURoNm4f5fHNmg1s=";
 
 const EXAMPLES = {
   "mature": "/try/examples/profile-mature.json",
@@ -451,34 +452,22 @@ const UI_BY_LANG = {
   en: {
     sent: "See the messages", request: "See the request", report: "See the report",
     zone: "Zone", verdict: "Assessment", ease: "Ease, cm", caption: "Zone by zone",
-    assessment: { as_cut: "As cut", snug: "Snug", roomy: "Roomy", too_tight: "Too tight", too_loose: "Too loose", unknown: "Not assessable" },
-    zones: { chest: "Chest", waist: "Waist", neck: "Neck", shoulders: "Shoulders", sleeve_length: "Sleeve", overall: "Overall" },
     range: (a, b) => a + " to " + b
   },
   it: {
     sent: "Guarda i messaggi", request: "Guarda la richiesta", report: "Guarda il report",
     zone: "Zona", verdict: "Giudizio", ease: "Agio, cm", caption: "Zona per zona",
-    assessment: { as_cut: "Come da taglio", snug: "Aderente", roomy: "Abbondante", too_tight: "Troppo stretto", too_loose: "Troppo largo", unknown: "Non valutabile" },
-    zones: { chest: "Torace", waist: "Vita", neck: "Collo", shoulders: "Spalle", sleeve_length: "Manica", overall: "Complessiva" },
     range: (a, b) => a + "-" + b
   },
   fr: {
     sent: "Voir les messages", request: "Voir la demande", report: "Voir le rapport",
     zone: "Zone", verdict: "Jugement", ease: "Aisance, cm", caption: "Zone par zone",
-    assessment: { as_cut: "Conforme à la coupe", snug: "Ajusté", roomy: "Ample", too_tight: "Trop serré", too_loose: "Trop large", unknown: "Non évaluable" },
-    zones: { chest: "Poitrine", waist: "Taille", neck: "Col", shoulders: "Épaules", sleeve_length: "Manche", overall: "Ensemble" },
     range: (a, b) => a + " à " + b
   }
 };
 const LOCALE = document.documentElement.lang;
 const UI = UI_BY_LANG[LOCALE] || UI_BY_LANG.en;
-
-/* The caveats the two example people can get, as the program writes them, then in Italian and in
-   French. build.py checks that the wheel still writes the English, so this list is JSON. */
-const SENTENCES = [
-  ["No zone could be compared: the profile has no measurements this garment can be matched against.", "Nessuna zona confrontabile: il profilo non ha misure da confrontare con questo capo.", "Aucune zone comparable : le profil n’a pas de mesures à comparer avec ce vêtement."],
-  ["Answer derived from past purchases alone.", "Risposta ricavata solo dagli acquisti passati.", "Réponse déduite des seuls achats passés."]
-];
+const SAY = reportWords(LOCALE);
 
 const $ = (id) => document.getElementById(id);
 
@@ -664,7 +653,7 @@ class Agent {
 
   matchRequest() {
     return {
-      schema_version: "0.2.0",
+      schema_version: "0.3.0",
       cut_profile_id: this.reference.cut_profile_id,
       cut_profile_uri: this.reference.cut_profile_uri,
       verifier: { name: "Shopping agent (demo)", uri: "https://agent.example" },
@@ -730,22 +719,16 @@ function showFull(report) {
   for (const l of report.explanation) {
     const tr = rows.insertRow();
     const verdict = el("td");
-    verdict.append(el("span", UI.assessment[l.assessment] || l.assessment, "v-" + l.assessment));
-    tr.append(el("td", UI.zones[l.zone] || l.zone), verdict);
+    verdict.append(el("span", SAY.assessment(l.assessment), "v-" + l.assessment));
+    tr.append(el("td", SAY.zone(l.zone)), verdict);
     if (measured) tr.append(el("td", l.ease_cm === undefined ? "" : cm(l.ease_cm), "n"));
   }
   $("full").replaceChildren(table);
 }
 
 function showCaveats(caveats) {
-  const column = { it: 1, fr: 2 }[LOCALE] || 0;
   const list = el("ul");
-  for (const text of caveats) {
-    const row = SENTENCES.find(r => r[0] === text);
-    const item = el("li", row ? row[column] : text);
-    if (!row) item.lang = "en";
-    list.append(item);
-  }
+  for (const caveat of caveats) list.append(el("li", SAY.caveat(caveat)));
   $("caveats").replaceChildren(...(caveats.length ? [list] : []));
 }
 

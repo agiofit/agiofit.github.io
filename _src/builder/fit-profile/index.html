@@ -304,7 +304,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
       <a href="/it/builder/fit-profile/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
       <a href="/fr/builder/fit-profile/" hreflang="fr" lang="fr" aria-label="FR, Français">FR</a>
     </div>
-    <span class="sitenav-ver">v0.2 draft</span>
+    <span class="sitenav-ver">v0.3 draft</span>
     <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
   </div>
 </nav>
@@ -332,7 +332,7 @@ footer .legal{margin-top:26px;border-top:1px solid var(--rule);padding-top:22px;
     <div class="status">
       <dl>
         <div><dt id="s-writes-t"><span class="en">Writes</span><span class="it">Scrive</span><span class="fr">Écrit</span></dt><dd id="s-writes"><span class="en">Fit Profile, one person</span><span class="it">Fit Profile, una persona</span><span class="fr">Fit Profile, une personne</span></dd></div>
-        <div><dt id="s-schema-t"><span class="en">Checked against</span><span class="it">Verificato con</span><span class="fr">Vérifié avec</span></dt><dd id="s-schema">fit-profile.schema.json v0.2.0</dd></div>
+        <div><dt id="s-schema-t"><span class="en">Checked against</span><span class="it">Verificato con</span><span class="fr">Vérifié avec</span></dt><dd id="s-schema">fit-profile.schema.json v0.3.0</dd></div>
         <div><dt id="s-status-t"><span class="en">Status</span><span class="it">Stato</span><span class="fr">État</span></dt><dd id="s-status"><span class="en">draft — the model may still change</span><span class="it">bozza: il modello può ancora cambiare</span><span class="fr">brouillon : le modèle peut encore changer</span></dd></div>
         <div><dt id="s-data-t"><span class="en">Your data</span><span class="it">I tuoi dati</span><span class="fr">Vos données</span></dt><dd id="s-data"><span class="en">stays on this page. Nothing is sent and nothing is kept: close the page and it is gone, so download the file first.</span><span class="it">restano in questa pagina. Non viene inviato né conservato nulla: chiusa la pagina non ci sono più, quindi scarica prima il file.</span><span class="fr">restent sur cette page. Rien n’est envoyé ni conservé : une fois la page fermée, elles ont disparu, alors téléchargez d’abord le fichier.</span></dd></div>
       </dl>
@@ -605,7 +605,7 @@ const PAGE_LANG = document.documentElement.lang;
    the HTML. One table per language, with the same keys and the same arguments. */
 const UI_BY_LANG = {
   en: {
-    valid: "The file is ready: download it. It is valid against fit-profile.schema.json v0.2.",
+    valid: "The file is ready: download it. It is valid against fit-profile.schema.json v0.3.",
     toCheck: "Before you download it, check:",
     outOfRange: (name, value) => name + " " + value + ": outside the range this page expects. Check the tape and the units.",
     invalid: "Not valid yet:",
@@ -629,7 +629,7 @@ const UI_BY_LANG = {
     tapeCount: (count, total) => count + " of " + total
   },
   it: {
-    valid: "Il file è pronto: scaricalo. È valido secondo fit-profile.schema.json v0.2.",
+    valid: "Il file è pronto: scaricalo. È valido secondo fit-profile.schema.json v0.3.",
     toCheck: "Prima di scaricarlo, controlla:",
     outOfRange: (name, value) => name + " " + value + ": fuori dall’intervallo che questa pagina si aspetta. Controlla il metro e l’unità.",
     invalid: "Non ancora valido:",
@@ -653,7 +653,7 @@ const UI_BY_LANG = {
     tapeCount: (count, total) => count + " di " + total
   },
   fr: {
-    valid: "Le fichier est prêt : téléchargez-le. Il est valide selon fit-profile.schema.json v0.2.",
+    valid: "Le fichier est prêt : téléchargez-le. Il est valide selon fit-profile.schema.json v0.3.",
     toCheck: "Avant de le télécharger, vérifiez :",
     outOfRange: (name, value) => name + " " + value + " : en dehors de la plage que cette page attend. Vérifiez le mètre et l’unité.",
     invalid: "Pas encore valide :",
@@ -679,7 +679,7 @@ const UI_BY_LANG = {
 };
 const UI = Object.assign({}, UI_BY_LANG.en, UI_BY_LANG[PAGE_LANG]);
 
-const SCHEMA_URL = "/schemas/v0.2/fit-profile.schema.json";
+const SCHEMA_URL = "/schemas/v0.3/fit-profile.schema.json";
 
 const $ = (id) => document.getElementById(id);
 
@@ -773,7 +773,7 @@ function collect() {
     if (v !== null) measurements[input.dataset.key] = { value: v, unit, source, observed_at: now };
   }
   const doc = {
-    schema_version: "0.2.0",
+    schema_version: "0.3.0",
     profile_id: crypto.randomUUID(),
     updated_at: now,
     units: { length: unit }

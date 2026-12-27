@@ -22,8 +22,9 @@ bar one language group holding three links to the right pages, in order, with on
 own language marked current. The Cut Profile builder's options for "Measured by", "Cut" and
 "Does the fabric stretch?" are checked against the schema the builder validates with, and the
 wheel the Try and UCP pages run against the hash each asks the browser to check, the sentences
-those pages translate against the ones in the wheel, and every agiofit.org link in llms.txt
-against the sitemap list. If one check fails, nothing is written.
+the Try page translates against the ones in the wheel, the words in assets/report-words.js
+against the codes of the Match Report's schema, and every agiofit.org link in llms.txt against
+the sitemap list. If one check fails, nothing is written.
 Each file written is read back at once; if one does not hold what was meant, nothing more is
 written.
 
@@ -432,6 +433,8 @@ def check_builder() -> tuple:
 
 # the pages that run the wheel in try/
 WHEEL_PAGES = ["try/index.html", "ucp/index.html"]
+# of these, the ones that translate what the program writes when it gives no report
+SENTENCE_PAGES = ["try/index.html"]
 
 
 def check_sentences(text: str, wheel: Path, name: str) -> list:
@@ -464,8 +467,8 @@ def check_sentences(text: str, wheel: Path, name: str) -> list:
 def check_wheel(page: str) -> tuple:
     """The wheel a page runs: the file its WHEEL names, with the hash its WHEEL_SHA256 gives,
     the only wheel in the folder, and the version its text says. With another hash the browser
-    would refuse it, and the page would answer nobody. The sentences the page translates are
-    checked too. Returns (problems, summary).
+    would refuse it, and the page would answer nobody. The sentences a page translates, if it
+    does, are checked too. Returns (problems, summary).
     """
     name = "_src/" + page
     text = (SRC / page).read_text(encoding="utf-8")
@@ -486,8 +489,56 @@ def check_wheel(page: str) -> tuple:
     said = set(re.findall(r"\bagiofit[ /](\d+\.\d+\.\d+)", text))
     if said != {url.group(2)}:
         problems.append(f"{name} speaks of agiofit {', '.join(sorted(said))} and runs {url.group(2)}")
-    problems += check_sentences(text, wheel, name)
-    return problems, f"{name}: {wheel.name} has the hash the page asks for, and writes what it translates"
+    if page in SENTENCE_PAGES:
+        problems += check_sentences(text, wheel, name)
+    writes = ", and writes what it translates" if page in SENTENCE_PAGES else ""
+    return problems, f"{name}: {wheel.name} has the hash the page asks for{writes}"
+
+
+REPORT_WORDS = ROOT / "assets" / "report-words.js"
+REPORT_SCHEMA = ROOT / "schemas" / "v0.3" / "match-report.schema.json"
+
+
+def check_words() -> tuple:
+    """The words the pages say a report with, against the codes its schema allows.
+
+    A code without words would reach a person as a code. Every caveat, suggestion, reason,
+    assessment and zone of the schema has to have English, Italian and French, with the names
+    the code carries in the sentence, and nothing the schema does not have can be there.
+    Returns (problems, summary).
+    """
+    name = REPORT_WORDS.relative_to(ROOT).as_posix()
+    if not REPORT_WORDS.is_file():
+        return [f"{name} is missing"], ""
+    table = re.search(r"\bconst REPORT_WORDS = (\{\n.*?\n\});",
+                      REPORT_WORDS.read_text(encoding="utf-8"), re.DOTALL)
+    if not table:
+        return [f"REPORT_WORDS not found in {name}"], ""
+    words = json.loads(table.group(1))
+    schema = json.loads(REPORT_SCHEMA.read_text(encoding="utf-8"))
+    defs, props = schema["$defs"], schema["properties"]
+    alternative, line = (props[key]["items"]["properties"] for key in ("alternatives", "explanation"))
+    listed = {
+        "caveats": defs["caveat"]["properties"]["code"]["anyOf"][0]["enum"],
+        "suggestions": defs["suggestion"]["properties"]["code"]["anyOf"][0]["enum"],
+        "reasons": alternative["reason"]["anyOf"][0]["enum"] + line["reason"]["anyOf"][0]["enum"],
+        "assessments": line["assessment"]["enum"],
+        "zones": defs["zone"]["enum"],
+    }
+    carried = {code: rule["then"]["required"][0]
+               for kind in ("caveat", "suggestion") for rule in defs[kind]["allOf"]
+               for code in rule["if"]["properties"]["code"]["enum"]}
+    problems = []
+    for group, codes in listed.items():
+        for code in sorted(set(codes) ^ set(words[group])):
+            where = "in the schema and not in" if code in codes else "not in the schema and in"
+            problems.append(f"{group}/{code} is {where} {name}")
+        for code, said in words[group].items():
+            wanted = {carried[code]} if code in carried else set()
+            if len(said) != 3 or any(set(re.findall(r"\{(\w+)\}", s)) != wanted for s in said):
+                problems.append(f"{group}/{code} is not in three languages with the names it carries")
+    counted = ", ".join(f"{len(codes)} {group}" for group, codes in listed.items())
+    return problems, f"{name}: words for {counted}"
 
 
 # a site link in llms.txt ends at whitespace or at the ")" that closes a Markdown link
@@ -604,6 +655,15 @@ def main() -> int:
             print("\n  Nothing written: a page and the wheel it runs do not match\n")
             return 1
         print(f"  {summary}")
+
+    problems, summary = check_words()
+    if problems:
+        print()
+        for p in problems:
+            print(f"  {p}")
+        print("\n  Nothing written: the words for a report do not match its schema\n")
+        return 1
+    print(f"  {summary}")
 
     problems, links = check_llms(sitemap_urls)
     if problems:
