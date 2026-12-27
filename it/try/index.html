@@ -27,6 +27,10 @@
 <link rel="preload" href="/assets/fonts/zilla-slab-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script>
+/* before the page is drawn: a visitor who comes from a shop's button sees only what they need */
+if (location.hash.startsWith("#cut=")) document.documentElement.classList.add("from-shop");
+</script>
 <style>
 :root{
   --paper:#F5F0E8;          /* brand ivory */
@@ -118,6 +122,12 @@ h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-siz
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
   clip:rect(0 0 0 0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
+/* the same page for two visitors: one who looks at how it works, one who came from a shop */
+html.from-shop .for-demo,html:not(.from-shop) .for-shop{display:none!important}
+html.lower .for-upper,html:not(.lower) .for-lower{display:none!important}
+.garment{margin:0;padding:14px 16px;border-left:4px solid var(--accent);background:var(--highlight);font-size:16px;overflow-wrap:anywhere}
+.garment b{display:block;font-size:18px}
+.back{margin:18px 0 0;font-size:16px;font-weight:600}
 
 /* the comparison: the choices on top, then the answer beside what the shop would get */
 .demo{margin-top:44px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
@@ -263,17 +273,20 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
 <div class="page">
   <main>
   <div class="head">
-    <h1>Prova un confronto</h1>
-    <p class="lede">Scegli una persona inventata, o scrivi le tue misure, e fai il confronto con una camicia. Vedi la taglia e i motivi; accanto, esattamente ciò che riceverebbe un negozio. Avviene tutto in questa pagina: niente da installare, nessuna registrazione, e non viene inviato nulla.</p>
+    <h1><span class="for-demo">Prova un confronto</span><span class="for-shop">Trova la tua taglia</span></h1>
+    <p class="lede for-shop">Il negozio ha passato a questa pagina le misure del capo. Le tue restano qui: il negozio non le vede, e non viene inviato nulla.</p>
+    <p class="lede for-demo">Scegli una persona inventata, o scrivi le tue misure, e fai il confronto con una camicia. Vedi la taglia e i motivi; accanto, esattamente ciò che riceverebbe un negozio. Avviene tutto in questa pagina: niente da installare, nessuna registrazione, e non viene inviato nulla.</p>
   </div>
 
   <section class="demo" aria-label="Confronto">
     <div class="controls">
       <div class="groups">
+        <p class="garment for-shop"><b id="garment-name"></b><span id="garment-sizes"></span></p>
         <div>
-          <p class="question">1. Per chi è il capo?</p>
+          <p class="question for-shop">Dove tieni il tuo Fit Profile?</p>
+          <p class="question for-demo">1. Per chi è il capo?</p>
           <div class="kinds">
-          <div>
+          <div class="for-demo">
             <p class="kind" id="l-invented">Una persona inventata</p>
             <div class="choices" role="group" aria-labelledby="l-invented">
             <button type="button" data-person="mature" aria-pressed="true">
@@ -287,7 +300,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
             </div>
           </div>
           <div>
-            <p class="kind" id="l-you">Tu</p>
+            <p class="kind for-demo" id="l-you">Tu</p>
             <div class="choices" role="group" aria-labelledby="l-you">
             <button type="button" data-person="own" aria-pressed="false">
               <span class="choice-name">Scrivi le tue misure</span>
@@ -302,11 +315,14 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
           </div>
           <div class="own" id="own" hidden>
             <div class="own-grid">
-              <div class="field"><label for="m-neck_circumference">Collo</label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
-              <div class="field"><label for="m-shoulder_width">Spalle</label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
-              <div class="field"><label for="m-chest_circumference">Torace</label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
-              <div class="field"><label for="m-waist_circumference">Vita</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
-              <div class="field"><label for="m-arm_length">Braccio</label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
+              <div class="field for-upper"><label for="m-neck_circumference">Collo</label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
+              <div class="field for-upper"><label for="m-shoulder_width">Spalle</label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
+              <div class="field for-upper"><label for="m-chest_circumference">Torace</label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
+              <div class="field for-upper"><label for="m-waist_circumference">Vita</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
+              <div class="field for-upper"><label for="m-arm_length">Braccio</label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
+              <div class="field for-lower"><label for="m-trouser_waist_circumference">Vita dei pantaloni</label><input type="text" inputmode="decimal" autocomplete="off" id="m-trouser_waist_circumference" data-key="trouser_waist_circumference"></div>
+              <div class="field for-lower"><label for="m-hip_circumference">Fianchi</label><input type="text" inputmode="decimal" autocomplete="off" id="m-hip_circumference" data-key="hip_circumference"></div>
+              <div class="field for-lower"><label for="m-inseam">Interno gamba</label><input type="text" inputmode="decimal" autocomplete="off" id="m-inseam" data-key="inseam"></div>
               <div class="field"><label for="unit">Unità</label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
               <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
                    profile made here is not a file anyone keeps -->
@@ -318,7 +334,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
             <p class="note">Il tuo corpo, non un capo. Salta ciò che non sai: la risposta sarà meno sicura. Il <a href="/it/builder/fit-profile/">builder del Fit Profile</a> mostra dove va il metro.</p>
           </div>
         </div>
-        <div>
+        <div class="for-demo">
           <p class="question" id="l-garment">2. Quale capo?</p>
           <div class="choices" role="group" aria-labelledby="l-garment">
           <button type="button" data-garment="example" aria-pressed="true">
@@ -347,11 +363,12 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
 
     <div class="panes" id="panes" hidden>
       <section class="answer" aria-labelledby="t-answer">
-        <h2 id="t-answer">Che cosa vedi tu</h2>
+        <h2 id="t-answer"><span class="for-demo">Che cosa vedi tu</span><span class="for-shop">La tua taglia</span></h2>
         <p class="pane-sub">La risposta completa, solo per la persona.</p>
         <div id="answer"></div>
+        <p class="back for-shop" id="back"></p>
       </section>
-      <section class="travels" aria-labelledby="t-travels">
+      <section class="travels for-demo" aria-labelledby="t-travels">
         <h2 id="t-travels">Che cosa riceverebbe il negozio</h2>
         <p class="pane-sub">Il report intero, al livello che la persona consente.</p>
         <div class="levels" role="group" aria-label="Livello di disclosure">
@@ -365,7 +382,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
       </section>
     </div>
 
-    <details class="files" id="files">
+    <details class="files for-demo" id="files">
       <summary>I due file a confronto</summary>
       <p class="hint">Cambia quello che vuoi e confronta di nuovo. Le modifiche restano in questa pagina.</p>
       <div class="two">
@@ -375,7 +392,25 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
     </details>
   </section>
 
-  <section class="together">
+  <section class="together for-shop">
+    <h2>Chi vede che cosa</h2>
+    <div class="facts">
+      <div>
+        <h3>Il negozio</h3>
+        <p>Può sapere che hai premuto il pulsante e la taglia che poi scegli nella sua pagina. Non può vedere questa pagina, le tue misure o la risposta.</p>
+      </div>
+      <div>
+        <h3>agiofit.org</h3>
+        <p>Riceve una visita, come ogni sito. Il capo viaggia in una parte dell’indirizzo che i browser non inviano, e ciò che scrivi resta in questa pagina finché non la chiudi.</p>
+      </div>
+      <div>
+        <h3>La prossima volta</h3>
+        <p>Scrivi le tue misure una volta sola con il <a href="/it/builder/fit-profile/">builder del Fit Profile</a> e tieni il file. In ogni negozio con questo pulsante, aprilo qui.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="together for-demo">
     <h2>Che cosa c’è dietro la risposta</h2>
     <div class="facts">
       <div>
@@ -393,7 +428,7 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
     </div>
   </section>
 
-  <section class="together">
+  <section class="together for-demo">
     <h2>Con file tuoi</h2>
     <p>Scrivi le tue misure con il <a href="/it/builder/fit-profile/">builder del Fit Profile</a>, misura un capo con il <a href="/it/builder/cut-profile/">builder del Cut Profile</a>, poi apri i file qui sopra. Ne basta uno: al posto dell’altro c’è un esempio. Per fare lo stesso confronto sul tuo computer, con Python 3.10 o successivo:</p>
     <pre class="cmd"><code>pip install agiofit
@@ -443,6 +478,11 @@ const UI_BY_LANG = {
     loadFail: "Python could not be loaded here. It takes a recent browser: Chrome 119, Firefox 124, Safari 17.4 or later. The same comparison runs on your computer with the commands below.",
     fileFail: "The file could not be read.",
     fileBig: "The file is larger than 1 MB: it is not one of these documents.",
+    cutBad: "The garment in this address could not be read. Go back to the shop and press the button again, or try this page with its example.",
+    chooseFirst: "Choose first where your Fit Profile is, or type your measurements.",
+    start: "The first answer takes a download of about 6 MB. After that it is immediate.",
+    sizes: "Sizes ", nameless: "Garment without a name",
+    back: (size) => size ? "Go back to the shop’s page and choose " + size + ". Nothing is sent from here." : "There is no size to choose here: the reasons are above.",
     notNumber: "Write just the number, such as 98 or 41.5.",
     needOne: "Type at least one measurement.",
     codes: "The report says these in codes, which you can read in what travels. The words are this page’s.",
@@ -470,6 +510,11 @@ const UI_BY_LANG = {
     loadFail: "Qui non è stato possibile caricare Python. Serve un browser recente: Chrome 119, Firefox 124, Safari 17.4 o successivi. Lo stesso confronto si fa sul tuo computer con i comandi qui sotto.",
     fileFail: "Non è stato possibile leggere il file.",
     fileBig: "Il file supera 1 MB: non è uno di questi documenti.",
+    cutBad: "Non è stato possibile leggere il capo in questo indirizzo. Torna al negozio e premi di nuovo il pulsante, oppure prova questa pagina con il suo esempio.",
+    chooseFirst: "Scegli prima dov’è il tuo Fit Profile, o scrivi le tue misure.",
+    start: "La prima risposta scarica circa 6 MB. Dopo è immediato.",
+    sizes: "Taglie ", nameless: "Capo senza nome",
+    back: (size) => size ? "Torna alla pagina del negozio e scegli la " + size + ". Da qui non parte nulla." : "Qui non c’è una taglia da scegliere: i motivi sono qui sopra.",
     notNumber: "Scrivi solo il numero, come 98 o 41,5.",
     needOne: "Scrivi almeno una misura.",
     codes: "Il report dice queste cose con dei codici, che puoi leggere in ciò che viaggia. Le parole sono di questa pagina.",
@@ -510,6 +555,11 @@ const UI_BY_LANG = {
     loadFail: "Python n’a pas pu être chargé ici. Il faut un navigateur récent : Chrome 119, Firefox 124, Safari 17.4 ou plus. La même comparaison se fait sur votre ordinateur avec les commandes ci-dessous.",
     fileFail: "Le fichier n’a pas pu être lu.",
     fileBig: "Le fichier dépasse 1 Mo : ce n’est pas un de ces documents.",
+    cutBad: "Le vêtement contenu dans cette adresse n’a pas pu être lu. Retournez à la boutique et pressez de nouveau le bouton, ou essayez cette page avec son exemple.",
+    chooseFirst: "Choisissez d’abord où se trouve votre Fit Profile, ou écrivez vos mesures.",
+    start: "La première réponse télécharge environ 6 Mo. Ensuite, c’est immédiat.",
+    sizes: "Tailles ", nameless: "Vêtement sans nom",
+    back: (size) => size ? "Retournez à la page de la boutique et choisissez " + size + ". Rien ne part d’ici." : "Il n’y a pas de taille à choisir ici : les raisons sont ci-dessus.",
     notNumber: "Écrivez seulement le nombre, comme 98 ou 41,5.",
     needOne: "Écrivez au moins une mesure.",
     codes: "Le rapport dit cela avec des codes, que vous pouvez lire dans ce qui circule. Les mots sont ceux de cette page.",
@@ -807,9 +857,10 @@ function showAnswer(r) {
     if (items.length) said.append(el("h3", title), list(items.map(i => el("li", say(i)))));
   }
   if (said.childNodes.length) {
-    said.append(el("p", UI.codes, "table-note"));
+    said.append(el("p", UI.codes, "table-note for-demo"));
     box.append(said);
   }
+  $("back").textContent = UI.back(r.recommended_size);
 }
 
 function showReport(text, level, isDefault) {
@@ -835,6 +886,7 @@ function showRemarks(found, unread) {
 /* ----------------------------------------------------------- the comparison */
 let busy = false;
 async function compareNow() {
+  if (!state.person) { $("status").textContent = UI.chooseFirst; return; }
   started = true;
   if (busy) return;    // the run that is waiting reads the inputs as they are when it starts
   busy = true;
@@ -944,7 +996,8 @@ for (const [id, choose] of [["file-person", choosePerson], ["file-garment", choo
     try {
       if (file.size > MAX_FILE) { stop(UI.fileBig); return; }
       choose("file", await file.text());
-      follow();
+      if (fromShop()) compareNow();    // the garment is already here: nothing else to ask
+      else follow();
     } catch {
       stop(UI.fileFail);
     } finally {
@@ -998,7 +1051,37 @@ for (const input of inputs) {
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") compareNow(); });
 }
 
-/* As the page opens: the measured example and the shirt. Nothing is written to any storage of the
+/* A shop's button opens this page with a Cut Profile in the address, after #cut=, in base64url.
+   Browsers do not send that part of an address to any server. Shops paste the address in their own
+   pages, where we cannot change it: /try/ and #cut= have to go on working. null when there is no
+   garment, false when it cannot be read. */
+function handed() {
+  if (!location.hash.startsWith("#cut=")) return null;
+  try {
+    const letters = decodeURIComponent(location.hash.slice(5)).replaceAll("-", "+").replaceAll("_", "/");
+    const bytes = Uint8Array.from(atob(letters), c => c.charCodeAt(0));
+    if (bytes.length > MAX_FILE) return false;
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    const cut = JSON.parse(text);
+    if (!cut.sizes.length || !cut.sizes.every(s => typeof s.size_label === "string")) return false;
+    return { text, name: [cut.style_name, cut.brand].filter(n => typeof n === "string" && n).join(", "),
+             sizes: cut.sizes.map(s => s.size_label).join(", "),
+             lower: ["trousers", "jeans", "skirts"].includes(cut.category) };
+  } catch { return false; }
+}
+const fromShop = () => document.documentElement.classList.contains("from-shop");
+
+/* The visitor from a shop: the garment is chosen, the person is not. */
+function arrive(garment) {
+  $("garment-name").textContent = garment.name.slice(0, 200) || UI.nameless;
+  $("garment-sizes").textContent = UI.sizes + garment.sizes.slice(0, 400);
+  document.documentElement.classList.toggle("lower", garment.lower);
+  $("status").textContent = UI.start;
+  choosePerson(null, "");
+  chooseGarment("file", garment.text);
+}
+
+/* As the page opens: the garment a shop handed over, or the measured example and the shirt. Nothing is written to any storage of the
    browser, and a page it brings back from its memory starts over. */
 async function reset() {
   for (const field of document.querySelectorAll(".own input")) field.value = "";
@@ -1006,12 +1089,19 @@ async function reset() {
   $("source").value = "self_reported";
   $("panes").hidden = $("stopped").hidden = $("remarks").hidden = true;
   started = false;
+  const garment = handed();
+  document.documentElement.classList.toggle("from-shop", Boolean(garment));
+  document.documentElement.classList.remove("lower");
+  for (const a of document.querySelectorAll(".sitenav-lang a")) a.hash = garment ? location.hash : "";
+  if (garment) { arrive(garment); return; }
+  if (garment === false) stop(UI.cutBad);
   const texts = await examples;
   choosePerson("mature", texts.mature);
   chooseGarment("example", texts.example);
 }
 reset().catch(console.error);
 addEventListener("pageshow", (e) => { if (e.persisted) reset(); });
+addEventListener("hashchange", () => reset().catch(console.error));
 </script>
 </body>
 </html>
