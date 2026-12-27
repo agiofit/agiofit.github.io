@@ -21,8 +21,9 @@ balanced, every head text and attribute translated, no call to setLang left, and
 bar one language group holding three links to the right pages, in order, with only the page's
 own language marked current. The Cut Profile builder's options for "Measured by", "Cut" and
 "Does the fabric stretch?" are checked against the schema the builder validates with, and the
-wheel the Try and UCP pages run against the hash each asks the browser to check, the sentences
-the Try page translates against the ones in the wheel, the words in assets/report-words.js
+wheel the Try, UCP and demo shop pages run against the hash each asks the browser to check, the
+sentences the Try page translates against the ones in the wheel, the answers the demo shop shows
+against what the wheel answers (shop_answers.py), the words in assets/report-words.js
 against the codes of the Match Report's schema, and every agiofit.org link in llms.txt against
 the sitemap list. If one check fails, nothing is written.
 Each file written is read back at once; if one does not hold what was meant, nothing more is
@@ -37,6 +38,7 @@ written.
                                              /fr/builder/fit-profile/
     _src/try/index.html                  ->  /try/  /it/try/  /fr/try/
     _src/ucp/index.html                  ->  /ucp/  /it/ucp/  /fr/ucp/
+    _src/demo-shop/index.html            ->  /demo-shop/  /it/demo-shop/  /fr/demo-shop/
 """
 
 import ast
@@ -49,6 +51,9 @@ import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
+
+sys.dont_write_bytecode = True    # importing it leaves no __pycache__ in this repository
+import shop_answers
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "_src"
@@ -80,6 +85,7 @@ PAGES = {
     "builder/fit-profile/index.html": "builder/fit-profile/",
     "try/index.html": "try/",
     "ucp/index.html": "ucp/",
+    "demo-shop/index.html": "demo-shop/",
 }
 
 
@@ -318,14 +324,15 @@ def build_page(source: str, page: str, lang: str) -> str:
                r"\g<1>%s/%s\g<2>" % (SITE, out_path(page, lang)), h)
 
     # 4. every internal link is absolute, so a page works from any folder; and inside a
-    #    language folder the guide, builder, try and ucp links point at that language's pages, the
-    #    builders under /builder/ included
+    #    language folder the guide, builder, try, ucp and demo shop links point at that language's
+    #    pages, the builders under /builder/ included
     h = re.sub(r'href="(?!http|#|mailto|/)([^"]+)"', r'href="/\1"', h)
     if lang != "en":
         h = h.replace('href="/guide/"', 'href="/%s/guide/"' % lang)
         h = h.replace('href="/builder/', 'href="/%s/builder/' % lang)
         h = h.replace('href="/try/"', 'href="/%s/try/"' % lang)
         h = h.replace('href="/ucp/"', 'href="/%s/ucp/"' % lang)
+        h = h.replace('href="/demo-shop/"', 'href="/%s/demo-shop/"' % lang)
         h = h.replace('href="/"', 'href="/%s/"' % lang)
         h = h.replace('href="/#schemas"', 'href="/%s/#schemas"' % lang)
 
@@ -432,7 +439,7 @@ def check_builder() -> tuple:
 
 
 # the pages that run the wheel in try/
-WHEEL_PAGES = ["try/index.html", "ucp/index.html"]
+WHEEL_PAGES = ["try/index.html", "ucp/index.html", "demo-shop/index.html"]
 # of these, the ones that translate what the program writes when it gives no report
 SENTENCE_PAGES = ["try/index.html"]
 
@@ -493,6 +500,20 @@ def check_wheel(page: str) -> tuple:
         problems += check_sentences(text, wheel, name)
     writes = ", and writes what it translates" if page in SENTENCE_PAGES else ""
     return problems, f"{name}: {wheel.name} has the hash the page asks for{writes}"
+
+
+def check_answers() -> tuple:
+    """The answers the demo shop shows for its example people, against what the wheel answers.
+
+    Returns (problems, summary)."""
+    name = shop_answers.ANSWERS.relative_to(ROOT).as_posix()
+    try:
+        wanted = shop_answers.answers()
+    except shop_answers.Stop as problem:
+        return [str(problem)], ""
+    if not shop_answers.ANSWERS.is_file() or shop_answers.ANSWERS.read_text(encoding="utf-8") != wanted:
+        return [f"{name} does not hold what the wheel answers: run  python shop_answers.py --write"], ""
+    return [], f"{name}: holds what the wheel answers"
 
 
 REPORT_WORDS = ROOT / "assets" / "report-words.js"
@@ -655,6 +676,15 @@ def main() -> int:
             print("\n  Nothing written: a page and the wheel it runs do not match\n")
             return 1
         print(f"  {summary}")
+
+    problems, summary = check_answers()
+    if problems:
+        print()
+        for p in problems:
+            print(f"  {p}")
+        print("\n  Nothing written: the demo shop would show other answers than the program's\n")
+        return 1
+    print(f"  {summary}")
 
     problems, summary = check_words()
     if problems:

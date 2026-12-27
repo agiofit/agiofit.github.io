@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.3.0",
+  "cut_profile_id": "atelier-prova:LIN-COREANA:2026",
+  "brand": "Atelier Prova",
+  "style_id": "LIN-COREANA",
+  "style_name": "Band Collar Linen Shirt",
+  "category": "shirts",
+  "cut": "relaxed",
+  "size_system": "alpha",
+  "measurement_method": "flat_laid",
+  "production_tolerance": { "value": 1.5, "unit": "cm" },
+  "critical_zones": ["shoulders", "neck"],
+  "fabric": {
+    "stretch_class": "none",
+    "composition": "100% linen"
+  },
+  "intended_ease": {
+    "chest": { "min": 16, "max": 26, "unit": "cm" },
+    "waist": { "min": 18, "max": 36, "unit": "cm" },
+    "shoulders": { "min": 0, "max": 2.5, "unit": "cm" },
+    "neck": { "min": 1, "max": 3, "unit": "cm" },
+    "sleeve_length": { "min": -1.5, "max": 2.5, "unit": "cm" }
+  },
+  "sizes": [
+    {
+      "size_label": "S",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 55, "unit": "cm" },
+        "waist_width": { "value": 54, "unit": "cm" },
+        "shoulder_width": { "value": 45, "unit": "cm" },
+        "sleeve_length": { "value": 62, "unit": "cm" },
+        "neck_circumference": { "value": 39.5, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "M",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 59, "unit": "cm" },
+        "waist_width": { "value": 58, "unit": "cm" },
+        "shoulder_width": { "value": 47, "unit": "cm" },
+        "sleeve_length": { "value": 63.5, "unit": "cm" },
+        "neck_circumference": { "value": 41.5, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "L",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 63, "unit": "cm" },
+        "waist_width": { "value": 62, "unit": "cm" },
+        "shoulder_width": { "value": 49, "unit": "cm" },
+        "sleeve_length": { "value": 65, "unit": "cm" },
+        "neck_circumference": { "value": 43.5, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "XL",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 67, "unit": "cm" },
+        "waist_width": { "value": 66, "unit": "cm" },
+        "shoulder_width": { "value": 51, "unit": "cm" },
+        "sleeve_length": { "value": 66.5, "unit": "cm" },
+        "neck_circumference": { "value": 45.5, "unit": "cm", "tolerance": 0.5 }
+      }
+    }
+  ],
+  "provenance": {
+    "published_by": "brand",
+    "verification_method": "measured on production samples, 2 units per size",
+    "published_at": "2026-09-01T00:00:00Z"
+  }
+}

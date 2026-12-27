@@ -1,0 +1,97 @@
+{
+  "schema_version": "0.3.0",
+  "cut_profile_id": "linea-modello:DENIM-W:2026",
+  "brand": "Linea Modello",
+  "style_id": "DENIM-W",
+  "style_name": "Denim Western Shirt",
+  "category": "shirts",
+  "cut": "regular",
+  "size_system": "EU",
+  "measurement_method": "flat_laid",
+  "production_tolerance": { "value": 1.0, "unit": "cm" },
+  "critical_zones": ["shoulders", "neck"],
+  "fabric": {
+    "stretch_class": "none",
+    "composition": "100% cotton denim"
+  },
+  "intended_ease": {
+    "chest": { "min": 10, "max": 18, "unit": "cm" },
+    "waist": { "min": 10, "max": 24, "unit": "cm" },
+    "shoulders": { "min": 0, "max": 2, "unit": "cm" },
+    "neck": { "min": 1, "max": 3, "unit": "cm" },
+    "sleeve_length": { "min": -1, "max": 2.5, "unit": "cm" }
+  },
+  "sizes": [
+    {
+      "size_label": "46",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 51, "unit": "cm" },
+        "waist_width": { "value": 48, "unit": "cm" },
+        "shoulder_width": { "value": 43, "unit": "cm" },
+        "sleeve_length": { "value": 61, "unit": "cm" },
+        "neck_circumference": { "value": 39, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "48",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 53, "unit": "cm" },
+        "waist_width": { "value": 50, "unit": "cm" },
+        "shoulder_width": { "value": 44.2, "unit": "cm" },
+        "sleeve_length": { "value": 62, "unit": "cm" },
+        "neck_circumference": { "value": 40, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "50",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 55, "unit": "cm" },
+        "waist_width": { "value": 52, "unit": "cm" },
+        "shoulder_width": { "value": 45.4, "unit": "cm" },
+        "sleeve_length": { "value": 63, "unit": "cm" },
+        "neck_circumference": { "value": 41, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "52",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 57, "unit": "cm" },
+        "waist_width": { "value": 54, "unit": "cm" },
+        "shoulder_width": { "value": 46.6, "unit": "cm" },
+        "sleeve_length": { "value": 64, "unit": "cm" },
+        "neck_circumference": { "value": 42, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "54",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 59, "unit": "cm" },
+        "waist_width": { "value": 56, "unit": "cm" },
+        "shoulder_width": { "value": 47.8, "unit": "cm" },
+        "sleeve_length": { "value": 65, "unit": "cm" },
+        "neck_circumference": { "value": 43, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "56",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 61, "unit": "cm" },
+        "waist_width": { "value": 58, "unit": "cm" },
+        "shoulder_width": { "value": 49, "unit": "cm" },
+        "sleeve_length": { "value": 66, "unit": "cm" },
+        "neck_circumference": { "value": 44, "unit": "cm", "tolerance": 0.5 }
+      }
+    }
+  ],
+  "provenance": {
+    "published_by": "retailer",
+    "verification_method": "measured by the shop, one garment per size",
+    "published_at": "2026-09-01T00:00:00Z"
+  }
+}

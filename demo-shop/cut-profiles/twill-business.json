@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.3.0",
+  "cut_profile_id": "officina-bozza:TWILL-1602:2026",
+  "brand": "Officina Bozza",
+  "style_id": "TWILL-1602",
+  "style_name": "Striped Business Shirt",
+  "category": "shirts",
+  "cut": "regular",
+  "size_system": "US",
+  "measurement_method": "flat_laid",
+  "production_tolerance": { "value": 0.4, "unit": "in" },
+  "critical_zones": ["shoulders", "neck"],
+  "fabric": {
+    "stretch_class": "none",
+    "composition": "100% cotton twill"
+  },
+  "intended_ease": {
+    "chest": { "min": 4.5, "max": 8, "unit": "in" },
+    "waist": { "min": 4.5, "max": 10.5, "unit": "in" },
+    "shoulders": { "min": 0, "max": 0.8, "unit": "in" },
+    "neck": { "min": 0.4, "max": 1, "unit": "in" },
+    "sleeve_length": { "min": -0.4, "max": 1, "unit": "in" }
+  },
+  "sizes": [
+    {
+      "size_label": "15",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 20.5, "unit": "in" },
+        "waist_width": { "value": 19, "unit": "in" },
+        "shoulder_width": { "value": 17.3, "unit": "in" },
+        "sleeve_length": { "value": 25.8, "unit": "in" },
+        "neck_circumference": { "value": 15.4, "unit": "in", "tolerance": 0.2 }
+      }
+    },
+    {
+      "size_label": "15½",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 21.3, "unit": "in" },
+        "waist_width": { "value": 19.8, "unit": "in" },
+        "shoulder_width": { "value": 17.7, "unit": "in" },
+        "sleeve_length": { "value": 26.2, "unit": "in" },
+        "neck_circumference": { "value": 15.9, "unit": "in", "tolerance": 0.2 }
+      }
+    },
+    {
+      "size_label": "16",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 22.1, "unit": "in" },
+        "waist_width": { "value": 20.6, "unit": "in" },
+        "shoulder_width": { "value": 18.1, "unit": "in" },
+        "sleeve_length": { "value": 26.6, "unit": "in" },
+        "neck_circumference": { "value": 16.4, "unit": "in", "tolerance": 0.2 }
+      }
+    },
+    {
+      "size_label": "16½",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 22.9, "unit": "in" },
+        "waist_width": { "value": 21.4, "unit": "in" },
+        "shoulder_width": { "value": 18.5, "unit": "in" },
+        "sleeve_length": { "value": 27, "unit": "in" },
+        "neck_circumference": { "value": 16.9, "unit": "in", "tolerance": 0.2 }
+      }
+    },
+    {
+      "size_label": "17",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 23.7, "unit": "in" },
+        "waist_width": { "value": 22.2, "unit": "in" },
+        "shoulder_width": { "value": 18.9, "unit": "in" },
+        "sleeve_length": { "value": 27.4, "unit": "in" },
+        "neck_circumference": { "value": 17.4, "unit": "in", "tolerance": 0.2 }
+      }
+    }
+  ],
+  "provenance": {
+    "published_by": "brand",
+    "verification_method": "measured on production samples, 2 units per size",
+    "published_at": "2026-09-01T00:00:00Z"
+  }
+}

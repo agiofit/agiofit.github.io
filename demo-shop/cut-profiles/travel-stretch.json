@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.3.0",
+  "cut_profile_id": "officina-bozza:TRAVEL-STRETCH:2026",
+  "brand": "Officina Bozza",
+  "style_id": "TRAVEL-STRETCH",
+  "style_name": "Stretch Travel Shirt",
+  "category": "shirts",
+  "cut": "fitted",
+  "size_system": "alpha",
+  "measurement_method": "flat_laid",
+  "production_tolerance": { "value": 1.0, "unit": "cm" },
+  "critical_zones": ["shoulders", "neck"],
+  "fabric": {
+    "stretch_class": "medium",
+    "stretch_pct": {
+      "horizontal": 8,
+      "vertical": 2
+    },
+    "recovery": "good",
+    "composition": "72% cotton, 23% polyamide, 5% elastane"
+  },
+  "intended_ease": {
+    "chest": { "min": 4, "max": 12, "unit": "cm" },
+    "waist": { "min": 4, "max": 16, "unit": "cm" },
+    "shoulders": { "min": -0.5, "max": 1.5, "unit": "cm" },
+    "neck": { "min": 1, "max": 2.5, "unit": "cm" },
+    "sleeve_length": { "min": -1, "max": 2.5, "unit": "cm" }
+  },
+  "sizes": [
+    {
+      "size_label": "S",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 48, "unit": "cm" },
+        "waist_width": { "value": 45, "unit": "cm" },
+        "shoulder_width": { "value": 42.5, "unit": "cm" },
+        "sleeve_length": { "value": 64, "unit": "cm" },
+        "neck_circumference": { "value": 38.5, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "M",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 51, "unit": "cm" },
+        "waist_width": { "value": 48, "unit": "cm" },
+        "shoulder_width": { "value": 44, "unit": "cm" },
+        "sleeve_length": { "value": 65.5, "unit": "cm" },
+        "neck_circumference": { "value": 40, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "L",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 54, "unit": "cm" },
+        "waist_width": { "value": 51, "unit": "cm" },
+        "shoulder_width": { "value": 45.8, "unit": "cm" },
+        "sleeve_length": { "value": 67, "unit": "cm" },
+        "neck_circumference": { "value": 41.7, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "XL",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 57, "unit": "cm" },
+        "waist_width": { "value": 54, "unit": "cm" },
+        "shoulder_width": { "value": 47.5, "unit": "cm" },
+        "sleeve_length": { "value": 68.5, "unit": "cm" },
+        "neck_circumference": { "value": 43.5, "unit": "cm", "tolerance": 0.5 }
+      }
+    }
+  ],
+  "provenance": {
+    "published_by": "brand",
+    "verification_method": "measured on production samples, 2 units per size",
+    "published_at": "2026-09-01T00:00:00Z"
+  }
+}

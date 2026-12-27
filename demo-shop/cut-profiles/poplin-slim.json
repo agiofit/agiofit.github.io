@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.3.0",
+  "cut_profile_id": "sartoria-esempio:POPLIN-SLIM:2026",
+  "brand": "Sartoria Esempio",
+  "style_id": "POPLIN-SLIM",
+  "style_name": "Slim Poplin Shirt",
+  "category": "shirts",
+  "cut": "fitted",
+  "size_system": "IT",
+  "measurement_method": "flat_laid",
+  "production_tolerance": { "value": 1.0, "unit": "cm" },
+  "critical_zones": ["shoulders", "neck"],
+  "fabric": {
+    "stretch_class": "none",
+    "composition": "100% cotton"
+  },
+  "intended_ease": {
+    "chest": { "min": 8, "max": 14, "unit": "cm" },
+    "waist": { "min": 8, "max": 18, "unit": "cm" },
+    "shoulders": { "min": 0, "max": 2, "unit": "cm" },
+    "neck": { "min": 1, "max": 2.5, "unit": "cm" },
+    "sleeve_length": { "min": -1, "max": 2.5, "unit": "cm" }
+  },
+  "sizes": [
+    {
+      "size_label": "38",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 49, "unit": "cm" },
+        "waist_width": { "value": 45, "unit": "cm" },
+        "shoulder_width": { "value": 42, "unit": "cm" },
+        "sleeve_length": { "value": 63, "unit": "cm" },
+        "neck_circumference": { "value": 39, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "39",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 51, "unit": "cm" },
+        "waist_width": { "value": 47, "unit": "cm" },
+        "shoulder_width": { "value": 43, "unit": "cm" },
+        "sleeve_length": { "value": 64, "unit": "cm" },
+        "neck_circumference": { "value": 40, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "40",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 53, "unit": "cm" },
+        "waist_width": { "value": 49, "unit": "cm" },
+        "shoulder_width": { "value": 43.7, "unit": "cm" },
+        "sleeve_length": { "value": 65, "unit": "cm" },
+        "neck_circumference": { "value": 41, "unit": "cm", "tolerance": 0.5 }
+      }
+    },
+    {
+      "size_label": "41",
+      "availability": "in_stock",
+      "finished_measurements": {
+        "chest_width": { "value": 55, "unit": "cm" },
+        "waist_width": { "value": 51, "unit": "cm" },
+        "shoulder_width": { "value": 44.4, "unit": "cm" },
+        "sleeve_length": { "value": 66, "unit": "cm" },
+        "neck_circumference": { "value": 42, "unit": "cm", "tolerance": 0.5 }
+      }
+    }
+  ],
+  "provenance": {
+    "published_by": "brand",
+    "verification_method": "measured on production samples, 2 units per size",
+    "published_at": "2026-09-01T00:00:00Z"
+  }
+}

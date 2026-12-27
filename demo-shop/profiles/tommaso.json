@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.3.0",
+  "profile_id": "5d2f8a34-61c7-4e0b-9f3e-2b7c9d1e4a60",
+  "updated_at": "2026-11-08T10:00:00Z",
+  "units": { "length": "cm" },
+  "body": {
+    "measurements": {
+      "chest_circumference": { "value": 94, "unit": "cm", "source": "tape_measured", "confidence": 0.9, "observed_at": "2026-11-08T10:00:00Z", "tolerance": 1.0 },
+      "waist_circumference": { "value": 79, "unit": "cm", "source": "tape_measured", "confidence": 0.9, "observed_at": "2026-11-08T10:00:00Z", "tolerance": 1.5 },
+      "shoulder_width": { "value": 45, "unit": "cm", "source": "tape_measured", "confidence": 0.9, "observed_at": "2026-11-08T10:00:00Z", "tolerance": 1.0 },
+      "neck_circumference": { "value": 38, "unit": "cm", "source": "tape_measured", "confidence": 0.9, "observed_at": "2026-11-08T10:00:00Z", "tolerance": 0.5 },
+      "arm_length": { "value": 67, "unit": "cm", "source": "tape_measured", "confidence": 0.9, "observed_at": "2026-11-08T10:00:00Z", "tolerance": 1.0 }
+    }
+  },
+  "disclosure_defaults": {
+    "default_level": "result_only"
+  }
+}
