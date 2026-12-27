@@ -123,9 +123,10 @@ h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-siz
 .demo{margin-top:44px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
   box-shadow:var(--shadow);overflow:hidden}
 .controls{padding:22px 24px 24px;border-bottom:1px dashed #D8D3C6}
-.groups{display:flex;flex-wrap:wrap;gap:20px 40px}
-.control-label{margin:0 0 8px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;font-weight:500;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-70)}
+.groups{display:flex;flex-direction:column;gap:24px}
+.question{margin:0 0 10px;font-size:17px;font-weight:600}
+.kinds{display:flex;flex-wrap:wrap;gap:14px 32px}
+.kind{margin:0 0 6px;font-size:14px;color:var(--ink-70)}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .choices button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:48px;
   padding:6px 14px;border:1.5px solid #C9C3B4;border-radius:8px;background:var(--surface);color:var(--ink);
@@ -263,43 +264,53 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
   <main>
   <div class="head">
     <h1>Essayez une comparaison</h1>
-    <p class="lede">Choisissez une personne et une chemise. Vous voyez la taille et les raisons ; à côté, exactement ce que recevrait une boutique. Tout se passe dans cette page : rien à installer, pas d’inscription, et rien n’est envoyé.</p>
+    <p class="lede">Choisissez une personne inventée, ou écrivez vos mesures, et comparez avec une chemise. Vous voyez la taille et les raisons ; à côté, exactement ce que recevrait une boutique. Tout se passe dans cette page : rien à installer, pas d’inscription, et rien n’est envoyé.</p>
   </div>
 
   <section class="demo" aria-label="Comparaison">
     <div class="controls">
       <div class="groups">
         <div>
-          <p class="control-label" id="l-person">Personne</p>
-          <div class="choices" role="group" aria-labelledby="l-person">
-          <button type="button" data-person="mature" aria-pressed="true">
-            <span class="choice-name">Exemple mesuré</span>
-            <span class="choice-desc">mensurations et achats passés</span>
-          </button>
-          <button type="button" data-person="cold-start" aria-pressed="false">
-            <span class="choice-name">Exemple sans mesures</span>
-            <span class="choice-desc">un achat passé</span>
-          </button>
-          <button type="button" data-person="own" aria-pressed="false">
-            <span class="choice-name">Vous</span>
-            <span class="choice-desc">écrivez quelques mesures</span>
-          </button>
-          <button type="button" data-person="file" aria-pressed="false">
-            <span class="choice-name">Ouvrir un fichier…</span>
-            <span class="choice-desc">un Fit Profile</span>
-          </button>
+          <p class="question">1. Pour qui est le vêtement ?</p>
+          <div class="kinds">
+          <div>
+            <p class="kind" id="l-invented">Une personne inventée</p>
+            <div class="choices" role="group" aria-labelledby="l-invented">
+            <button type="button" data-person="mature" aria-pressed="true">
+              <span class="choice-name">Avec des mesures</span>
+              <span class="choice-desc">et avec ses achats passés</span>
+            </button>
+            <button type="button" data-person="cold-start" aria-pressed="false">
+              <span class="choice-name">Sans mesures</span>
+              <span class="choice-desc">juste une chemise achetée, taille 41</span>
+            </button>
+            </div>
+          </div>
+          <div>
+            <p class="kind" id="l-you">Vous</p>
+            <div class="choices" role="group" aria-labelledby="l-you">
+            <button type="button" data-person="own" aria-pressed="false">
+              <span class="choice-name">Écrivez vos mesures</span>
+              <span class="choice-desc">même quelques-unes, en cm ou en pouces</span>
+            </button>
+            <button type="button" data-person="file" aria-pressed="false">
+              <span class="choice-name">Ouvrez votre Fit Profile</span>
+              <span class="choice-desc">un fichier .json, si vous en avez un</span>
+            </button>
+            </div>
+          </div>
           </div>
         </div>
         <div>
-          <p class="control-label" id="l-garment">Vêtement</p>
+          <p class="question" id="l-garment">2. Quel vêtement ?</p>
           <div class="choices" role="group" aria-labelledby="l-garment">
           <button type="button" data-garment="example" aria-pressed="true">
-            <span class="choice-name">Chemise d’exemple</span>
-            <span class="choice-desc">tailles 39 à 42, marque inventée</span>
+            <span class="choice-name">Une chemise inventée</span>
+            <span class="choice-desc">tailles 39 à 42</span>
           </button>
           <button type="button" data-garment="file" aria-pressed="false">
-            <span class="choice-name">Ouvrir un fichier…</span>
-            <span class="choice-desc">un Cut Profile</span>
+            <span class="choice-name">Ouvrez un Cut Profile</span>
+            <span class="choice-desc">le fichier .json d’un autre vêtement</span>
           </button>
           </div>
         </div>

@@ -124,9 +124,10 @@ h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-siz
 .demo{margin-top:44px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
   box-shadow:var(--shadow);overflow:hidden}
 .controls{padding:22px 24px 24px;border-bottom:1px dashed #D8D3C6}
-.groups{display:flex;flex-wrap:wrap;gap:20px 40px}
-.control-label{margin:0 0 8px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;font-weight:500;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-70)}
+.groups{display:flex;flex-direction:column;gap:24px}
+.question{margin:0 0 10px;font-size:17px;font-weight:600}
+.kinds{display:flex;flex-wrap:wrap;gap:14px 32px}
+.kind{margin:0 0 6px;font-size:14px;color:var(--ink-70)}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
 .choices button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:48px;
   padding:6px 14px;border:1.5px solid #C9C3B4;border-radius:8px;background:var(--surface);color:var(--ink);
@@ -259,43 +260,53 @@ footer .legal{font-size:13px;color:var(--ink-70);display:flex;justify-content:sp
   <main>
   <div class="head">
     <h1><span class="en">Try a comparison</span><span class="it">Prova un confronto</span><span class="fr">Essayez une comparaison</span></h1>
-    <p class="lede"><span class="en">Pick a person and a shirt. You see the size and the reasons; beside them, exactly what a shop would receive. It all runs in this page: no install, no sign-up, and nothing is sent.</span><span class="it">Scegli una persona e una camicia. Vedi la taglia e i motivi; accanto, esattamente ciò che riceverebbe un negozio. Avviene tutto in questa pagina: niente da installare, nessuna registrazione, e non viene inviato nulla.</span><span class="fr">Choisissez une personne et une chemise. Vous voyez la taille et les raisons ; à côté, exactement ce que recevrait une boutique. Tout se passe dans cette page : rien à installer, pas d’inscription, et rien n’est envoyé.</span></p>
+    <p class="lede"><span class="en">Pick an invented person, or type your own measurements, and compare with a shirt. You see the size and the reasons; beside them, exactly what a shop would receive. It all runs in this page: no install, no sign-up, and nothing is sent.</span><span class="it">Scegli una persona inventata, o scrivi le tue misure, e fai il confronto con una camicia. Vedi la taglia e i motivi; accanto, esattamente ciò che riceverebbe un negozio. Avviene tutto in questa pagina: niente da installare, nessuna registrazione, e non viene inviato nulla.</span><span class="fr">Choisissez une personne inventée, ou écrivez vos mesures, et comparez avec une chemise. Vous voyez la taille et les raisons ; à côté, exactement ce que recevrait une boutique. Tout se passe dans cette page : rien à installer, pas d’inscription, et rien n’est envoyé.</span></p>
   </div>
 
   <section class="demo" aria-label="Comparison" data-it-aria-label="Confronto" data-fr-aria-label="Comparaison">
     <div class="controls">
       <div class="groups">
         <div>
-          <p class="control-label" id="l-person"><span class="en">Person</span><span class="it">Persona</span><span class="fr">Personne</span></p>
-          <div class="choices" role="group" aria-labelledby="l-person">
-          <button type="button" data-person="mature" aria-pressed="true">
-            <span class="choice-name"><span class="en">Measured example</span><span class="it">Esempio misurato</span><span class="fr">Exemple mesuré</span></span>
-            <span class="choice-desc"><span class="en">measurements and past purchases</span><span class="it">misure e acquisti passati</span><span class="fr">mensurations et achats passés</span></span>
-          </button>
-          <button type="button" data-person="cold-start" aria-pressed="false">
-            <span class="choice-name"><span class="en">Unmeasured example</span><span class="it">Esempio senza misure</span><span class="fr">Exemple sans mesures</span></span>
-            <span class="choice-desc"><span class="en">one past purchase</span><span class="it">un acquisto passato</span><span class="fr">un achat passé</span></span>
-          </button>
-          <button type="button" data-person="own" aria-pressed="false">
-            <span class="choice-name"><span class="en">You</span><span class="it">Tu</span><span class="fr">Vous</span></span>
-            <span class="choice-desc"><span class="en">type a few measurements</span><span class="it">scrivi qualche misura</span><span class="fr">écrivez quelques mesures</span></span>
-          </button>
-          <button type="button" data-person="file" aria-pressed="false">
-            <span class="choice-name"><span class="en">Open a file…</span><span class="it">Apri un file…</span><span class="fr">Ouvrir un fichier…</span></span>
-            <span class="choice-desc"><span class="en">a Fit Profile</span><span class="it">un Fit Profile</span><span class="fr">un Fit Profile</span></span>
-          </button>
+          <p class="question"><span class="en">1. Who is it for?</span><span class="it">1. Per chi è il capo?</span><span class="fr">1. Pour qui est le vêtement ?</span></p>
+          <div class="kinds">
+          <div>
+            <p class="kind" id="l-invented"><span class="en">An invented person</span><span class="it">Una persona inventata</span><span class="fr">Une personne inventée</span></p>
+            <div class="choices" role="group" aria-labelledby="l-invented">
+            <button type="button" data-person="mature" aria-pressed="true">
+              <span class="choice-name"><span class="en">With measurements</span><span class="it">Con le misure</span><span class="fr">Avec des mesures</span></span>
+              <span class="choice-desc"><span class="en">and with past purchases</span><span class="it">e con gli acquisti passati</span><span class="fr">et avec ses achats passés</span></span>
+            </button>
+            <button type="button" data-person="cold-start" aria-pressed="false">
+              <span class="choice-name"><span class="en">Without measurements</span><span class="it">Senza misure</span><span class="fr">Sans mesures</span></span>
+              <span class="choice-desc"><span class="en">just one shirt bought, size 41</span><span class="it">solo una camicia comprata, taglia 41</span><span class="fr">juste une chemise achetée, taille 41</span></span>
+            </button>
+            </div>
+          </div>
+          <div>
+            <p class="kind" id="l-you"><span class="en">You</span><span class="it">Tu</span><span class="fr">Vous</span></p>
+            <div class="choices" role="group" aria-labelledby="l-you">
+            <button type="button" data-person="own" aria-pressed="false">
+              <span class="choice-name"><span class="en">Type your measurements</span><span class="it">Scrivi le tue misure</span><span class="fr">Écrivez vos mesures</span></span>
+              <span class="choice-desc"><span class="en">even just a few, in cm or inches</span><span class="it">anche solo alcune, in cm o pollici</span><span class="fr">même quelques-unes, en cm ou en pouces</span></span>
+            </button>
+            <button type="button" data-person="file" aria-pressed="false">
+              <span class="choice-name"><span class="en">Open your Fit Profile</span><span class="it">Apri il tuo Fit Profile</span><span class="fr">Ouvrez votre Fit Profile</span></span>
+              <span class="choice-desc"><span class="en">a .json file, if you have one</span><span class="it">un file .json, se ne hai già uno</span><span class="fr">un fichier .json, si vous en avez un</span></span>
+            </button>
+            </div>
+          </div>
           </div>
         </div>
         <div>
-          <p class="control-label" id="l-garment"><span class="en">Garment</span><span class="it">Capo</span><span class="fr">Vêtement</span></p>
+          <p class="question" id="l-garment"><span class="en">2. Which garment?</span><span class="it">2. Quale capo?</span><span class="fr">2. Quel vêtement ?</span></p>
           <div class="choices" role="group" aria-labelledby="l-garment">
           <button type="button" data-garment="example" aria-pressed="true">
-            <span class="choice-name"><span class="en">Example shirt</span><span class="it">Camicia di esempio</span><span class="fr">Chemise d’exemple</span></span>
-            <span class="choice-desc"><span class="en">sizes 39 to 42, invented brand</span><span class="it">taglie da 39 a 42, marca inventata</span><span class="fr">tailles 39 à 42, marque inventée</span></span>
+            <span class="choice-name"><span class="en">An invented shirt</span><span class="it">Una camicia inventata</span><span class="fr">Une chemise inventée</span></span>
+            <span class="choice-desc"><span class="en">sizes 39 to 42</span><span class="it">taglie da 39 a 42</span><span class="fr">tailles 39 à 42</span></span>
           </button>
           <button type="button" data-garment="file" aria-pressed="false">
-            <span class="choice-name"><span class="en">Open a file…</span><span class="it">Apri un file…</span><span class="fr">Ouvrir un fichier…</span></span>
-            <span class="choice-desc"><span class="en">a Cut Profile</span><span class="it">un Cut Profile</span><span class="fr">un Cut Profile</span></span>
+            <span class="choice-name"><span class="en">Open a Cut Profile</span><span class="it">Apri un Cut Profile</span><span class="fr">Ouvrez un Cut Profile</span></span>
+            <span class="choice-desc"><span class="en">the .json file of another garment</span><span class="it">il file .json di un altro capo</span><span class="fr">le fichier .json d’un autre vêtement</span></span>
           </button>
           </div>
         </div>
