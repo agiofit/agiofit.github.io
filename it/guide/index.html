@@ -26,70 +26,50 @@
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
 :root{
-  --paper:#F5F0E8;          /* brand ivory */
-  --rule:#DFDCD2;
-  --ink:#1E2430;     /* brand night blue */
+  --ink:#1E2430;            /* brand night blue */
   --ink-70:#4A5262;
-  --accent:#8C2F45;          /* logo bordeaux */
-  --accent-ink:#7A2739;           /* darker bordeaux, for small text */
-  --tape:#E9BC3F;          /* tailor's tape */
-  --tape-ink:#8A6A14;
-  --tape-text:#5C460E;     /* text on the tape yellow */
-  --highlight:#FBF6E7;     /* active row, warnings */
-  --code:#202B39;          /* JSON output */
-  --code-ink:#DCE6F0;
-  --ok:#3E7A52;
-  --warn:#A8720E;
-  --surface:#FFFFFF;
-  --cloth:#C9D9EB;          /* the example shirt, a blue Oxford */
-  --cloth-shade:#B2C6DE;    /* inside of its collar */
-  --shadow:0 1px 2px rgba(30,42,56,.08), 0 6px 18px rgba(30,42,56,.07);
-  --radius:10px;
+  --table:#E3E6E8;          /* the table a shirt is laid on */
+  --rule:#C9CDD0;
+  --slip:#F7B7C3;           /* the laundry's ticket: what belongs to the person */
+  --slip-lt:#FBD8DF;
+  --slip-line:#D9899A;
+  --biro:#1B2A6B;           /* and the pen it is written with */
+  --bad:#8E0017;
+  --edge:max(clamp(16px,2.4vw,36px),(100vw - 1680px)/2);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
-body{
-  font-family:'Source Sans 3','Source Sans 3 Fallback',system-ui,sans-serif;
-  color:var(--ink);
-  background:
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px),
-    var(--paper);
-  background-size:28px 28px, 28px 28px, auto;
-  line-height:1.6;
-  font-size:16px;
-}
-:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+body{font-family:'Source Sans 3','Source Sans 3 Fallback',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--biro);outline-offset:3px}
+
 /* ---------- three languages: the source shows one at a time, build.py drops these rules ---------- */
 
 
 
 
 /* ---------- the site bar, shared by every page ---------- */
-.sitenav{border-bottom:1px solid var(--rule);background:var(--surface);box-shadow:var(--shadow);
+.sitenav{line-height:1.5;background:#fff;
   position:sticky;top:0;z-index:20}
-.sitenav-inner{max-width:1120px;margin:0 auto;padding:0 24px;height:58px;
+.sitenav-inner{padding:0 var(--edge);height:58px;
   display:flex;align-items:center;gap:24px}
-.sitenav-mark{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-size:18px;color:var(--ink);
+.sitenav-mark{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:20px;color:var(--ink);
   text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
 .sitenav-mark svg{display:block}
-.sitenav a.sitenav-link{font-size:14.5px;color:var(--ink);text-decoration:none;opacity:.7;padding:6px 0}
-.sitenav a.sitenav-link:hover{opacity:1}
-.sitenav a.sitenav-link[aria-current]{opacity:1;font-weight:600;box-shadow:inset 0 -2px 0 var(--accent)}
+.sitenav a.sitenav-link{font-size:16px;color:var(--ink);text-decoration:none;padding:6px 0}
+.sitenav a.sitenav-link:hover,.sitenav-gh:hover{text-decoration:underline;text-underline-offset:5px}
+.sitenav a.sitenav-link[aria-current]{font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
 .sitenav-lang{position:relative;display:flex;align-items:center;gap:2px;padding-left:18px;border-left:1px solid var(--rule);
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;letter-spacing:.06em}
+  font-size:14.5px}
 /* the buttons exist only in the source; build.py turns them into links */
 .sitenav-lang button{font:inherit;letter-spacing:inherit;border:0;background:none;cursor:pointer}
-.sitenav-lang a,.sitenav-lang button{padding:5px 6px;text-decoration:none;color:var(--ink-70)}
+.sitenav-lang a,.sitenav-lang button{padding:5px 6px;text-decoration:none;color:var(--ink)}
 .sitenav-lang a:hover,.sitenav-lang button:hover{color:var(--ink)}
-.sitenav-lang a[aria-current],.sitenav-lang button[aria-pressed="true"]{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
-.sitenav-ver{font-size:12.5px;font-weight:600;line-height:1.4;
-  background:var(--tape);color:var(--tape-text);border-radius:4px;padding:2px 8px;white-space:nowrap}
-.sitenav-gh{font-size:14.5px;color:var(--ink);text-decoration:none;opacity:.7;padding:6px 0;white-space:nowrap}
-.sitenav-gh:hover{opacity:1}
-.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
-  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sitenav-lang a[aria-current],.sitenav-lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sitenav-ver{font-size:16px;color:var(--ink-70);white-space:nowrap}
+.sitenav-gh{font-size:16px;color:var(--ink);text-decoration:none;padding:6px 0;white-space:nowrap}
 /* two rows below 840 px, no sideways scroll: mark, languages, badge and GitHub on top, the four links
    below a rule; order only moves the boxes, so the tab order still follows the markup */
 @media(max-width:840px){
@@ -97,134 +77,128 @@ body{
   .sitenav-mark{order:0;height:48px}
   .sitenav-lang,.sitenav-ver,.sitenav-gh{order:1}
   .sitenav-lang{margin-left:auto;border-left:0;padding-left:0}
-  .sitenav-inner::after{content:"";order:2;flex-basis:calc(100% + 48px);height:1px;background:var(--rule);margin:0 -24px}
+  .sitenav-inner::after{content:"";order:2;flex-basis:calc(100% + 2*var(--edge));height:1px;background:var(--rule);margin:0 calc(-1*var(--edge))}
   .sitenav a.sitenav-link{order:3;height:40px;display:flex;align-items:center;padding:0}
 }
 @media(max-width:640px){
-  .sitenav-inner{padding:0 16px}
-  .sitenav-inner::after{flex-basis:calc(100% + 32px);margin:0 -16px}
   .sitenav-ver,.sitenav-gh{display:none}
 }
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* laid out like the rest of the site: sections on the paper, white only for cards */
-.page{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+[hidden]{display:none!important}
 
-/* ---------- tailor's tape divider, as on the home page and the builder ---------- */
-.ruler{margin:48px 0 0;user-select:none}
-.ruler .ruler-ticks{height:16px;background:
-  repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 7px),
-  var(--tape);
-  border-radius:3px 3px 0 0;border:1px solid var(--tape-ink);border-bottom:0}
-.ruler .ruler-numbers{display:flex;justify-content:space-between;border:1px solid var(--tape-ink);border-top:0;
-  background:var(--tape);border-radius:0 0 3px 3px;
-  padding:0 6px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:10px;color:var(--tape-text);letter-spacing:1px}
+/* The table a garment is laid on is grey, and the only colours are those of the cloth. What is pink belongs to
+   the person: the ticket a laundry staples to your shirts, with the number on it. The two never mix. */
+h1,h2,h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(38px,4.3vw,66px);line-height:1.02;letter-spacing:-.022em}
+h2{font-size:clamp(29px,3.1vw,44px);line-height:1.08}
+h3{font-size:23px;line-height:1.2;letter-spacing:-.005em}
+p,dd,li{text-wrap:pretty}
+.mono{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.9em}
+.lede{font-size:19px;line-height:1.5;max-width:56ch}
 
-/* ---------- header ---------- */
-header{padding-top:56px}
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px}
-.hero-text{flex:1.3 1 420px;min-width:0}
-.logo-fig{flex:1 1 320px;min-width:0;margin:0}
-.logo-fig svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
-.logo-fig text{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13px;fill:var(--ink-70);letter-spacing:.04em}
-.logo-fig text.term{fill:var(--ink);font-weight:600}
-.logo-fig .lead{stroke:var(--ink-70);stroke-width:1;fill:none}
-.logo-fig .dim{stroke:var(--ink);stroke-width:1.5;fill:none}
-.logo-fig figcaption{font-size:13px;color:var(--ink-70);margin-top:12px;text-align:center;max-width:360px;margin-left:auto;margin-right:auto}
-.logo-fig figcaption em{color:var(--ink);font-style:italic}
-.logo-fig text.state{fill:var(--accent-ink);font-weight:600}
-.logo-fig svg.strained .dim{stroke:var(--warn)}
-.logo-replay{display:block;margin:6px auto 0;padding:6px 10px;border:0;background:none;cursor:pointer;
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;letter-spacing:.04em;color:var(--ink-70);text-decoration:underline}
-.logo-replay[hidden]{display:none}
-.logo-replay:hover{color:var(--ink)}
-.logo-replay:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
-.byline{margin-top:16px;font-size:14px;color:var(--ink-70);text-wrap:pretty}
-h1{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:clamp(44px,6.2vw,72px);line-height:1.02;letter-spacing:-.015em}
-h1 .tagline{display:inline-block;margin-top:12px;font-size:.5em;font-style:italic;font-weight:400;color:var(--ink-70)}
-.lede{margin-top:20px;font-size:17.5px;max-width:56ch;color:var(--ink-70)}
-.lede strong{color:var(--ink)}
-/* the page's table of contents */
-.toc{margin-top:28px;padding-top:14px;border-top:1px dashed #C9C3B4;max-width:56ch}
-.toc-title{font-size:14px;font-weight:600;color:var(--ink-70)}
-.toc-links{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 18px}
-.toc a{font-size:14.5px;color:var(--accent-ink);text-decoration:none}
-.toc a:hover{text-decoration:underline}
-.toc .sn{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;color:var(--ink-70)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:1.5px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;
+  font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:#3A4358;border-color:#3A4358}
 
-/* ---------- sections ---------- */
-.section{margin-top:88px;scroll-margin-top:80px}
-@media(max-width:840px){.section{scroll-margin-top:112px}} /* the bar has two rows here */
-#vocabulary{margin-top:72px}
-.kicker{font-size:15px;font-weight:600;color:var(--accent-ink);margin-bottom:8px}
-.kicker .sn{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13px;font-weight:500;color:var(--ink-70);margin-right:6px}
-h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-size:clamp(26px,4vw,36px);line-height:1.15}
-.intro{margin-top:12px;color:var(--ink-70);max-width:64ch}
-.intro b,.intro strong{color:var(--ink)}
+/* ---------- a heading on the left, what it says on the right ---------- */
+.together{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:48px;padding:112px var(--edge) 0}
+.together>*{grid-column:2;max-width:760px}
+.together>h2{grid-column:1;grid-row:1/span 9}
+.together p{font-size:17.5px;line-height:1.55}
+.together>*+p,.together>p+*{margin-top:16px}
+.together>h2+*{margin-top:4px}
+.facts>div+div{margin-top:32px}
+.facts h3+p{margin-top:4px}
+.facts p{overflow-wrap:anywhere}
+.facts p+p{margin-top:10px}
+/* the command: on one line where it fits, wrapped on a phone rather than scrolling the page sideways */
+.cmd{padding:18px 20px;background:var(--table);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 
-/* ---------- the three documents ---------- */
-.docs{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px;margin-top:28px}
-/* the flow scene: the garment, the body, a seam, and what crosses it */
-.s5-scene{margin-top:32px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:30px 30px 22px;position:relative}
-.s5-title{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-style:italic;font-weight:500;font-size:clamp(22px,3.1vw,34px);
-  line-height:1.2;text-align:center;color:var(--ink);margin:0 auto 14px}
-.s5-title em{color:var(--accent-ink)}
-.s5{display:block;width:100%;height:auto;overflow:visible}
+footer{padding:120px var(--edge) 44px}
+/* the legal line, as on the home page */
+footer .legal{font-size:14.5px;color:var(--ink-70);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+@media(max-width:940px){
+  .together{grid-template-columns:minmax(0,1fr);padding-top:80px}
+  .together>*,.together>h2{grid-column:1;grid-row:auto}
+  .together>h2+*{margin-top:20px}
+}
+@media(max-width:640px){.lede{font-size:18px}.cmd{padding:14px;font-size:13px}}
+
+/* every section lies on the same five tracks: the edge of the page, a heading, a gap, what it says, the edge */
+.section{display:grid;grid-template-columns:[full] var(--edge) [l] minmax(0,5fr) [le] 48px [r] minmax(0,8fr) [re] var(--edge) [end];align-items:start;padding-top:128px;scroll-margin-top:20px}
+.section>*{grid-column:l/re}
+.section>h2{grid-column:l/le}
+.section>.intro{grid-column:r/re;max-width:760px;padding-top:7px}
+.intro{font-size:17.5px;line-height:1.55}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 48px;align-items:center;padding:0 var(--edge);background:var(--table)}
+.hero-text{padding:64px 0 60px}
+h1 .tagline{display:inline-block;margin-top:10px;font-size:.52em;line-height:1.12;letter-spacing:-.012em}
+.hero .lede{margin-top:24px}
+.byline{margin-top:18px;font-size:16px;color:var(--ink-70)}
+.toc{margin-top:30px}
+.toc-title{font-size:17px;font-weight:600}
+.toc-links{display:flex;flex-direction:column;align-items:flex-start;margin-top:2px}
+.toc a{display:inline-flex;align-items:center;min-height:38px;font-size:17px}
+/* the mark, annotated: the space between its two shapes is the agio */
+.logo-fig{align-self:center;justify-self:center;width:min(100%,680px);padding:40px 0}
+.logo-fig svg{display:block;width:100%;height:auto}
+.logo-fig text{fill:var(--ink);font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:12.5px}
+.logo-fig text.term,.logo-fig text.state{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:17px;font-weight:700}
+.logo-fig text.state{fill:var(--bad)}
+.logo-fig .lead{fill:none;stroke:var(--ink);stroke-width:.8}
+.logo-fig .dim{fill:none;stroke:var(--ink);stroke-width:1.6}
+.logo-fig svg.strained .dim{stroke:var(--bad)}
+.logo-fig figcaption{max-width:44ch;font-size:16px;line-height:1.45}
+.logo-replay,.s5-replay{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+
+/* ---------- what crosses, and what never does: the seller's table and the person's side, along a torn edge ---------- */
+.section>.s5-scene{grid-column:full/end;margin-top:52px}
+.s5-stage{--w:min(100% - 2*var(--edge),1240px);position:relative;overflow:hidden;padding:40px 0 30px;background:var(--table)}
+.s5-title{position:relative;z-index:1;display:grid;grid-template-columns:560fr 600fr;width:var(--w);margin:0 auto;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:clamp(27px,3.1vw,44px);font-weight:700;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+.s5-title em{padding-left:36px;font-style:normal;color:var(--biro)}
+.s5{display:block;width:var(--w);height:auto;margin:14px auto 0;overflow:visible}
 .s5-mob{display:none}
-@media(max-width:640px){.s5-desk{display:none}.s5-mob{display:block}.s5-scene{padding:22px 14px 16px}}
-.s5 text{font-family:'Source Sans 3','Source Sans 3 Fallback',system-ui,sans-serif;fill:var(--ink)}
-.s5 .s5-lane{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;letter-spacing:.2em;fill:var(--accent-ink);text-anchor:middle}
+.s5 text{fill:var(--ink);font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-variant-numeric:lining-nums}
+.s5-pink{fill:var(--slip)}
+.s5 .s5-lane{font-size:19px;font-weight:600;text-anchor:middle}
+.s5 .s5-pink~text.s5-lane~text.s5-lane{fill:var(--biro)}
 .s5 text.s5-start{text-anchor:start}.s5 text.s5-end{text-anchor:end}
-.s5 .s5-cloth{fill:var(--paper);stroke:var(--ink);stroke-width:3.4;stroke-linejoin:round}
-.s5 .s5-seam{stroke:var(--ink);stroke-width:2.6;stroke-dasharray:3 6;opacity:.45}
-.s5 .sc-cloth{fill:var(--paper);stroke:var(--ink);stroke-width:3.4;stroke-linejoin:round}
-.s5 .sc-seam{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 6;opacity:.35}
-.s5 .sc-tape{fill:var(--tape)}.s5 .sc-tick{stroke:var(--tape-text);stroke-width:2}
-.s5 .s5-hanger{fill:none;stroke:var(--ink-70);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.s5 line.s5-seam{stroke:var(--accent);stroke-width:2.4;stroke-dasharray:9 7;stroke-linecap:round;opacity:1}
-.s5 .s5-seamlabel{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11.5px;letter-spacing:.16em;fill:var(--accent-ink);text-anchor:middle}
-.s5 .s5-ring{fill:none;stroke:var(--accent);opacity:.92}
-.s5 .s5-fig,.s5 .s5-figline{fill:var(--paper);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.s5 .s5-seamlabel{font-size:14.5px;fill:var(--biro)}
+.s5-line{fill:none;stroke:var(--ink);stroke-width:1.6}
+.s5 .s5-ring{fill:none;stroke:#8C2F45}
+.s5 .s5-fig,.s5 .s5-figline{fill:var(--slip-lt);stroke:var(--biro);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .s5 .s5-figline{fill:none}
-.s5 .s5-figfill{fill:var(--paper)}
-.s5 .s5-tapefront{fill:none;stroke:var(--tape);stroke-width:11;stroke-linecap:round}
-.s5 .s5-tapeback{fill:none;stroke:var(--tape);stroke-width:5;stroke-dasharray:6 6;opacity:.7}
-.s5 .s5-ghost{fill:none;stroke:var(--accent);stroke-width:4.4;stroke-dasharray:11 8;stroke-linejoin:round}
-.s5 .s5-zone circle{fill:var(--ok)}
+.s5 .s5-figfill{fill:var(--slip-lt)}
+.s5 .s5-tapefront{fill:none;stroke:var(--biro);stroke-width:3;stroke-linecap:round}
+.s5 .s5-tapeback{fill:none;stroke:var(--biro);stroke-width:1.4;stroke-dasharray:4 4}
+.s5 .s5-ghost{fill:none;stroke:var(--biro);stroke-width:3;stroke-dasharray:8 7;stroke-linejoin:round}
+.s5 .s5-zone circle{fill:var(--biro)}
 .s5 .s5-zone path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.s5 .s5-here{font-size:13px;text-anchor:middle;fill:var(--ink-70)}
-.s5 .s5-mhead{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:17.5px;font-weight:600;fill:var(--accent-ink)}
-.s5 .s5-msmall{font-size:11.5px;fill:var(--ink-70)}
-.s5-mob .s5-mhead{font-size:13.5px}.s5-mob .s5-msmall{font-size:10.5px}
-.s5 .s5-trail{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:2 6;stroke-linecap:round;opacity:.5}
-.s5 .s5-ahead{fill:var(--ink);opacity:.6}
-.s5 .s5-paper{fill:#fff;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
-.s5 .s5-cut .s5-paper{fill:#FDF3D3}
-.s5 .s5-hole{fill:none;stroke:var(--ink);stroke-width:2}
-.s5 .s5-head{font-size:15px;font-weight:600}
-.s5 .s5-small{font-size:11.5px;fill:var(--ink-70)}
-.s5 .s5-fitpaper{fill:var(--ink)}
-.s5 .s5-fit text{fill:var(--paper)}
-.s5 .s5-fit .s5-small{fill:rgba(245,240,232,.75)}
-.s5 .s5-fithead{font-size:14px}
-.s5 .s5-lock{fill:var(--tape)}
-.s5 .s5-shackle{fill:none;stroke:var(--tape);stroke-width:2.4}
-.s5 .s5-stopline{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-dasharray:8 6}
-.s5 .s5-x circle{fill:var(--accent)}
+.s5 .s5-here{font-size:15px;text-anchor:middle;fill:var(--biro)}
+.s5 .s5-mhead{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:21px;font-weight:700;fill:var(--biro)}
+.s5 .s5-msmall{font-size:14px;fill:var(--biro)}
+.s5 .s5-trail{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:2 6;stroke-linecap:round;opacity:.6}
+.s5 .s5-ahead{fill:var(--ink)}
+.s5 .s5-paper{fill:#fff;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+.s5 .s5-hole{fill:var(--slip);stroke:var(--ink);stroke-width:1.5}
+.s5 .s5-head{font-size:16.5px;font-weight:600}
+.s5 .s5-small{font-size:13.5px}
+/* what comes from the person's side is pink wherever it goes */
+.s5 .s5-rep .s5-paper{fill:var(--slip-lt);stroke:var(--biro)}
+.s5 .s5-rep text{fill:var(--biro)}
+.s5 .s5-stopline{fill:none;stroke:var(--biro);stroke-width:2.4;stroke-dasharray:8 6}
+.s5 .s5-x circle{fill:var(--biro)}
 .s5 .s5-x path{stroke:#fff;stroke-width:3.4;stroke-linecap:round}
-.s5-steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:18px;
-  border-top:1px solid var(--rule);padding-top:18px}
-.s5-step{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--ink-70);transition:opacity .4s}
-.s5-step b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
-.s5-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;font-weight:600;margin-top:1px}
-.s5-step[data-n="5"] .s5-n{background:var(--ink)}
-@media(max-width:900px){.s5-steps{grid-template-columns:1fr}}
-.s5-replay{display:block;margin:10px 0 0 auto;padding:6px 10px;border:0;background:none;cursor:pointer;
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;letter-spacing:.06em;color:var(--ink-70);
-  text-decoration:underline;text-underline-offset:3px}
+.s5-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 32px;padding:30px var(--edge) 0;list-style:none}
+.s5-step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;font-size:16.5px;line-height:1.42;transition:opacity .4s}
+.s5-step b{display:block}
+.s5-n{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:34px;font-weight:700;line-height:.8;font-variant-numeric:lining-nums}
+.s5-step[data-n="5"]{color:var(--biro)}
+.s5-replay{display:block;margin:8px var(--edge) 0 auto}
 .s5-replay[hidden]{display:none}
-.s5-replay:hover{color:var(--ink)}
 /* the story, one step at a time; only once the script has armed the scene */
 .s5-scene.armed .s5-move,.s5-scene.armed .s5-overlay,.s5-scene.armed .s5-zone,.s5-scene.armed .s5-trail,
 .s5-scene.armed .s5-stopline,.s5-scene.armed .s5-x{transition:transform 1.1s cubic-bezier(.2,.75,.2,1),opacity .5s,stroke-dashoffset 1s,scale .4s cubic-bezier(.3,1.6,.5,1)}
@@ -240,7 +214,7 @@ h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-siz
 .s5-scene.armed .s5-x{transform-box:fill-box;transform-origin:center;scale:0}
 .s5-scene.armed .s5-step{opacity:.38}
 .s5-scene.armed.s1 .s5-cut .s5-move,.s5-scene.armed.s2 .s5-req .s5-move,.s5-scene.armed.s4 .s5-rep .s5-move{transform:none;opacity:1}
-.s5-scene.armed.s1 .s5-trail-cut{opacity:.5}
+.s5-scene.armed.s1 .s5-trail-cut{opacity:.6}
 .s5-scene.armed.s3 .s5-overlay{opacity:1}
 .s5-scene.armed.s3 .s5-zone{scale:1}
 .s5-scene.armed.s3 .s5-z1{transition-delay:.3s}.s5-scene.armed.s3 .s5-z2{transition-delay:.6s}.s5-scene.armed.s3 .s5-z3{transition-delay:.9s}
@@ -248,249 +222,242 @@ h2{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:600;font-siz
 .s5-scene.armed.s5 .s5-x{scale:1;transition-delay:.9s}
 .s5-scene.armed .s5-mhead,.s5-scene.armed .s5-msmall{opacity:0;transition:opacity .5s}
 .s5-scene.armed.s5 .s5-mhead,.s5-scene.armed.s5 .s5-msmall{opacity:1}
-.s5-scene.armed.done .s5-trail{opacity:.5}
+.s5-scene.armed.done .s5-trail{opacity:.6}
 .s5-scene.armed.s1 .s5-step[data-n="1"],.s5-scene.armed.s2 .s5-step[data-n="2"],.s5-scene.armed.s3 .s5-step[data-n="3"],
 .s5-scene.armed.s4 .s5-step[data-n="4"],.s5-scene.armed.s5 .s5-step[data-n="5"],.s5-scene.armed.done .s5-step{opacity:1}
-.doc{flex:1 1 300px;min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column}
-.doc h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:19px;font-weight:600;margin-bottom:2px}
-.doc .file{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11.5px;color:var(--accent-ink);margin-bottom:10px}
-.doc .example .file{margin:10px 0 0}
-.doc p{font-size:14px;color:var(--ink-70)}
-.doc button{margin-top:14px;align-self:flex-start;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;
-  background:none;border:1px solid var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink)}
-.doc button:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- the documents, one under the other ---------- */
+.docs{margin-top:64px}
+.doc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto auto auto 1fr;column-gap:48px;padding:26px 0 30px;border-top:1px solid var(--rule)}
+.doc>*{grid-column:2;max-width:760px}
+.doc>h3{grid-column:1;grid-row:1;font-size:clamp(26px,2.4vw,34px)}
+.doc>.file{grid-column:1;grid-row:2/5;margin-top:6px}
+.doc>p:not(.file){grid-row:1/3;font-size:17.5px;line-height:1.55}
+.file{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px}
+.example .file{margin-top:10px}
+.doc button{justify-self:start;min-height:44px;margin-top:8px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:17px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
 /* the button carries both labels; the one that does not match aria-expanded is hidden */
 .doc button[aria-expanded="true"] .label-show,.doc button[aria-expanded="false"] .label-hide{display:none}
 /* the example's container shows and hides it, with its hidden attribute */
-.json-box{margin-top:14px;background:var(--code);color:var(--code-ink);border-radius:8px;padding:14px;
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;line-height:1.55;overflow-x:auto;white-space:pre}
-.json-box .k{color:#8FC7FF}.json-box .s{color:#F0D089}.json-box .n{color:#9FE3B4}.json-box .c{color:#7C8B9C;font-style:italic}
+.json-box{margin-top:10px;padding:18px 20px;overflow-x:auto;background:var(--slip-lt);color:var(--biro);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px;line-height:1.6;white-space:pre}
+#ex-cut-profile .json-box{background:var(--table);color:var(--ink)}
+.json-box .k{font-weight:500}
+.json-box .c{font-style:italic}
 /* the multilingual comments inside the examples stay inline */
 .json-box .it,.json-box .en,.json-box .fr{white-space:pre}
 
 /* ---------- where the tape goes ---------- */
-.tape{margin-top:56px}
-.tape h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:24px;font-weight:600;line-height:1.25}
-.tape-intro{margin-top:10px;color:var(--ink-70);max-width:64ch}
-/* drawing and buttons side by side; the drawing goes on top when they do not fit */
-.tape-body{display:flex;flex-wrap:wrap;align-items:flex-start;gap:28px 40px;margin-top:24px}
-.tape-figure{flex:1.1 1 420px;min-width:0;margin:0}
-.tape-figure svg{display:block;width:100%;height:auto}
-.tape-caption{margin-top:10px;text-align:center;font-size:14px;line-height:1.5;color:var(--ink-70);text-wrap:balance}
-.tape-keys{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px}
-.tape-keys button{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-items:start;width:100%;
-  text-align:left;font:inherit;color:inherit;cursor:pointer;
-  background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
-.tape-keys button:hover{border-color:#C9C3B4}
-.tape-keys button[aria-pressed="true"]{background:var(--highlight);border-color:var(--accent)}
-.tape-keys .no{grid-column:1;grid-row:1 / 3;display:flex;align-items:center;justify-content:center;
-  width:20px;height:20px;margin-top:1px;border-radius:50%;background:var(--accent-ink);color:var(--surface);
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:10.5px;font-weight:500}
-.tape-keys .key{grid-column:2;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13px;font-weight:500;color:var(--ink)}
-.tape-keys .def{grid-column:2;margin-top:2px;font-size:14px;line-height:1.5;color:var(--ink-70)}
-/* what the suffix of a name says, after the sentence that says what the list is */
-.suffixes-intro{margin-top:24px;font-size:14px;color:var(--ink-70);max-width:64ch}
-.suffixes{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:8px}
-.suffixes div{display:flex;align-items:baseline;gap:8px}
-.suffixes dt{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13px;color:var(--ink)}
-.suffixes dd{font-size:14px;color:var(--ink-70)}
-.translation-note{margin-top:12px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11.5px;color:var(--ink-70)}
-.translation-note a{color:var(--accent-ink)}
-/* the definitions are not proven yet: say so, and point at the builder */
-.proven{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;
-  background:var(--highlight);border:1px solid color-mix(in srgb, var(--tape) 45%, var(--highlight));
-  border-radius:var(--radius);padding:16px 18px}
-.proven-text{flex:1 1 420px;min-width:0;font-size:14.5px;color:var(--ink-70)}
-.proven-text b{color:var(--ink)}
-.proven-cta{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
-a.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:6px;
-  background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
-a.cta:hover{background:var(--ink-70)}
-
-/* the shirt laid flat, as in the builder: a width is a solid line, the collar a dashed line
-   along its band, shown opened out in the corner (the whole way round).
-   Here the drawing sits on the paper, so the labels off the garment keep the paper colour */
-.shirt .cloth{fill:var(--cloth);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.shirt .collar{fill:var(--cloth);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
-.shirt .collar-in{fill:var(--cloth-shade)}
-.shirt .inset{fill:var(--surface);stroke:var(--rule);stroke-width:1}
-.shirt .band{fill:var(--cloth);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
-.shirt .leaf{fill:var(--cloth-shade);stroke:var(--ink-70);stroke-width:1.1;stroke-linejoin:round}
-.shirt .hole{fill:none;stroke:var(--ink-70);stroke-width:1}
-.shirt .seam{fill:none;stroke:var(--ink-70);stroke-width:1}
-.shirt .button{fill:var(--surface);stroke:var(--ink-70);stroke-width:1}
-.shirt .dim{fill:none;stroke:var(--accent-ink);stroke-width:1.25;stroke-linecap:round}
-.shirt .dim.ext{stroke-width:.9;opacity:.75}
-.shirt .dim.lead{stroke-width:1}
-.shirt .dim.round{stroke-width:1.5;stroke-dasharray:4 3.5}
-.shirt .label-bg{fill:var(--surface)}
-.shirt .label-bg.off{fill:var(--paper)}
-.shirt .label-bg.on-cloth{fill:var(--cloth)}
-.shirt .badge{fill:var(--accent-ink)}
-.shirt .badge-n{fill:var(--surface);font:500 10.5px 'IBM Plex Mono','IBM Plex Mono Fallback',monospace}
-.shirt .val{fill:var(--ink);font:500 12.5px 'IBM Plex Mono','IBM Plex Mono Fallback',monospace}
-.shirt .val .unit{fill:var(--ink-70);font-weight:400}
+.section>.tape{grid-column:full/end;display:grid;grid-template-columns:subgrid;margin-top:104px}
+.tape>*{grid-column:r/re}
+.tape>h3{grid-column:l/le;font-size:clamp(29px,3.1vw,44px);line-height:1.08;letter-spacing:-.012em}
+.tape-intro{max-width:760px;padding-top:7px;font-size:17.5px;line-height:1.55}
+.tape>.tape-body{grid-column:full/end;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);align-items:start;gap:0 48px;margin-top:48px;padding-right:var(--edge);background:var(--table)}
+.tape-figure{position:sticky;top:58px;padding:44px 0 36px var(--edge)}
+.shirt{position:relative;aspect-ratio:1230/1166;max-height:calc(100vh - 210px);margin:0 auto}
+.shirt img{position:absolute;left:0;top:8.233%;width:97.561%;height:auto}
+.shirt svg{position:absolute;inset:0;width:100%;height:100%}
+.shirt path{fill:none;stroke:var(--ink);stroke-width:1.4px;vector-effect:non-scaling-stroke}
+.shirt .ext,.shirt .lead{stroke-width:1px;opacity:.55}
+.shirt .round{stroke-width:2px;stroke-dasharray:5px 4px}
+.shirt .end{stroke-width:2px}
+.shirt .val{position:absolute;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:27px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;white-space:nowrap}
+.shirt .val small{font-size:.62em;font-weight:600;letter-spacing:0}
+.shirt .val i{margin-right:5px;font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:16px;font-style:normal;font-weight:400;letter-spacing:0;vertical-align:.32em}
+.shirt .neck{left:2.2%;bottom:calc(100% - 10.635% + 5px)}
+.shirt .shoulder{left:50%;bottom:calc(100% - 6.518% + 6px);transform:translateX(-52%)}
+.shirt .chest{left:29%;bottom:calc(100% - 41.852% + 6px)}
+.shirt .waist{left:29%;bottom:calc(100% - 59.262% + 6px)}
+.shirt .sleeve{right:2%;top:25%}
 .shirt .m{transition:opacity .2s}
-.shirt .m.dimmed{opacity:.16}
+.shirt .m.dimmed{opacity:.12}
+.tape-caption{margin-top:14px;font-size:16px;color:var(--ink-70)}
+.tape-keys{padding:26px 0 30px}
+.tape-keys button{display:grid;grid-template-columns:28px minmax(0,1fr);width:calc(100% + 40px);margin:0 -20px;padding:16px 20px 18px;border:0;border-top:1px solid #C4C9CD;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.tape-keys button:first-child{border-top-color:transparent}
+.tape-keys button:hover{background:rgba(255,255,255,.4)}
+.tape-keys button:focus-visible{outline-offset:-3px}
+.tape-keys button[aria-pressed="true"]{border-top-color:transparent;background:#fff}
+.tape-keys .no{grid-row:1/3;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:lining-nums}
+.tape-keys .key{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:15.5px;font-weight:500}
+.tape-keys .def{margin-top:3px;font-size:16.5px;line-height:1.48}
+/* what the suffix of a name says, after the sentence that says what the list is */
+.suffixes-intro{margin-top:44px;font-size:17.5px;line-height:1.55;max-width:760px}
+.suffixes{margin-top:10px}
+.suffixes div{display:grid;grid-template-columns:10em minmax(0,1fr);gap:0 20px;padding:4px 0;font-size:17px}
+.suffixes dt{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:15px;line-height:1.7}
+.translation-note{margin-top:14px;font-size:15.5px;color:var(--ink-70)}
+/* the definitions are not proven yet: say so, and point at the builder */
+.proven{margin-top:40px;max-width:760px}
+.proven-text{font-size:17.5px;line-height:1.55}
+.proven-text b{display:block;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:23px;line-height:1.25;letter-spacing:-.005em}
+.proven-cta{margin-top:20px}
+a.cta{display:inline-flex;align-items:center;min-height:54px;padding:10px 26px;background:var(--ink);color:#fff;font-size:17px;font-weight:600;text-decoration:none}
+a.cta:hover{background:#3A4358}
 
 /* ---------- the demo ---------- */
-.demo{margin-top:28px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-/* the controls: two groups of buttons, one profile and one level always pressed */
-.demo-controls{display:flex;flex-wrap:wrap;gap:18px 40px;padding:22px 24px 20px;border-bottom:1px dashed #D8D3C6}
-.control-label{margin-bottom:8px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;font-weight:500;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--ink-70)}
-.choices{display:flex;flex-wrap:wrap;gap:8px}
-.choices button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;min-height:48px;
-  padding:6px 14px;border:1.5px solid #C9C3B4;border-radius:8px;background:var(--surface);color:var(--ink);
-  font:inherit;text-align:left;cursor:pointer}
-.choices button:hover{border-color:var(--ink-70)}
-.choices button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.choice-name{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;font-weight:500;line-height:1.4}
-.choice-desc{font-size:12.5px;line-height:1.35;color:var(--ink-70)}
-.choices button[aria-pressed="true"] .choice-desc{color:inherit}
-.default-mark{font-weight:400;opacity:.7}
-/* the result on the left, the exact report on the right; one above the other when there is no room */
-.demo-body{display:flex;flex-wrap:wrap}
-.demo-result{flex:1.15 1 440px;min-width:0;padding:24px}
-.demo-report{flex:1 1 360px;min-width:0;padding:20px 22px 22px;background:var(--code);color:var(--code-ink)}
-.report-title{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
-.demo-report pre{margin-top:14px;max-height:520px;overflow:auto;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;line-height:1.55}
-.demo-report pre:focus-visible{outline:2px solid var(--tape);outline-offset:4px}
-.demo-empty{color:var(--ink-70);font-size:15px;font-style:italic}
-/* the size and the confidence */
-.outcome{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 22px;margin-bottom:12px}
-.size{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:56px;line-height:1}
-.size small{font-size:16px;font-weight:400;font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;color:var(--ink-70)}
-.confidence{flex:1 1 240px;min-width:0}
-.confidence-label{display:flex;justify-content:space-between;margin-bottom:4px;
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;color:var(--ink-70)}
-.confidence-label b{font-weight:500;color:var(--ink)}
-/* the confidence gauge: its own tape, separate from the shared .ruler */
-.gauge-wrap{position:relative}
-.gauge{
-  height:26px;border-radius:6px;background:var(--tape);border:1px solid #C79B22;
-  position:relative;overflow:hidden;box-shadow:inset 0 -2px 0 rgba(0,0,0,.10);
-}
-.gauge .gauge-ticks{
-  position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg, var(--tape-ink) 0 1.5px, transparent 1.5px 10%);
-  opacity:.85;
-}
-.gauge .gauge-ticks::after{
-  content:"";position:absolute;left:0;right:0;top:0;height:55%;
-  background:repeating-linear-gradient(90deg, transparent 0 calc(2% - 1px), var(--tape-ink) calc(2% - 1px) 2%);
-  opacity:.55;
-}
-.gauge-mark{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--accent);border-radius:2px;
-  box-shadow:0 0 0 2px rgba(255,255,255,.75);transition:left .5s cubic-bezier(.2,.8,.2,1)}
-/* the cold-start cap: a dashed line across the gauge, its label under it */
-.gauge-cap{position:absolute;top:-5px;bottom:-5px;width:0;border-left:1.5px dashed var(--ink)}
-.cap-row{position:relative;height:22px}
-.cap-label{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap;
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11px;color:var(--ink-70)}
-.based-on,.alternatives{font-size:13.5px;color:var(--ink-70)}
-.alternatives{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
-.alt{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12px;color:var(--ink);background:rgba(30,36,48,.06);
-  border:1px solid var(--rule);border-radius:6px;padding:2px 8px}
-.alt-note{font-size:12.5px}
-.level-note{margin-top:16px;padding:12px 14px;border-radius:8px;font-size:13.5px;color:var(--ink);
-  background:var(--highlight);border:1px solid color-mix(in srgb, var(--tape) 45%, var(--highlight))}
-/* result_only carries no explanation, no alternatives, no based_on and no improve_by: say so
-   where they would be */
-.not-in-report{margin-top:16px;padding:10px 14px;border:1px dashed #C9C3B4;border-radius:8px;
-  background:repeating-linear-gradient(135deg, rgba(30,36,48,.04) 0 8px, transparent 8px 16px);
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:12.5px;color:var(--ink-70)}
-/* the zones: labels and names may wrap, nothing may overlap */
-table.zones{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
-table.zones th{text-align:left;vertical-align:bottom;padding:6px 8px;border-bottom:2px solid var(--ink);
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-70)}
-table.zones td{padding:8px;border-bottom:1px solid #ECE8DC;vertical-align:middle}
-table.zones td small{display:block;font-size:12.5px;color:var(--ink-70);margin-top:4px}
-table.zones .badge{display:inline-block;max-width:100%;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600}
-table.zones .badge.ok{background:#E4F0E8;color:var(--ok)}
-table.zones .badge.watch{background:#FBF0DA;color:var(--warn)}
-table.zones .badge.critical{background:#F4E3E7;color:var(--accent-ink)}
-table.zones .badge.unknown{background:rgba(30,36,48,.06);color:var(--ink-70)}
+.section>.demo{grid-column:full/end;margin-top:48px}
+.demo-controls{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:22px 48px;padding:0 var(--edge) 32px}
+.control-label{margin-bottom:8px;font-size:17.5px;font-weight:600}
+.choices{display:flex;flex-wrap:wrap;padding:0 0 1px 1px}
+.choices button{display:flex;flex:1 1 auto;flex-direction:column;justify-content:center;align-items:flex-start;min-height:66px;margin:-1px 0 0 -1px;padding:9px 16px 11px;border:1px solid var(--ink);border-radius:0;background:#fff;color:inherit;font:inherit;line-height:1.3;text-align:left;cursor:pointer}
+.choices button:hover{background:var(--table)}
+.choices button:focus-visible{z-index:1}
+.choices button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.demo-controls .control:first-child button{border-color:var(--biro);color:var(--biro)}
+.demo-controls .control:first-child button:hover{background:var(--slip-lt)}
+.demo-controls .control:first-child button[aria-pressed="true"]{background:var(--biro);color:#fff}
+.choice-name{font-size:17.5px;font-weight:600}
+.choices [data-level] .choice-name{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:15.5px;font-weight:500}
+.choice-name{white-space:nowrap}
+.default-mark{font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:15px;font-weight:400}
+.choice-desc{font-size:15.5px}
+/* what the person allows out on the left, the exact report that travels on the right */
+.demo-body{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--table)}
+.demo-body::before{content:"";position:absolute;inset:0 calc(50% - 6px) 0 0;background:var(--slip);
+  -webkit-mask:radial-gradient(circle at 100% 50%,transparent 6px,#000 6.6px) 0 0/100% 21px;mask:radial-gradient(circle at 100% 50%,transparent 6px,#000 6.6px) 0 0/100% 21px}
+.demo-result,.demo-report{position:relative;min-width:0;padding:48px clamp(28px,4vw,64px) 56px var(--edge)}
+.demo-result{color:var(--biro)}
+.demo-report{padding-left:clamp(28px,4vw,64px);padding-right:var(--edge)}
+.report-title{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:clamp(23px,2.1vw,30px);font-weight:700;line-height:1.15;letter-spacing:-.012em}
+.demo-report pre{max-height:640px;margin-top:20px;overflow:auto;padding:22px 20px 24px 30px;background:var(--slip-lt);color:var(--biro);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px;line-height:1.6;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 4.4px,#000 4.9px) 0 0/100% 14px;mask:radial-gradient(circle at 0 50%,transparent 4.4px,#000 4.9px) 0 0/100% 14px}
+.demo-report pre:focus-visible{outline-offset:-3px}
+.demo-empty{font-size:17px}
+.outcome{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin-bottom:22px}
+.size{display:flex;align-items:flex-end;gap:12px;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:clamp(96px,10vw,148px);font-weight:700;line-height:.76;letter-spacing:-.045em;font-variant-numeric:lining-nums}
+.size small{width:min-content;font-family:'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-size:17px;font-weight:600;line-height:1.15;letter-spacing:0}
+.confidence{flex:1 1 220px;min-width:0;max-width:420px}
+.confidence-label{display:flex;justify-content:space-between;gap:12px;font-size:16.5px}
+.confidence-label b{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:15px;font-weight:500}
+.gauge-wrap{position:relative;margin-top:5px}
+.gauge{height:8px;background:#fff}
+.gauge div{height:100%;background:var(--biro);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+/* the cold-start cap: a line across the bar, its label under it */
+.gauge-cap{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dotted var(--biro)}
+.cap-row{position:relative;height:26px}
+.cap-label{position:absolute;top:7px;transform:translateX(-50%);white-space:nowrap;font-size:15px}
+.based-on,.alternatives{margin-top:8px;font-size:17px}
+.alternatives{display:flex;flex-wrap:wrap;gap:0 14px}
+.alt{font-weight:600;font-variant-numeric:lining-nums}
+.level-note{margin-top:20px;font-size:17px;line-height:1.5;max-width:62ch}
+/* result_only carries no explanation, no alternatives, no based_on and no improve_by: say so where they would be */
+.not-in-report{margin-top:20px;padding-top:14px;border-top:3px dotted #fff;font-size:16px;line-height:1.5}
+table.zones{width:100%;border-collapse:collapse;margin-top:22px;font-size:17px}
+table.zones th{padding:6px 12px 6px 0;font-size:15.5px;font-weight:400;text-align:left;vertical-align:bottom}
+table.zones td{padding:9px 12px 9px 0;border-top:1px solid var(--slip-line);vertical-align:top}
+table.zones :is(th,td):last-child{padding-right:0}
+table.zones td.mono{font-family:inherit;font-size:inherit;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+table.zones td small{display:block;font-size:15px}
+table.zones .badge{font-weight:600}
+table.zones .badge.unknown{font-weight:400}
+table.zones .badge:is(.watch,.critical){color:var(--bad)}
 /* explained: where the scoped report has numbers, this one says they were stripped */
-.stripped{display:inline-block;padding:1px 6px;border-radius:4px;
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11.5px;color:var(--accent-ink);
-  background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, transparent) 0 4px, transparent 4px 8px)}
-.critical-mark{color:var(--accent-ink)}
-.critical-note{margin-top:6px;font-size:12px;color:var(--ink-70)}
-.caveats{margin-top:16px}
-.caveats li{margin-left:20px;font-size:14px;color:var(--ink-70);margin-bottom:4px}
-.improve-title{margin:14px 0 4px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13px;font-weight:600;
-  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-70)}
-@media(max-width:640px){
-  .demo-controls{padding:18px 16px}
-  .demo-result{padding:20px 16px}
-  table.zones{font-size:13px}
-  table.zones th{padding:6px 4px;font-size:10.5px;letter-spacing:.04em}
-  table.zones td{padding:7px 4px}
-}
-.mono{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.92em}
+.stripped{padding:0 7px 1px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.75) 0 4px,transparent 4px 8px);font-size:15px}
+.critical-note{margin-top:10px;font-size:15.5px}
+.caveats{margin-top:18px;font-size:17px}
+.caveats ul{padding-left:20px}
+.caveats li+li{margin-top:4px}
+.improve-title{font-weight:600}
 
-/* ---------- disclosure levels ---------- */
-/* the axis: from what leaves least to what leaves most */
-.levels-axis{display:flex;align-items:center;gap:12px;margin:28px 0 12px;
-  font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-70)}
-.axis-line{flex:1 1 24px;height:1px;background:var(--ink);position:relative}
-.axis-line::after{content:"";position:absolute;right:1px;top:-3px;width:7px;height:7px;
-  border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
-.levels{display:flex;flex-wrap:wrap;gap:12px}
-.level{flex:1 1 220px;min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
-.level h4{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13px;letter-spacing:.04em;color:var(--accent-ink);margin-bottom:8px}
-.level p{font-size:13.5px;color:var(--ink-70)}
-.leak{margin-top:28px;background:var(--ink);color:#E8EDF3;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.leak h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:21px;margin-bottom:10px;color:#fff}
-.leak p{font-size:14.5px;color:#B9C4D0;max-width:640px}
-.leak p strong{color:#fff}
-/* scoped and explained lead to the demo, set to that level */
-.leak a.level-name{color:var(--tape);text-decoration:underline;text-underline-offset:3px}
-.leak a.level-name:focus-visible{outline-color:var(--tape)}
-/* the subtraction as three tiles: garment minus ease makes the body */
-.tiles{display:flex;align-items:stretch;gap:14px;margin:18px 0}
-.tile{flex:1 1 0;min-width:0;background:#2A3646;border-radius:8px;padding:16px}
-.tile-label{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#B9C4D0}
-.tile-value{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:30px;font-weight:600;line-height:1.2;margin-top:4px;color:var(--tape)}
-.tile-note{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:11.5px;line-height:1.5;margin-top:6px;color:#B9C4D0}
-.tile.body{background:var(--paper)}
-.tile.body .tile-label{color:var(--accent-ink)}
-.tile.body .tile-value{color:var(--ink)}
-.tile.body .tile-note{color:var(--ink-70)}
-.tile-sign{flex:none;align-self:center;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:22px;color:#B9C4D0}
-@media(max-width:640px){.tiles{flex-direction:column;align-items:stretch;gap:8px}.tile-sign{text-align:center;line-height:1.2}}
+/* ---------- a ticket for each level, torn longer each time ---------- */
+.levels-axis{display:flex;align-items:center;gap:16px;margin-top:44px;font-size:17px}
+.axis-line{flex:1;height:1px;background:var(--ink)}
+.levels{margin-top:12px}
+.level{min-height:104px;padding:18px 30px 20px;background:var(--slip);color:var(--biro);
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 4.4px,#000 4.9px) 0 0/51% 14px repeat-y,radial-gradient(circle at 100% 50%,transparent 4.4px,#000 4.9px) 100% 0/51% 14px repeat-y;
+  mask:radial-gradient(circle at 0 50%,transparent 4.4px,#000 4.9px) 0 0/51% 14px repeat-y,radial-gradient(circle at 100% 50%,transparent 4.4px,#000 4.9px) 100% 0/51% 14px repeat-y}
+.level+.level{margin-top:12px}
+.level:nth-child(1){width:40%}.level:nth-child(2){width:60%}.level:nth-child(3){width:80%}
+.level h3{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:16px;font-weight:500}
+.level p{margin-top:4px;font-size:17px;line-height:1.48;max-width:88ch}
+/* garment minus ease makes the body */
+.section>.leak{grid-column:full/end;display:grid;grid-template-columns:subgrid;margin-top:96px}
+.leak>*{grid-column:r/re;max-width:760px}
+.leak>h3{grid-column:l/le;grid-row:1/span 1;font-size:clamp(26px,2.4vw,34px);line-height:1.12}
+.leak>p{font-size:17.5px;line-height:1.55}
+.leak>.tiles{grid-column:full/end;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;margin:32px 0 30px;background:var(--table)}
+.tile{padding:34px 0 36px}
+.tile:first-child{padding-left:var(--edge)}
+.tile-label{font-size:17.5px;font-weight:600}
+.tile-label::first-letter{text-transform:uppercase}
+.tile-value{margin-top:6px;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:clamp(46px,6.2vw,92px);font-weight:700;line-height:.95;letter-spacing:-.035em;font-variant-numeric:lining-nums;white-space:nowrap}
+.tile-note{margin-top:10px;font-size:15.5px;line-height:1.4;overflow-wrap:anywhere}
+.tile-sign{padding:0 clamp(16px,2.6vw,40px);font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:clamp(40px,5vw,72px);font-weight:400;line-height:1}
+.tile.body{align-self:stretch;padding:34px var(--edge) 36px clamp(28px,3vw,48px);background:var(--slip);color:var(--biro);
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.6px) 0 0/100% 21px;mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.6px) 0 0/100% 21px}
+.leak a.level-name{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.9em}
 
 /* ---------- the command line ---------- */
-.terminal{margin-top:28px;background:var(--code);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-.term-bar{display:flex;gap:6px;padding:11px 14px;background:#18212C}
-.term-bar span{width:11px;height:11px;border-radius:50%;background:#3A4756}
-.terminal pre{padding:18px 20px;font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:13.5px;line-height:1.7;color:var(--code-ink);overflow-x:auto}
-.terminal .prompt{color:#8FC7FF}
-.terminal .cmt{color:#7C8B9C;font-style:italic}
-.terminal .out{color:#9FE3B4}
+.section>.terminal{grid-column:r/re;margin-top:26px}
+.terminal pre{padding:22px 24px;overflow-x:auto;background:var(--table);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px;line-height:1.7}
+.terminal .prompt{color:var(--ink-70)}
+.terminal .cmt{font-style:italic;color:var(--ink-70)}
+.terminal .out{font-weight:500}
 .terminal .it,.terminal .en,.terminal .fr{white-space:pre}
 
 /* ---------- design decisions ---------- */
-.decisions{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
-.decision{flex:1 1 460px;min-width:0;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius);
-  padding:18px 20px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
-.decision .pin{width:34px;height:34px;border-radius:50%;background:var(--highlight);border:1px solid var(--tape);
-  display:flex;align-items:center;justify-content:center;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-style:italic;font-weight:400;color:var(--tape-ink)}
-.decision h4{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px;color:var(--accent-ink);margin-bottom:4px}
-.decision p{font-size:14.5px;color:var(--ink-70)}
-.decision p b{color:var(--ink)}
+.section>.decisions{grid-column:r/re;padding-top:4px}
+.decision+.decision{margin-top:32px}
+.decision h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:23px;font-weight:700;line-height:1.2;letter-spacing:-.005em}
+.decision p{margin-top:4px;max-width:760px;font-size:17.5px;line-height:1.55}
 
-/* ---------- footer: the note on the demo, then the legal line, as in the builder ---------- */
-footer{margin-top:88px;padding-top:26px;border-top:1px solid var(--rule)}
-footer .demo-note{font-size:13px;line-height:1.7;color:var(--ink-70)}
-footer .legal{margin-top:22px;border-top:1px solid var(--rule);padding-top:22px;
-  font-size:13px;color:var(--ink-70);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer .legal a{color:var(--accent-ink)}
-@media(max-width:640px){footer .legal{flex-direction:column;gap:8px}}
-a.credit{color:var(--accent-ink);text-decoration:none;border-bottom:1px solid rgba(140,47,69,.45)}
-a.credit:hover{border-bottom-color:var(--accent-ink)}
+footer .demo-note{max-width:86ch;margin-bottom:28px;font-size:14.5px;color:var(--ink-70)}
+
+@media(max-width:1100px){.s5-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:940px){
+  .section{grid-template-columns:[full] var(--edge) [l r] minmax(0,1fr) [le re] var(--edge) [end];padding-top:88px}
+  .section>.intro{padding-top:18px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-text{padding:44px 0 0;max-width:760px}
+  .logo-fig{padding:30px 0 36px}
+  .doc{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .doc>*,.doc>h3,.doc>.file,.doc>p:not(.file){grid-column:1;grid-row:auto}
+  .doc>p:not(.file){margin-top:12px}
+  .tape-intro{padding-top:18px}
+  .tape>.tape-body{grid-template-columns:minmax(0,1fr);padding:0 var(--edge)}
+  .tape-figure{position:static;padding:36px 0 10px}
+  .tape-keys button{width:calc(100% + 2*var(--edge));margin:0 calc(-1*var(--edge));padding-left:var(--edge);padding-right:var(--edge)}
+  .shirt{max-height:none}
+  .demo-controls{grid-template-columns:minmax(0,1fr)}
+  .leak>*,.leak>h3{grid-row:auto}
+  .leak>h3+p{margin-top:14px}
+  .section>.decisions,.section>.terminal{margin-top:28px}
+}
+@media(max-width:760px){
+  .demo-body{grid-template-columns:minmax(0,1fr)}
+  .demo-body::before{display:none}
+  .demo-result,.demo-report{padding:36px var(--edge) 40px}
+  .demo-result{background:var(--slip);
+    -webkit-mask:radial-gradient(circle at 50% 100%,transparent 6px,#000 6.6px) 0 0/21px 100%;mask:radial-gradient(circle at 50% 100%,transparent 6px,#000 6.6px) 0 0/21px 100%}
+  .leak>.tiles{grid-template-columns:auto minmax(0,1fr);padding-top:26px}
+  .tile,.tile:first-child{grid-column:2;padding:0 var(--edge) 22px 0}
+  .tile-sign{grid-column:1;align-self:start;width:62px;padding:22px 0 0 var(--edge);text-align:left;font-size:46px}
+  .tile.body{grid-column:1/-1;padding:32px var(--edge) 30px 62px;
+    -webkit-mask:radial-gradient(circle at 50% 0,transparent 6px,#000 6.6px) 0 0/21px 100%;mask:radial-gradient(circle at 50% 0,transparent 6px,#000 6.6px) 0 0/21px 100%}
+  .tile-sign:nth-last-child(2),.tile.body{grid-row:3}
+  .tile-sign:nth-last-child(2){z-index:1;padding-top:52px;color:var(--biro)}
+}
+@media(max-width:640px){
+  .s5-desk{display:none}.s5-mob{display:block}
+  .s5-title{display:block;font-size:29px}
+  .s5-title span,.s5-title em{display:block;padding:0}
+  .s5-title em{color:inherit}
+  .s5-steps{grid-template-columns:minmax(0,1fr)}
+  .choices button{flex-basis:104px;padding-left:12px;padding-right:10px}
+  .choices button:has(.default-mark:not([hidden])){flex-basis:100%}
+  .level:nth-child(n){width:auto;padding:16px 20px 18px 24px}
+  .level:nth-child(1){margin-right:24%}.level:nth-child(2){margin-right:16%}.level:nth-child(3){margin-right:8%}
+  .shirt .val{font-size:20px}
+  .shirt .val i{font-size:13px;margin-right:2px}
+  .shirt .sleeve{top:8%;right:0}
+  .suffixes div{grid-template-columns:minmax(0,1fr);padding:5px 0}
+  .json-box,.demo-report pre,.terminal pre{font-size:13px}
+  .json-box,.terminal pre{padding:14px}
+  table.zones{font-size:16px}
+  table.zones :is(th,td){padding-right:8px}
+  table.zones th{font-size:14.5px}
+}
+@media(max-width:360px){table.zones td.mono{white-space:normal}}
 </style>
 <link rel="canonical" href="https://agiofit.org/it/guide/">
 <link rel="alternate" hreflang="en" href="https://agiofit.org/guide/">
@@ -534,11 +501,11 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   <nav class="toc" aria-labelledby="toc-title">
     <p class="toc-title" id="toc-title">In questa pagina</p>
     <div class="toc-links">
-      <a href="#vocabulary"><span class="sn">01</span> Il vocabolario</a>
-      <a href="#try"><span class="sn">02</span> Provalo</a>
-      <a href="#privacy"><span class="sn">03</span> La privacy come design</a>
-      <a href="#terminal"><span class="sn">04</span> Sul tuo computer</a>
-      <a href="#decisions"><span class="sn">05</span> Da difendere</a>
+      <a href="#vocabulary">Il vocabolario</a>
+      <a href="#try">Provalo</a>
+      <a href="#privacy">La privacy come design</a>
+      <a href="#terminal">Sul tuo computer</a>
+      <a href="#decisions">Da difendere in pubblico</a>
     </div>
   </nav>
   </div>
@@ -707,40 +674,23 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
   </script>
   </div>
 
-  <div class="ruler" aria-hidden="true">
-    <div class="ruler-ticks"></div>
-    <div class="ruler-numbers"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>
-  </div>
 </header>
+
+<main>
 
 <!-- ============ 01: THE THREE DOCUMENTS ============ -->
 <section class="section" id="vocabulary">
-  <p class="kicker"><span class="sn">01</span> Il vocabolario</p>
   <h2>Quattro documenti, un contratto</h2>
   <p class="intro">
     Lo standard sta in quattro schemi JSON. Il Fit Profile lo possiedi tu e il Cut Profile lo pubblica chi vende; la Match Request e il Match Report sono le sole cose che viaggiano fra voi, e nessuna delle due porta il tuo profilo. Apri gli esempi dei tre documenti principali per vedere la forma reale dei dati.
     
   </p>
   <figure class="s5-scene">
-    <p class="s5-title">Domande e risposte passano.<br><em>Le tue misure, mai.</em></p>
-    <svg class="s5 s5-desk" viewBox="0 0 1160 600" role="img" aria-labelledby="s5-desc"><defs><marker id="s5-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="s5-ahead" d="M0 0 L10 5 L0 10 Z"/></marker></defs><text class="s5-lane" x="250" y="40">CHI VENDE</text><text class="s5-lane" x="930" y="40">TU</text><line class="s5-seam" x1="556" y1="20" x2="556" y2="580"/><line class="s5-seam" x1="564" y1="26" x2="564" y2="586"/><text class="s5-seamlabel" x="560" y="596">il confine</text><g class="s5-shirt" transform="translate(100 120) scale(.5)"><path class="s5-hanger" d="M300 62 V38 Q300 18 320 18 Q338 18 338 34"/><path class="s5-hanger" d="M196 96 L300 62 L404 96"/><path class="sc-cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/>
-<path class="sc-cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/>
-<path class="sc-cloth" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/>
-<path class="sc-cloth" d="M266 79 Q300 54 334 79 L330 81 Q300 64 270 81 Z"/>
-<path class="sc-cloth" d="M266 79 L281 124 L300 101 L270 81 Z"/>
-<path class="sc-cloth" d="M334 79 L319 124 L300 101 L330 81 Z"/>
-<line class="sc-seam" x1="300" y1="106" x2="300" y2="429"/>
-<rect class="sc-tape" x="168" y="206" width="264" height="22" rx="2"/>
-<line class="sc-tick" x1="172" y1="206" x2="172" y2="218"/><line class="sc-tick" x1="182" y1="206" x2="182" y2="213"/><line class="sc-tick" x1="192" y1="206" x2="192" y2="213"/><line class="sc-tick" x1="202" y1="206" x2="202" y2="213"/><line class="sc-tick" x1="212" y1="206" x2="212" y2="218"/><line class="sc-tick" x1="222" y1="206" x2="222" y2="213"/><line class="sc-tick" x1="232" y1="206" x2="232" y2="213"/><line class="sc-tick" x1="242" y1="206" x2="242" y2="213"/><line class="sc-tick" x1="252" y1="206" x2="252" y2="218"/><line class="sc-tick" x1="262" y1="206" x2="262" y2="213"/><line class="sc-tick" x1="272" y1="206" x2="272" y2="213"/><line class="sc-tick" x1="282" y1="206" x2="282" y2="213"/><line class="sc-tick" x1="292" y1="206" x2="292" y2="218"/><line class="sc-tick" x1="302" y1="206" x2="302" y2="213"/><line class="sc-tick" x1="312" y1="206" x2="312" y2="213"/><line class="sc-tick" x1="322" y1="206" x2="322" y2="213"/><line class="sc-tick" x1="332" y1="206" x2="332" y2="218"/><line class="sc-tick" x1="342" y1="206" x2="342" y2="213"/><line class="sc-tick" x1="352" y1="206" x2="352" y2="213"/><line class="sc-tick" x1="362" y1="206" x2="362" y2="213"/><line class="sc-tick" x1="372" y1="206" x2="372" y2="218"/><line class="sc-tick" x1="382" y1="206" x2="382" y2="213"/><line class="sc-tick" x1="392" y1="206" x2="392" y2="213"/><line class="sc-tick" x1="402" y1="206" x2="402" y2="213"/><line class="sc-tick" x1="412" y1="206" x2="412" y2="218"/><line class="sc-tick" x1="422" y1="206" x2="422" y2="213"/></g><path class="s5-ring" stroke-width="26" d="M930.0 142.0 A148 148 0 1 1 795.9 227.5"/><clipPath id="s5-clip-d"><circle cx="930" cy="290" r="134"/></clipPath><g clip-path="url(#s5-clip-d)"><g transform="translate(817.5 144.5) scale(.75)"><path class="s5-fig" d="M162 94 C162.3 97.3 160.3 109.2 164 114 C167.7 118.8 177.7 120.5 184 123 C190.3 125.5 197.7 126.5 202 129 C206.3 131.5 208.5 134.5 210 138 C211.5 141.5 212.5 143.7 211 150 C209.5 156.3 202.7 168.7 201 176 C199.3 183.3 201.5 186.7 201 194 C200.5 201.3 199 210.2 198 220 C197 229.8 195.2 244.2 195 253 C194.8 261.8 196.3 266.8 197 273 C197.7 279.2 198.2 281.5 199 290 C199.8 298.5 201.7 315.3 202 324 C202.3 332.7 201.5 335.3 201 342 C200.5 348.7 200.3 351.3 199 364 C197.7 376.7 195 399.3 193 418 C191 436.7 188.2 460.2 187 476 C185.8 491.8 187.3 499.3 186 513 C184.7 526.7 181.3 545.5 179 558 C176.7 570.5 172.5 581 172 588 C171.5 595 175.2 596.7 176 600 C176.8 603.3 176.8 606.7 177 608 L156 608 C156.2 604.7 156.5 598 157 588 C157.5 578 158.5 560.5 159 548 C159.5 535.5 160 525 160 513 C160 501 159.5 490.2 159 476 C158.5 461.8 158 446.7 157 428 C156 409.3 154.2 377.3 153 364 C151.8 350.7 150.5 350.7 150 348 C149.5 350.7 148.2 350.7 147 364 C145.8 377.3 144 409.3 143 428 C142 446.7 141.5 461.8 141 476 C140.5 490.2 140 501 140 513 C140 525 140.5 535.5 141 548 C141.5 560.5 142.5 578 143 588 C143.5 598 143.8 604.7 144 608 L123 608 C123.2 606.7 123.2 603.3 124 600 C124.8 596.7 128.5 595 128 588 C127.5 581 123.3 570.5 121 558 C118.7 545.5 115.3 526.7 114 513 C112.7 499.3 114.2 491.8 113 476 C111.8 460.2 109 436.7 107 418 C105 399.3 102.3 376.7 101 364 C99.7 351.3 99.5 348.7 99 342 C98.5 335.3 97.7 332.7 98 324 C98.3 315.3 100.2 298.5 101 290 C101.8 281.5 102.3 279.2 103 273 C103.7 266.8 105.2 261.8 105 253 C104.8 244.2 103 229.8 102 220 C101 210.2 99.5 201.3 99 194 C98.5 186.7 100.7 183.3 99 176 C97.3 168.7 90.5 156.3 89 150 C87.5 143.7 88.5 141.5 90 138 C91.5 134.5 93.7 131.5 98 129 C102.3 126.5 109.7 125.5 116 123 C122.3 120.5 132.3 118.8 136 114 C139.7 109.2 137.7 97.3 138 94 Z"/><path class="s5-figfill" d="M210 138 C211.7 141.3 216.8 148 220 158 C223.2 168 226.3 184.3 229 198 C231.7 211.7 233.5 225 236 240 C238.5 255 241.7 273 244 288 C246.3 303 248.2 318.3 250 330 C251.8 341.7 254.3 349.7 255 358 C255.7 366.3 255.2 374.3 254 380 C252.8 385.7 249 390 248 392 L241 390 C240.3 387.2 238.2 383 237 373 C235.8 363 235.5 344.2 234 330 C232.5 315.8 230.2 303 228 288 C225.8 273 223.8 254.2 221 240 C218.2 225.8 214.3 213.3 211 203 C207.7 192.7 202.7 182.2 201 178 L196 158 L204 136 Z"/><path class="s5-figline" d="M210 138 C211.7 141.3 216.8 148 220 158 C223.2 168 226.3 184.3 229 198 C231.7 211.7 233.5 225 236 240 C238.5 255 241.7 273 244 288 C246.3 303 248.2 318.3 250 330 C251.8 341.7 254.3 349.7 255 358 C255.7 366.3 255.2 374.3 254 380 C252.8 385.7 249 390 248 392 L241 390 C240.3 387.2 238.2 383 237 373 C235.8 363 235.5 344.2 234 330 C232.5 315.8 230.2 303 228 288 C225.8 273 223.8 254.2 221 240 C218.2 225.8 214.3 213.3 211 203 C207.7 192.7 202.7 182.2 201 178"/><path class="s5-figfill" d="M90 138 C88.3 141.3 83.2 148 80 158 C76.8 168 73.7 184.3 71 198 C68.3 211.7 66.5 225 64 240 C61.5 255 58.3 273 56 288 C53.7 303 51.8 318.3 50 330 C48.2 341.7 45.7 349.7 45 358 C44.3 366.3 44.8 374.3 46 380 C47.2 385.7 51 390 52 392 L59 390 C59.7 387.2 61.8 383 63 373 C64.2 363 64.5 344.2 66 330 C67.5 315.8 69.8 303 72 288 C74.2 273 76.2 254.2 79 240 C81.8 225.8 85.7 213.3 89 203 C92.3 192.7 97.3 182.2 99 178 L104 158 L96 136 Z"/><path class="s5-figline" d="M90 138 C88.3 141.3 83.2 148 80 158 C76.8 168 73.7 184.3 71 198 C68.3 211.7 66.5 225 64 240 C61.5 255 58.3 273 56 288 C53.7 303 51.8 318.3 50 330 C48.2 341.7 45.7 349.7 45 358 C44.3 366.3 44.8 374.3 46 380 C47.2 385.7 51 390 52 392 L59 390 C59.7 387.2 61.8 383 63 373 C64.2 363 64.5 344.2 66 330 C67.5 315.8 69.8 303 72 288 C74.2 273 76.2 254.2 79 240 C81.8 225.8 85.7 213.3 89 203 C92.3 192.7 97.3 182.2 99 178"/><ellipse class="s5-fig" cx="150" cy="70" rx="24" ry="31"/><path class="s5-tapeback" d="M95 194 A55 7 0 0 1 205 194"/><path class="s5-tapefront" d="M95 194 A55 7 0 0 0 205 194"/><g class="s5-overlay"><g transform="translate(0.0 73.0) scale(.5)"><path class="s5-ghost" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/><path class="s5-ghost" d="M266 79 Q300 54 334 79"/></g><g class="s5-zone s5-z0" transform="translate(104 134)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z1" transform="translate(196 134)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z2" transform="translate(150 200)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z3" transform="translate(150 253)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g></g></g></g><text class="s5-here" x="960" y="478">il confronto si fa qui</text><path class="s5-trail s5-trail-cut" d="M372 196 Q470 110 588 92" marker-end="url(#s5-ah)"/><g class="s5-msg s5-cut" transform="translate(596 62)"><g class="s5-move"><path class="s5-paper" d="M18 0 H256 Q262 0 262 6 V54 Q262 60 256 60 H18 L0 44 V16 Z"/><circle class="s5-hole" cx="14" cy="30.0" r="4"/><text class="s5-head" x="30" y="27.0">Come è tagliato il capo</text><text class="s5-small" x="30" y="46.0">Cut Profile · pubblico</text></g></g><g class="s5-msg s5-req" transform="translate(588 498)"><g class="s5-move"><path class="s5-paper" d="M16 0 H266 Q282 0 282 16 V46 Q282 62 266 62 H38 L4 76 L20 61 Q0 62 0 46 V16 Q0 0 16 0 Z"/><text class="s5-head" x="20" y="28.0">«Che taglia per questa camicia?»</text><text class="s5-small" x="20" y="47.0">Match Request · niente su di te</text></g></g><g class="s5-msg s5-rep" transform="translate(222 440)"><g class="s5-move"><path class="s5-paper" d="M16 0 H274 Q290 0 290 16 V46 Q290 62 270 61 L286 76 L252 62 H16 Q0 62 0 46 V16 Q0 0 16 0 Z"/><text class="s5-head" x="20" y="28.0">«Taglia 41, e quanto è sicura»</text><text class="s5-small" x="20" y="47.0">Match Report · nessuna misura</text></g></g><g class="s5-stop"><path class="s5-stopline" d="M886 290 L584 290"/><g class="s5-x" transform="translate(560 290)"><circle r="17"/><path d="M-6 -6 L6 6 M6 -6 L-6 6"/></g></g><text class="s5-mhead" x="678" y="276" text-anchor="middle">Le tue misure</text><text class="s5-msmall" x="678" y="316" text-anchor="middle">Fit Profile · mai</text></svg>
-    <svg class="s5 s5-mob" viewBox="0 0 360 860" role="img" aria-labelledby="s5-desc"><defs><marker id="s5-ahm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="s5-ahead" d="M0 0 L10 5 L0 10 Z"/></marker></defs><text class="s5-lane s5-start" x="20" y="28">CHI VENDE</text><g class="s5-shirt" transform="translate(66 34) scale(.38)"><path class="s5-hanger" d="M300 62 V38 Q300 18 320 18 Q338 18 338 34"/><path class="s5-hanger" d="M196 96 L300 62 L404 96"/><path class="sc-cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/>
-<path class="sc-cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/>
-<path class="sc-cloth" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/>
-<path class="sc-cloth" d="M266 79 Q300 54 334 79 L330 81 Q300 64 270 81 Z"/>
-<path class="sc-cloth" d="M266 79 L281 124 L300 101 L270 81 Z"/>
-<path class="sc-cloth" d="M334 79 L319 124 L300 101 L330 81 Z"/>
-<line class="sc-seam" x1="300" y1="106" x2="300" y2="429"/>
-<rect class="sc-tape" x="168" y="206" width="264" height="22" rx="2"/>
-<line class="sc-tick" x1="172" y1="206" x2="172" y2="218"/><line class="sc-tick" x1="182" y1="206" x2="182" y2="213"/><line class="sc-tick" x1="192" y1="206" x2="192" y2="213"/><line class="sc-tick" x1="202" y1="206" x2="202" y2="213"/><line class="sc-tick" x1="212" y1="206" x2="212" y2="218"/><line class="sc-tick" x1="222" y1="206" x2="222" y2="213"/><line class="sc-tick" x1="232" y1="206" x2="232" y2="213"/><line class="sc-tick" x1="242" y1="206" x2="242" y2="213"/><line class="sc-tick" x1="252" y1="206" x2="252" y2="218"/><line class="sc-tick" x1="262" y1="206" x2="262" y2="213"/><line class="sc-tick" x1="272" y1="206" x2="272" y2="213"/><line class="sc-tick" x1="282" y1="206" x2="282" y2="213"/><line class="sc-tick" x1="292" y1="206" x2="292" y2="218"/><line class="sc-tick" x1="302" y1="206" x2="302" y2="213"/><line class="sc-tick" x1="312" y1="206" x2="312" y2="213"/><line class="sc-tick" x1="322" y1="206" x2="322" y2="213"/><line class="sc-tick" x1="332" y1="206" x2="332" y2="218"/><line class="sc-tick" x1="342" y1="206" x2="342" y2="213"/><line class="sc-tick" x1="352" y1="206" x2="352" y2="213"/><line class="sc-tick" x1="362" y1="206" x2="362" y2="213"/><line class="sc-tick" x1="372" y1="206" x2="372" y2="218"/><line class="sc-tick" x1="382" y1="206" x2="382" y2="213"/><line class="sc-tick" x1="392" y1="206" x2="392" y2="213"/><line class="sc-tick" x1="402" y1="206" x2="402" y2="213"/><line class="sc-tick" x1="412" y1="206" x2="412" y2="218"/><line class="sc-tick" x1="422" y1="206" x2="422" y2="213"/></g><g class="s5-msg s5-rep" transform="translate(30 222)"><g class="s5-move"><path class="s5-paper" d="M16 0 H284 Q300 0 300 16 V44 Q300 60 284 60 H160.0 L150.0 74 L140.0 60 H16 Q0 60 0 44 V16 Q0 0 16 0 Z"/><text class="s5-head" x="20" y="27.0">«Taglia 41, e quanto è sicura»</text><text class="s5-small" x="20" y="46.0">Match Report · nessuna misura</text></g></g><line class="s5-seam" x1="6" y1="326" x2="348" y2="326"/><line class="s5-seam" x1="12" y1="334" x2="354" y2="334"/><text class="s5-seamlabel s5-start" x="16" y="318">il confine</text><text class="s5-lane s5-end" x="290" y="362">TU</text><g class="s5-msg s5-cut" transform="translate(30 374)"><g class="s5-move"><path class="s5-paper" d="M18 0 H284 Q290 0 290 6 V52 Q290 58 284 58 H18 L0 42 V16 Z"/><circle class="s5-hole" cx="14" cy="29.0" r="4"/><text class="s5-head" x="30" y="26.0">Come è tagliato il capo</text><text class="s5-small" x="30" y="45.0">Cut Profile · pubblico</text></g></g><g class="s5-msg s5-req" transform="translate(30 446)"><g class="s5-move"><path class="s5-paper" d="M16 0 H284 Q300 0 300 16 V44 Q300 60 284 60 H38 L4 74 L20 59 Q0 60 0 44 V16 Q0 0 16 0 Z"/><text class="s5-head" x="20" y="27.0">«Che taglia per questa camicia?»</text><text class="s5-small" x="20" y="46.0">Match Request · niente su di te</text></g></g><path class="s5-ring" stroke-width="22" d="M180.0 562.0 A118 118 0 1 1 73.1 630.1"/><clipPath id="s5-clip-m"><circle cx="180" cy="680" r="106"/></clipPath><g clip-path="url(#s5-clip-m)"><g transform="translate(90 563.6) scale(.6)"><path class="s5-fig" d="M162 94 C162.3 97.3 160.3 109.2 164 114 C167.7 118.8 177.7 120.5 184 123 C190.3 125.5 197.7 126.5 202 129 C206.3 131.5 208.5 134.5 210 138 C211.5 141.5 212.5 143.7 211 150 C209.5 156.3 202.7 168.7 201 176 C199.3 183.3 201.5 186.7 201 194 C200.5 201.3 199 210.2 198 220 C197 229.8 195.2 244.2 195 253 C194.8 261.8 196.3 266.8 197 273 C197.7 279.2 198.2 281.5 199 290 C199.8 298.5 201.7 315.3 202 324 C202.3 332.7 201.5 335.3 201 342 C200.5 348.7 200.3 351.3 199 364 C197.7 376.7 195 399.3 193 418 C191 436.7 188.2 460.2 187 476 C185.8 491.8 187.3 499.3 186 513 C184.7 526.7 181.3 545.5 179 558 C176.7 570.5 172.5 581 172 588 C171.5 595 175.2 596.7 176 600 C176.8 603.3 176.8 606.7 177 608 L156 608 C156.2 604.7 156.5 598 157 588 C157.5 578 158.5 560.5 159 548 C159.5 535.5 160 525 160 513 C160 501 159.5 490.2 159 476 C158.5 461.8 158 446.7 157 428 C156 409.3 154.2 377.3 153 364 C151.8 350.7 150.5 350.7 150 348 C149.5 350.7 148.2 350.7 147 364 C145.8 377.3 144 409.3 143 428 C142 446.7 141.5 461.8 141 476 C140.5 490.2 140 501 140 513 C140 525 140.5 535.5 141 548 C141.5 560.5 142.5 578 143 588 C143.5 598 143.8 604.7 144 608 L123 608 C123.2 606.7 123.2 603.3 124 600 C124.8 596.7 128.5 595 128 588 C127.5 581 123.3 570.5 121 558 C118.7 545.5 115.3 526.7 114 513 C112.7 499.3 114.2 491.8 113 476 C111.8 460.2 109 436.7 107 418 C105 399.3 102.3 376.7 101 364 C99.7 351.3 99.5 348.7 99 342 C98.5 335.3 97.7 332.7 98 324 C98.3 315.3 100.2 298.5 101 290 C101.8 281.5 102.3 279.2 103 273 C103.7 266.8 105.2 261.8 105 253 C104.8 244.2 103 229.8 102 220 C101 210.2 99.5 201.3 99 194 C98.5 186.7 100.7 183.3 99 176 C97.3 168.7 90.5 156.3 89 150 C87.5 143.7 88.5 141.5 90 138 C91.5 134.5 93.7 131.5 98 129 C102.3 126.5 109.7 125.5 116 123 C122.3 120.5 132.3 118.8 136 114 C139.7 109.2 137.7 97.3 138 94 Z"/><path class="s5-figfill" d="M210 138 C211.7 141.3 216.8 148 220 158 C223.2 168 226.3 184.3 229 198 C231.7 211.7 233.5 225 236 240 C238.5 255 241.7 273 244 288 C246.3 303 248.2 318.3 250 330 C251.8 341.7 254.3 349.7 255 358 C255.7 366.3 255.2 374.3 254 380 C252.8 385.7 249 390 248 392 L241 390 C240.3 387.2 238.2 383 237 373 C235.8 363 235.5 344.2 234 330 C232.5 315.8 230.2 303 228 288 C225.8 273 223.8 254.2 221 240 C218.2 225.8 214.3 213.3 211 203 C207.7 192.7 202.7 182.2 201 178 L196 158 L204 136 Z"/><path class="s5-figline" d="M210 138 C211.7 141.3 216.8 148 220 158 C223.2 168 226.3 184.3 229 198 C231.7 211.7 233.5 225 236 240 C238.5 255 241.7 273 244 288 C246.3 303 248.2 318.3 250 330 C251.8 341.7 254.3 349.7 255 358 C255.7 366.3 255.2 374.3 254 380 C252.8 385.7 249 390 248 392 L241 390 C240.3 387.2 238.2 383 237 373 C235.8 363 235.5 344.2 234 330 C232.5 315.8 230.2 303 228 288 C225.8 273 223.8 254.2 221 240 C218.2 225.8 214.3 213.3 211 203 C207.7 192.7 202.7 182.2 201 178"/><path class="s5-figfill" d="M90 138 C88.3 141.3 83.2 148 80 158 C76.8 168 73.7 184.3 71 198 C68.3 211.7 66.5 225 64 240 C61.5 255 58.3 273 56 288 C53.7 303 51.8 318.3 50 330 C48.2 341.7 45.7 349.7 45 358 C44.3 366.3 44.8 374.3 46 380 C47.2 385.7 51 390 52 392 L59 390 C59.7 387.2 61.8 383 63 373 C64.2 363 64.5 344.2 66 330 C67.5 315.8 69.8 303 72 288 C74.2 273 76.2 254.2 79 240 C81.8 225.8 85.7 213.3 89 203 C92.3 192.7 97.3 182.2 99 178 L104 158 L96 136 Z"/><path class="s5-figline" d="M90 138 C88.3 141.3 83.2 148 80 158 C76.8 168 73.7 184.3 71 198 C68.3 211.7 66.5 225 64 240 C61.5 255 58.3 273 56 288 C53.7 303 51.8 318.3 50 330 C48.2 341.7 45.7 349.7 45 358 C44.3 366.3 44.8 374.3 46 380 C47.2 385.7 51 390 52 392 L59 390 C59.7 387.2 61.8 383 63 373 C64.2 363 64.5 344.2 66 330 C67.5 315.8 69.8 303 72 288 C74.2 273 76.2 254.2 79 240 C81.8 225.8 85.7 213.3 89 203 C92.3 192.7 97.3 182.2 99 178"/><ellipse class="s5-fig" cx="150" cy="70" rx="24" ry="31"/><path class="s5-tapeback" d="M95 194 A55 7 0 0 1 205 194"/><path class="s5-tapefront" d="M95 194 A55 7 0 0 0 205 194"/><g class="s5-overlay"><g transform="translate(0.0 73.0) scale(.5)"><path class="s5-ghost" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/><path class="s5-ghost" d="M266 79 Q300 54 334 79"/></g><g class="s5-zone s5-z0" transform="translate(104 134)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z1" transform="translate(196 134)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z2" transform="translate(150 200)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z3" transform="translate(150 253)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g></g></g></g><g class="s5-stop"><path class="s5-stopline" d="M215 680 L340 680 L340 352"/><g class="s5-x" transform="translate(340 330)"><circle r="17"/><path d="M-6 -6 L6 6 M6 -6 L-6 6"/></g></g><text class="s5-mhead s5-end" x="316" y="320">Le tue misure: mai</text><text class="s5-here" x="180" y="826">il confronto si fa qui,</text><text class="s5-here" x="180" y="846">dove vive il tuo profilo</text></svg>
+    <div class="s5-stage">
+    <p class="s5-title"><span>Domande e risposte passano.</span> <em>Le tue misure, mai.</em></p>
+    <svg class="s5 s5-desk" viewBox="0 0 1160 600" role="img" aria-labelledby="s5-desc"><defs><marker id="s5-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="s5-ahead" d="M0 0 L10 5 L0 10 Z"/></marker></defs><path class="s5-pink" d="M3200 -420 H560 V-415.5 A6 6 0 0 1 560 -403.5 V-394.5 A6 6 0 0 1 560 -382.5 V-373.5 A6 6 0 0 1 560 -361.5 V-352.5 A6 6 0 0 1 560 -340.5 V-331.5 A6 6 0 0 1 560 -319.5 V-310.5 A6 6 0 0 1 560 -298.5 V-289.5 A6 6 0 0 1 560 -277.5 V-268.5 A6 6 0 0 1 560 -256.5 V-247.5 A6 6 0 0 1 560 -235.5 V-226.5 A6 6 0 0 1 560 -214.5 V-205.5 A6 6 0 0 1 560 -193.5 V-184.5 A6 6 0 0 1 560 -172.5 V-163.5 A6 6 0 0 1 560 -151.5 V-142.5 A6 6 0 0 1 560 -130.5 V-121.5 A6 6 0 0 1 560 -109.5 V-100.5 A6 6 0 0 1 560 -88.5 V-79.5 A6 6 0 0 1 560 -67.5 V-58.5 A6 6 0 0 1 560 -46.5 V-37.5 A6 6 0 0 1 560 -25.5 V-16.5 A6 6 0 0 1 560 -4.5 V4.5 A6 6 0 0 1 560 16.5 V25.5 A6 6 0 0 1 560 37.5 V46.5 A6 6 0 0 1 560 58.5 V67.5 A6 6 0 0 1 560 79.5 V88.5 A6 6 0 0 1 560 100.5 V109.5 A6 6 0 0 1 560 121.5 V130.5 A6 6 0 0 1 560 142.5 V151.5 A6 6 0 0 1 560 163.5 V172.5 A6 6 0 0 1 560 184.5 V193.5 A6 6 0 0 1 560 205.5 V214.5 A6 6 0 0 1 560 226.5 V235.5 A6 6 0 0 1 560 247.5 V256.5 A6 6 0 0 1 560 268.5 V277.5 A6 6 0 0 1 560 289.5 V298.5 A6 6 0 0 1 560 310.5 V319.5 A6 6 0 0 1 560 331.5 V340.5 A6 6 0 0 1 560 352.5 V361.5 A6 6 0 0 1 560 373.5 V382.5 A6 6 0 0 1 560 394.5 V403.5 A6 6 0 0 1 560 415.5 V424.5 A6 6 0 0 1 560 436.5 V445.5 A6 6 0 0 1 560 457.5 V466.5 A6 6 0 0 1 560 478.5 V487.5 A6 6 0 0 1 560 499.5 V508.5 A6 6 0 0 1 560 520.5 V529.5 A6 6 0 0 1 560 541.5 V550.5 A6 6 0 0 1 560 562.5 V571.5 A6 6 0 0 1 560 583.5 V592.5 A6 6 0 0 1 560 604.5 V613.5 A6 6 0 0 1 560 625.5 V634.5 A6 6 0 0 1 560 646.5 V655.5 A6 6 0 0 1 560 667.5 V676.5 A6 6 0 0 1 560 688.5 V697.5 A6 6 0 0 1 560 709.5 V718.5 A6 6 0 0 1 560 730.5 V739.5 A6 6 0 0 1 560 751.5 V760.5 A6 6 0 0 1 560 772.5 V781.5 A6 6 0 0 1 560 793.5 V802.5 A6 6 0 0 1 560 814.5 V823.5 A6 6 0 0 1 560 835.5 V844.5 A6 6 0 0 1 560 856.5 V865.5 A6 6 0 0 1 560 877.5 V886.5 A6 6 0 0 1 560 898.5 V907.5 A6 6 0 0 1 560 919.5 V928.5 A6 6 0 0 1 560 940.5 V949.5 A6 6 0 0 1 560 961.5 V970.5 A6 6 0 0 1 560 982.5 V991.5 A6 6 0 0 1 560 1003.5 V1012.5 A6 6 0 0 1 560 1024.5 V1033.5 A6 6 0 0 1 560 1045.5 V1050 H3200 Z"/><text class="s5-lane" x="250" y="40">Chi vende</text><text class="s5-lane" x="930" y="40">Tu</text><text class="s5-seamlabel s5-start" x="580" y="592">il confine</text><g class="s5-shirt"><image href="/assets/home/shirt-half.webp" x="44" y="84" width="412" height="323"/><path class="s5-line" d="M150.8 218.6 H349.2 M147.4 222 L154.2 215.2 M345.8 222 L352.6 215.2"/></g><path class="s5-ring" stroke-width="26" d="M930.0 142.0 A148 148 0 1 1 795.9 227.5"/><clipPath id="s5-clip-d"><circle cx="930" cy="290" r="134"/></clipPath><g clip-path="url(#s5-clip-d)"><g transform="translate(817.5 144.5) scale(.75)"><path class="s5-fig" d="M162 94 C162.3 97.3 160.3 109.2 164 114 C167.7 118.8 177.7 120.5 184 123 C190.3 125.5 197.7 126.5 202 129 C206.3 131.5 208.5 134.5 210 138 C211.5 141.5 212.5 143.7 211 150 C209.5 156.3 202.7 168.7 201 176 C199.3 183.3 201.5 186.7 201 194 C200.5 201.3 199 210.2 198 220 C197 229.8 195.2 244.2 195 253 C194.8 261.8 196.3 266.8 197 273 C197.7 279.2 198.2 281.5 199 290 C199.8 298.5 201.7 315.3 202 324 C202.3 332.7 201.5 335.3 201 342 C200.5 348.7 200.3 351.3 199 364 C197.7 376.7 195 399.3 193 418 C191 436.7 188.2 460.2 187 476 C185.8 491.8 187.3 499.3 186 513 C184.7 526.7 181.3 545.5 179 558 C176.7 570.5 172.5 581 172 588 C171.5 595 175.2 596.7 176 600 C176.8 603.3 176.8 606.7 177 608 L156 608 C156.2 604.7 156.5 598 157 588 C157.5 578 158.5 560.5 159 548 C159.5 535.5 160 525 160 513 C160 501 159.5 490.2 159 476 C158.5 461.8 158 446.7 157 428 C156 409.3 154.2 377.3 153 364 C151.8 350.7 150.5 350.7 150 348 C149.5 350.7 148.2 350.7 147 364 C145.8 377.3 144 409.3 143 428 C142 446.7 141.5 461.8 141 476 C140.5 490.2 140 501 140 513 C140 525 140.5 535.5 141 548 C141.5 560.5 142.5 578 143 588 C143.5 598 143.8 604.7 144 608 L123 608 C123.2 606.7 123.2 603.3 124 600 C124.8 596.7 128.5 595 128 588 C127.5 581 123.3 570.5 121 558 C118.7 545.5 115.3 526.7 114 513 C112.7 499.3 114.2 491.8 113 476 C111.8 460.2 109 436.7 107 418 C105 399.3 102.3 376.7 101 364 C99.7 351.3 99.5 348.7 99 342 C98.5 335.3 97.7 332.7 98 324 C98.3 315.3 100.2 298.5 101 290 C101.8 281.5 102.3 279.2 103 273 C103.7 266.8 105.2 261.8 105 253 C104.8 244.2 103 229.8 102 220 C101 210.2 99.5 201.3 99 194 C98.5 186.7 100.7 183.3 99 176 C97.3 168.7 90.5 156.3 89 150 C87.5 143.7 88.5 141.5 90 138 C91.5 134.5 93.7 131.5 98 129 C102.3 126.5 109.7 125.5 116 123 C122.3 120.5 132.3 118.8 136 114 C139.7 109.2 137.7 97.3 138 94 Z"/><path class="s5-figfill" d="M210 138 C211.7 141.3 216.8 148 220 158 C223.2 168 226.3 184.3 229 198 C231.7 211.7 233.5 225 236 240 C238.5 255 241.7 273 244 288 C246.3 303 248.2 318.3 250 330 C251.8 341.7 254.3 349.7 255 358 C255.7 366.3 255.2 374.3 254 380 C252.8 385.7 249 390 248 392 L241 390 C240.3 387.2 238.2 383 237 373 C235.8 363 235.5 344.2 234 330 C232.5 315.8 230.2 303 228 288 C225.8 273 223.8 254.2 221 240 C218.2 225.8 214.3 213.3 211 203 C207.7 192.7 202.7 182.2 201 178 L196 158 L204 136 Z"/><path class="s5-figline" d="M210 138 C211.7 141.3 216.8 148 220 158 C223.2 168 226.3 184.3 229 198 C231.7 211.7 233.5 225 236 240 C238.5 255 241.7 273 244 288 C246.3 303 248.2 318.3 250 330 C251.8 341.7 254.3 349.7 255 358 C255.7 366.3 255.2 374.3 254 380 C252.8 385.7 249 390 248 392 L241 390 C240.3 387.2 238.2 383 237 373 C235.8 363 235.5 344.2 234 330 C232.5 315.8 230.2 303 228 288 C225.8 273 223.8 254.2 221 240 C218.2 225.8 214.3 213.3 211 203 C207.7 192.7 202.7 182.2 201 178"/><path class="s5-figfill" d="M90 138 C88.3 141.3 83.2 148 80 158 C76.8 168 73.7 184.3 71 198 C68.3 211.7 66.5 225 64 240 C61.5 255 58.3 273 56 288 C53.7 303 51.8 318.3 50 330 C48.2 341.7 45.7 349.7 45 358 C44.3 366.3 44.8 374.3 46 380 C47.2 385.7 51 390 52 392 L59 390 C59.7 387.2 61.8 383 63 373 C64.2 363 64.5 344.2 66 330 C67.5 315.8 69.8 303 72 288 C74.2 273 76.2 254.2 79 240 C81.8 225.8 85.7 213.3 89 203 C92.3 192.7 97.3 182.2 99 178 L104 158 L96 136 Z"/><path class="s5-figline" d="M90 138 C88.3 141.3 83.2 148 80 158 C76.8 168 73.7 184.3 71 198 C68.3 211.7 66.5 225 64 240 C61.5 255 58.3 273 56 288 C53.7 303 51.8 318.3 50 330 C48.2 341.7 45.7 349.7 45 358 C44.3 366.3 44.8 374.3 46 380 C47.2 385.7 51 390 52 392 L59 390 C59.7 387.2 61.8 383 63 373 C64.2 363 64.5 344.2 66 330 C67.5 315.8 69.8 303 72 288 C74.2 273 76.2 254.2 79 240 C81.8 225.8 85.7 213.3 89 203 C92.3 192.7 97.3 182.2 99 178"/><ellipse class="s5-fig" cx="150" cy="70" rx="24" ry="31"/><path class="s5-tapeback" d="M95 194 A55 7 0 0 1 205 194"/><path class="s5-tapefront" d="M95 194 A55 7 0 0 0 205 194"/><g class="s5-overlay"><g transform="translate(0.0 73.0) scale(.5)"><path class="s5-ghost" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/><path class="s5-ghost" d="M266 79 Q300 54 334 79"/></g><g class="s5-zone s5-z0" transform="translate(104 134)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z1" transform="translate(196 134)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z2" transform="translate(150 200)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z3" transform="translate(150 253)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g></g></g></g><text class="s5-here" x="960" y="478">il confronto si fa qui</text><path class="s5-trail s5-trail-cut" d="M372 196 Q470 110 588 92" marker-end="url(#s5-ah)"/><g class="s5-msg s5-cut" transform="translate(596 62)"><g class="s5-move"><path class="s5-paper" d="M18 0 H256 Q262 0 262 6 V54 Q262 60 256 60 H18 L0 44 V16 Z"/><circle class="s5-hole" cx="14" cy="30.0" r="4"/><text class="s5-head" x="30" y="27.0">Come è tagliato il capo</text><text class="s5-small" x="30" y="46.0">Cut Profile · pubblico</text></g></g><g class="s5-msg s5-req" transform="translate(588 498)"><g class="s5-move"><path class="s5-paper" d="M16 0 H266 Q282 0 282 16 V46 Q282 62 266 62 H38 L4 76 L20 61 Q0 62 0 46 V16 Q0 0 16 0 Z"/><text class="s5-head" x="20" y="28.0">«Che taglia per questa camicia?»</text><text class="s5-small" x="20" y="47.0">Match Request · niente su di te</text></g></g><g class="s5-msg s5-rep" transform="translate(222 440)"><g class="s5-move"><path class="s5-paper" d="M16 0 H274 Q290 0 290 16 V46 Q290 62 270 61 L286 76 L252 62 H16 Q0 62 0 46 V16 Q0 0 16 0 Z"/><text class="s5-head" x="20" y="28.0">«Taglia 41, e quanto è sicura»</text><text class="s5-small" x="20" y="47.0">Match Report · nessuna misura</text></g></g><g class="s5-stop"><path class="s5-stopline" d="M886 290 L584 290"/><g class="s5-x" transform="translate(560 290)"><circle r="17"/><path d="M-6 -6 L6 6 M6 -6 L-6 6"/></g></g><text class="s5-mhead" x="678" y="276" text-anchor="middle">Le tue misure</text><text class="s5-msmall" x="678" y="316" text-anchor="middle">Fit Profile · mai</text></svg>
+    <svg class="s5 s5-mob" viewBox="0 0 360 860" role="img" aria-labelledby="s5-desc"><defs><marker id="s5-ahm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="s5-ahead" d="M0 0 L10 5 L0 10 Z"/></marker></defs><path class="s5-pink" d="M-26 2200 V330 H-21.5 A6 6 0 0 0 -9.5 330 H-0.5 A6 6 0 0 0 11.5 330 H20.5 A6 6 0 0 0 32.5 330 H41.5 A6 6 0 0 0 53.5 330 H62.5 A6 6 0 0 0 74.5 330 H83.5 A6 6 0 0 0 95.5 330 H104.5 A6 6 0 0 0 116.5 330 H125.5 A6 6 0 0 0 137.5 330 H146.5 A6 6 0 0 0 158.5 330 H167.5 A6 6 0 0 0 179.5 330 H188.5 A6 6 0 0 0 200.5 330 H209.5 A6 6 0 0 0 221.5 330 H230.5 A6 6 0 0 0 242.5 330 H251.5 A6 6 0 0 0 263.5 330 H272.5 A6 6 0 0 0 284.5 330 H293.5 A6 6 0 0 0 305.5 330 H314.5 A6 6 0 0 0 326.5 330 H335.5 A6 6 0 0 0 347.5 330 H356.5 A6 6 0 0 0 368.5 330 H377.5 A6 6 0 0 0 389.5 330 H398.5 A6 6 0 0 0 410.5 330 H415 V2200 Z"/><text class="s5-lane s5-start" x="20" y="28">Chi vende</text><g class="s5-shirt"><image href="/assets/home/shirt-half.webp" x="66" y="38" width="228" height="178.8"/><path class="s5-line" d="M125.1 112.5 H234.9 M122.5 115.1 L127.7 109.9 M232.3 115.1 L237.5 109.9"/></g><g class="s5-msg s5-rep" transform="translate(30 222)"><g class="s5-move"><path class="s5-paper" d="M16 0 H284 Q300 0 300 16 V44 Q300 60 284 60 H160.0 L150.0 74 L140.0 60 H16 Q0 60 0 44 V16 Q0 0 16 0 Z"/><text class="s5-head" x="20" y="27.0">«Taglia 41, e quanto è sicura»</text><text class="s5-small" x="20" y="46.0">Match Report · nessuna misura</text></g></g><text class="s5-seamlabel s5-start" x="16" y="318">il confine</text><text class="s5-lane s5-end" x="290" y="362">Tu</text><g class="s5-msg s5-cut" transform="translate(30 374)"><g class="s5-move"><path class="s5-paper" d="M18 0 H284 Q290 0 290 6 V52 Q290 58 284 58 H18 L0 42 V16 Z"/><circle class="s5-hole" cx="14" cy="29.0" r="4"/><text class="s5-head" x="30" y="26.0">Come è tagliato il capo</text><text class="s5-small" x="30" y="45.0">Cut Profile · pubblico</text></g></g><g class="s5-msg s5-req" transform="translate(30 446)"><g class="s5-move"><path class="s5-paper" d="M16 0 H284 Q300 0 300 16 V44 Q300 60 284 60 H38 L4 74 L20 59 Q0 60 0 44 V16 Q0 0 16 0 Z"/><text class="s5-head" x="20" y="27.0">«Che taglia per questa camicia?»</text><text class="s5-small" x="20" y="46.0">Match Request · niente su di te</text></g></g><path class="s5-ring" stroke-width="22" d="M180.0 562.0 A118 118 0 1 1 73.1 630.1"/><clipPath id="s5-clip-m"><circle cx="180" cy="680" r="106"/></clipPath><g clip-path="url(#s5-clip-m)"><g transform="translate(90 563.6) scale(.6)"><path class="s5-fig" d="M162 94 C162.3 97.3 160.3 109.2 164 114 C167.7 118.8 177.7 120.5 184 123 C190.3 125.5 197.7 126.5 202 129 C206.3 131.5 208.5 134.5 210 138 C211.5 141.5 212.5 143.7 211 150 C209.5 156.3 202.7 168.7 201 176 C199.3 183.3 201.5 186.7 201 194 C200.5 201.3 199 210.2 198 220 C197 229.8 195.2 244.2 195 253 C194.8 261.8 196.3 266.8 197 273 C197.7 279.2 198.2 281.5 199 290 C199.8 298.5 201.7 315.3 202 324 C202.3 332.7 201.5 335.3 201 342 C200.5 348.7 200.3 351.3 199 364 C197.7 376.7 195 399.3 193 418 C191 436.7 188.2 460.2 187 476 C185.8 491.8 187.3 499.3 186 513 C184.7 526.7 181.3 545.5 179 558 C176.7 570.5 172.5 581 172 588 C171.5 595 175.2 596.7 176 600 C176.8 603.3 176.8 606.7 177 608 L156 608 C156.2 604.7 156.5 598 157 588 C157.5 578 158.5 560.5 159 548 C159.5 535.5 160 525 160 513 C160 501 159.5 490.2 159 476 C158.5 461.8 158 446.7 157 428 C156 409.3 154.2 377.3 153 364 C151.8 350.7 150.5 350.7 150 348 C149.5 350.7 148.2 350.7 147 364 C145.8 377.3 144 409.3 143 428 C142 446.7 141.5 461.8 141 476 C140.5 490.2 140 501 140 513 C140 525 140.5 535.5 141 548 C141.5 560.5 142.5 578 143 588 C143.5 598 143.8 604.7 144 608 L123 608 C123.2 606.7 123.2 603.3 124 600 C124.8 596.7 128.5 595 128 588 C127.5 581 123.3 570.5 121 558 C118.7 545.5 115.3 526.7 114 513 C112.7 499.3 114.2 491.8 113 476 C111.8 460.2 109 436.7 107 418 C105 399.3 102.3 376.7 101 364 C99.7 351.3 99.5 348.7 99 342 C98.5 335.3 97.7 332.7 98 324 C98.3 315.3 100.2 298.5 101 290 C101.8 281.5 102.3 279.2 103 273 C103.7 266.8 105.2 261.8 105 253 C104.8 244.2 103 229.8 102 220 C101 210.2 99.5 201.3 99 194 C98.5 186.7 100.7 183.3 99 176 C97.3 168.7 90.5 156.3 89 150 C87.5 143.7 88.5 141.5 90 138 C91.5 134.5 93.7 131.5 98 129 C102.3 126.5 109.7 125.5 116 123 C122.3 120.5 132.3 118.8 136 114 C139.7 109.2 137.7 97.3 138 94 Z"/><path class="s5-figfill" d="M210 138 C211.7 141.3 216.8 148 220 158 C223.2 168 226.3 184.3 229 198 C231.7 211.7 233.5 225 236 240 C238.5 255 241.7 273 244 288 C246.3 303 248.2 318.3 250 330 C251.8 341.7 254.3 349.7 255 358 C255.7 366.3 255.2 374.3 254 380 C252.8 385.7 249 390 248 392 L241 390 C240.3 387.2 238.2 383 237 373 C235.8 363 235.5 344.2 234 330 C232.5 315.8 230.2 303 228 288 C225.8 273 223.8 254.2 221 240 C218.2 225.8 214.3 213.3 211 203 C207.7 192.7 202.7 182.2 201 178 L196 158 L204 136 Z"/><path class="s5-figline" d="M210 138 C211.7 141.3 216.8 148 220 158 C223.2 168 226.3 184.3 229 198 C231.7 211.7 233.5 225 236 240 C238.5 255 241.7 273 244 288 C246.3 303 248.2 318.3 250 330 C251.8 341.7 254.3 349.7 255 358 C255.7 366.3 255.2 374.3 254 380 C252.8 385.7 249 390 248 392 L241 390 C240.3 387.2 238.2 383 237 373 C235.8 363 235.5 344.2 234 330 C232.5 315.8 230.2 303 228 288 C225.8 273 223.8 254.2 221 240 C218.2 225.8 214.3 213.3 211 203 C207.7 192.7 202.7 182.2 201 178"/><path class="s5-figfill" d="M90 138 C88.3 141.3 83.2 148 80 158 C76.8 168 73.7 184.3 71 198 C68.3 211.7 66.5 225 64 240 C61.5 255 58.3 273 56 288 C53.7 303 51.8 318.3 50 330 C48.2 341.7 45.7 349.7 45 358 C44.3 366.3 44.8 374.3 46 380 C47.2 385.7 51 390 52 392 L59 390 C59.7 387.2 61.8 383 63 373 C64.2 363 64.5 344.2 66 330 C67.5 315.8 69.8 303 72 288 C74.2 273 76.2 254.2 79 240 C81.8 225.8 85.7 213.3 89 203 C92.3 192.7 97.3 182.2 99 178 L104 158 L96 136 Z"/><path class="s5-figline" d="M90 138 C88.3 141.3 83.2 148 80 158 C76.8 168 73.7 184.3 71 198 C68.3 211.7 66.5 225 64 240 C61.5 255 58.3 273 56 288 C53.7 303 51.8 318.3 50 330 C48.2 341.7 45.7 349.7 45 358 C44.3 366.3 44.8 374.3 46 380 C47.2 385.7 51 390 52 392 L59 390 C59.7 387.2 61.8 383 63 373 C64.2 363 64.5 344.2 66 330 C67.5 315.8 69.8 303 72 288 C74.2 273 76.2 254.2 79 240 C81.8 225.8 85.7 213.3 89 203 C92.3 192.7 97.3 182.2 99 178"/><ellipse class="s5-fig" cx="150" cy="70" rx="24" ry="31"/><path class="s5-tapeback" d="M95 194 A55 7 0 0 1 205 194"/><path class="s5-tapefront" d="M95 194 A55 7 0 0 0 205 194"/><g class="s5-overlay"><g transform="translate(0.0 73.0) scale(.5)"><path class="s5-ghost" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/><path class="s5-ghost" d="M266 79 Q300 54 334 79"/></g><g class="s5-zone s5-z0" transform="translate(104 134)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z1" transform="translate(196 134)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z2" transform="translate(150 200)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g><g class="s5-zone s5-z3" transform="translate(150 253)"><circle r="11"/><path d="M-4.5 0 L-1 3.5 L5 -4"/></g></g></g></g><g class="s5-stop"><path class="s5-stopline" d="M215 680 L340 680 L340 352"/><g class="s5-x" transform="translate(340 330)"><circle r="17"/><path d="M-6 -6 L6 6 M6 -6 L-6 6"/></g></g><text class="s5-mhead s5-end" x="316" y="320">Le tue misure: mai</text><text class="s5-here" x="180" y="826">il confronto si fa qui,</text><text class="s5-here" x="180" y="846">dove vive il tuo profilo</text></svg>
+    </div>
     <ol class="s5-steps" id="s5-desc">
       <li class="s5-step" data-n="1"><span class="s5-n">1</span><p><b>Chi vende pubblica come è tagliato il capo.</b> Cut Profile, pubblico</p></li>
       <li class="s5-step" data-n="2"><span class="s5-n">2</span><p><b>Per consigliarti una taglia, ti fa una domanda.</b> Match Request: per quale capo, con quanto dettaglio. Niente su di te.</p></li>
@@ -758,7 +708,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
       </p>
       <button type="button" aria-expanded="false" aria-controls="ex-fit-profile"><span class="label-show">Vedi esempio <span aria-hidden="true">▾</span></span><span class="label-hide">Nascondi esempio <span aria-hidden="true">▴</span></span></button>
       <div class="example" id="ex-fit-profile" hidden>
-      <div class="json-box">{
+      <div class="json-box" tabindex="0">{
   <span class="k">"body"</span>: {
     <span class="k">"measurements"</span>: {
       <span class="k">"chest_circumference"</span>: {
@@ -798,7 +748,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
       </p>
       <button type="button" aria-expanded="false" aria-controls="ex-cut-profile"><span class="label-show">Vedi esempio <span aria-hidden="true">▾</span></span><span class="label-hide">Nascondi esempio <span aria-hidden="true">▴</span></span></button>
       <div class="example" id="ex-cut-profile" hidden>
-      <div class="json-box">{
+      <div class="json-box" tabindex="0">{
   <span class="k">"brand"</span>: <span class="s">"Sartoria Esempio"</span>,
   <span class="k">"category"</span>: <span class="s">"shirts"</span>,
   <span class="k">"measurement_method"</span>: <span class="s">"flat_laid"</span>,  <span class="c">// larghezze = ½ circonferenza</span>
@@ -824,7 +774,7 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
       </p>
       <button type="button" aria-expanded="false" aria-controls="ex-match-report"><span class="label-show">Vedi esempio <span aria-hidden="true">▾</span></span><span class="label-hide">Nascondi esempio <span aria-hidden="true">▴</span></span></button>
       <div class="example" id="ex-match-report" hidden>
-      <div class="json-box">{
+      <div class="json-box" tabindex="0">{
   <span class="k">"recommended_size"</span>: <span class="s">"<!-- ref:mature/explained/recommended_size -->41<!-- /ref:mature/explained/recommended_size -->"</span>,
   <span class="k">"confidence"</span>: <span class="n"><!-- ref:mature/explained/confidence -->0.84<!-- /ref:mature/explained/confidence --></span>,
   <span class="k">"disclosure_level"</span>: <span class="s">"explained"</span>,
@@ -850,97 +800,29 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
     <div class="tape-body">
       <figure class="tape-figure">
         <p class="visually-hidden" id="shirt-desc">Una camicia stesa con cinque punti di misura: 1 circonferenza del collo, 42 cm; 2 larghezza delle spalle, 46,5 cm; 3 larghezza del torace, 58 cm; 4 larghezza della vita, 54 cm; 5 lunghezza della manica, 65 cm.</p>
-        <!--
-          The shirt laid flat, one drawing for the whole site: geometry as it is, values of
-          size 41 in examples/cut-shirt.json. A width is a solid line across the garment (half
-          the way round), the collar a dashed line along its band, shown opened out in the
-          corner (the whole way round). Each measurement is a
-          <g class="m" data-key="...">; the buttons beside it dim the others.
-        -->
-        <svg xmlns="http://www.w3.org/2000/svg" class="shirt" viewBox="0 22 600 418" width="600" height="418" role="img" aria-labelledby="shirt-desc">
-          <!-- the garment -->
-          <g class="garment">
-            <path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/>
-            <path class="cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/>
-            <path class="cloth" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/>
-            <path class="collar-in" d="M270 81 Q300 64 330 81 L300 101 Z"/>
-            <path class="collar" d="M266 79 Q300 54 334 79 L330 81 Q300 64 270 81 Z"/>
-            <path class="collar" d="M266 79 L281 124 L300 101 L270 81 Z"/>
-            <path class="collar" d="M334 79 L319 124 L300 101 L330 81 Z"/>
-            <line class="seam" x1="293.5" y1="106" x2="293.5" y2="429"/>
-            <line class="seam" x1="306.5" y1="106" x2="306.5" y2="429"/>
-            <line class="seam" x1="75.6" y1="329.5" x2="118.3" y2="354.4"/>
-            <line class="seam" x1="524.4" y1="329.5" x2="481.7" y2="354.4"/>
-            <circle class="button" cx="300" cy="105" r="2.2"/>
-            <circle class="button" cx="300" cy="142" r="2.6"/>
-            <circle class="button" cx="300" cy="176" r="2.6"/>
-            <circle class="button" cx="300" cy="246" r="2.6"/>
-            <circle class="button" cx="300" cy="336" r="2.6"/>
-            <circle class="button" cx="300" cy="374" r="2.6"/>
-            <circle class="button" cx="91.9" cy="353.5" r="2.2"/>
-            <circle class="button" cx="508.1" cy="353.5" r="2.2"/>
-          </g>
-
-          <!-- 1 neck_circumference: the collar opened out, along the band, button to buttonhole -->
-          <g class="m" data-key="neck_circumference">
-            <path class="dim round" d="M268 80 Q300 59 332 80"/>
-            <line class="dim lead" x1="264" y1="75" x2="170" y2="64"/>
-            <rect class="inset" x="6" y="26" width="162" height="122" rx="6"/>
-            <path class="leaf" d="M32 90.7 Q87 107.5 142 90.7 L152 52 Q87 72 22 52 Z"/>
-            <path class="band" d="M18 86 Q87 112 156 86 L156 100 Q87 126 18 100 Z"/>
-            <circle class="button" cx="27" cy="96" r="3.2"/>
-            <rect class="hole" x="140" y="94" width="14" height="4" rx="2"/>
-            <path class="dim round" d="M27 96 Q87 115.5 147 96"/>
-            <rect class="label-bg" x="66" y="120" width="64" height="20" rx="3"/>
-            <circle class="badge" cx="77" cy="130" r="8"/>
-            <text class="badge-n" x="77" y="130" text-anchor="middle" dominant-baseline="central">1</text>
-            <text class="val" x="89" y="134.3"><tspan class="num">42</tspan><tspan class="unit" dx="4">cm</tspan></text>
-          </g>
-
-          <!-- 2 shoulder_width: seam to seam, a straight line -->
-          <g class="m" data-key="shoulder_width">
-            <line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/>
-            <line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/>
-            <line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/>
-            <path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/>
-            <rect class="label-bg off" x="268" y="30" width="82" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="40" r="8"/>
-            <text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text>
-            <text class="val" x="291" y="44.3"><tspan class="num">46.5</tspan><tspan class="unit" dx="4">cm</tspan></text>
-          </g>
-
-          <!-- 3 chest_width: across, half the way round -->
-          <g class="m" data-key="chest_width">
-            <line class="dim" x1="172.4" y1="209" x2="427.6" y2="209"/>
-            <path class="dim" d="M168.4 213 L176.4 205 M423.6 213 L431.6 205"/>
-            <rect class="label-bg on-cloth" x="268" y="199" width="68" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="209" r="8"/>
-            <text class="badge-n" x="279" y="209" text-anchor="middle" dominant-baseline="central">3</text>
-            <text class="val" x="291" y="213.3"><tspan class="num">58</tspan><tspan class="unit" dx="4">cm</tspan></text>
-          </g>
-
-          <!-- 4 waist_width: across, half the way round -->
-          <g class="m" data-key="waist_width">
-            <line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/>
-            <path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/>
-            <rect class="label-bg on-cloth" x="268" y="290" width="68" height="20" rx="3"/>
-            <circle class="badge" cx="279" cy="300" r="8"/>
-            <text class="badge-n" x="279" y="300" text-anchor="middle" dominant-baseline="central">4</text>
-            <text class="val" x="291" y="304.3"><tspan class="num">54</tspan><tspan class="unit" dx="4">cm</tspan></text>
-          </g>
-
-          <!-- 5 sleeve_length: shoulder seam to the edge of the cuff -->
-          <g class="m" data-key="sleeve_length">
-            <line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/>
-            <line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/>
-            <line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/>
-            <path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/>
-            <rect class="label-bg off" x="477" y="205" width="68" height="20" rx="3"/>
-            <circle class="badge" cx="488" cy="215" r="8"/>
-            <text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">5</text>
-            <text class="val" x="500" y="219.3"><tspan class="num">65</tspan><tspan class="unit" dx="4">cm</tspan></text>
-          </g>
-        </svg>
+        <!-- the shirt of the home page, size 41 in examples/cut-shirt.json: a width is a solid line across the
+             garment, half the way round, and the collar a dashed line along its band, the whole way. Each
+             measurement carries its data-key; the buttons beside it dim the others. -->
+        <div class="shirt" role="img" aria-labelledby="shirt-desc">
+          <img src="/assets/home/shirt-half.webp" srcset="/assets/home/shirt-half.webp 880w, /assets/home/shirt.webp 1760w" sizes="(max-width:940px) 100vw, 50vw" width="880" height="690" alt="" loading="lazy">
+          <svg viewBox="-600 -236 1230 1166" aria-hidden="true">
+            <!-- 1 the collar, along its band, and where its number is -->
+            <g class="m" data-key="neck_circumference"><path class="lead" d="M-573 -112 H-330 L-62 -84"/><path class="round" d="M-60 -84 Q0 -128 60 -84"/></g>
+            <!-- 2 the shoulders, seam to seam: drawn above the collar -->
+            <g class="m" data-key="shoulder_width"><path class="ext" d="M-232.5 -8 V-172 M232.5 -8 V-172"/><path d="M-232.5 -160 H232.5"/><path class="end" d="M-240 -152 L-225 -168 M225 -152 L240 -168"/></g>
+            <!-- 3 the chest, just under the armholes -->
+            <g class="m" data-key="chest_width"><path d="M-289 252 H289"/><path class="end" d="M-297 260 L-281 244 M281 260 L297 244"/></g>
+            <!-- 4 the waist -->
+            <g class="m" data-key="waist_width"><path d="M-270 455 H270"/><path class="end" d="M-278 463 L-262 447 M262 463 L278 447"/></g>
+            <!-- 5 the sleeve, from the shoulder seam to the edge of the cuff -->
+            <g class="m" data-key="sleeve_length"><path class="ext" d="M240 -4 L284 -27.4 M546 570 L590 546.6"/><path d="M272.2 -21.1 L577.5 552.8"/><path class="end" d="M262.3 -24.3 L282.1 -17.9 M567.6 549.6 L587.4 556"/></g>
+          </svg>
+          <span class="m val neck" data-key="neck_circumference"><i>1</i> 42 <small>cm</small></span>
+          <span class="m val shoulder" data-key="shoulder_width"><i>2</i> 46.5 <small>cm</small></span>
+          <span class="m val chest" data-key="chest_width"><i>3</i> 58 <small>cm</small></span>
+          <span class="m val waist" data-key="waist_width"><i>4</i> 54 <small>cm</small></span>
+          <span class="m val sleeve" data-key="sleeve_length"><i>5</i> 65 <small>cm</small></span>
+        </div>
         <figcaption class="tape-caption">La camicia d’esempio, taglia 41: stesa, abbottonata, senza tirarla, con il collo aperto.</figcaption>
       </figure>
 
@@ -996,7 +878,6 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 
 <!-- ============ 02: THE DEMO ============ -->
 <section class="section" id="try">
-  <p class="kicker"><span class="sn">02</span> Provalo</p>
   <h2>Il matching, dal vivo</h2>
   <p class="intro">
     Qui sotto ci sono le risposte vere dell'implementazione di riferimento (<span class="mono">python -m agiofit.cli</span>), generate per i due profili d'esempio a ogni livello di disclosure. Scegli un profilo e un livello, e guarda cosa esce, e soprattutto <b>cosa non esce</b>. Il capo e i profili sono gli esempi reali del repository: la Classic Oxford di Sartoria Esempio (marchio fittizio), taglie 39–42.
@@ -1057,7 +938,6 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 
 <!-- ============ 03: DISCLOSURE LEVELS AND THE ARITHMETIC LEAK ============ -->
 <section class="section" id="privacy">
-  <p class="kicker"><span class="sn">03</span> La privacy come design</p>
   <h2>Quattro livelli, una sottrazione da impedire</h2>
   <p class="intro">
     Il chiamante non decide quanto vede: lo decide il livello di disclosure, e i numeri vengono rimossi <b>in serializzazione</b>, non per buona volontà. C'è un test che lo verifica.
@@ -1069,10 +949,10 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
     <span>più esce dal vault</span>
   </div>
   <div class="levels">
-    <div class="level"><h4>result_only</h4><p>Taglia, confidenza e le avvertenze sulla risposta. È tutto ciò che serve a un negozio per venderti una camicia.</p></div>
-    <div class="level"><h4>explained</h4><p>Aggiunge il giudizio per zona (<em>come da taglio</em>, <em>aderente</em>, <em>abbondante</em>…) ma <b>senza centimetri</b>. E con esso le alternative senza punteggio, su cosa poggia la risposta e cosa la migliorerebbe.</p></div>
-    <div class="level"><h4>scoped</h4><p>Aggiunge l'agio in centimetri di ogni zona, da cui si ricavano le tue misure per questo capo. Per servizi di cui ti fidi di più.</p></div>
-    <div class="level"><h4>full</h4><p>Aggiunge l'agio previsto di ogni zona, che le tue preferenze e la tua storia possono aver spostato. Dovrebbe essere raro, e chi lo chiede dovrebbe giustificarlo.</p></div>
+    <div class="level"><h3>result_only</h3><p>Taglia, confidenza e le avvertenze sulla risposta. È tutto ciò che serve a un negozio per venderti una camicia.</p></div>
+    <div class="level"><h3>explained</h3><p>Aggiunge il giudizio per zona (<em>come da taglio</em>, <em>aderente</em>, <em>abbondante</em>…) ma <b>senza centimetri</b>. E con esso le alternative senza punteggio, su cosa poggia la risposta e cosa la migliorerebbe.</p></div>
+    <div class="level"><h3>scoped</h3><p>Aggiunge l'agio in centimetri di ogni zona, da cui si ricavano le tue misure per questo capo. Per servizi di cui ti fidi di più.</p></div>
+    <div class="level"><h3>full</h3><p>Aggiunge l'agio previsto di ogni zona, che le tue preferenze e la tua storia possono aver spostato. Dovrebbe essere raro, e chi lo chiede dovrebbe giustificarlo.</p></div>
   </div>
 
   <div class="leak">
@@ -1107,15 +987,13 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 
 <!-- ============ 04: THE COMMAND LINE ============ -->
 <section class="section" id="terminal">
-  <p class="kicker"><span class="sn">04</span> Sul tuo computer</p>
   <h2>Uso da terminale</h2>
   <p class="intro">
     L'implementazione di riferimento è Python puro, zero dipendenze. Per confrontare due file basta installarla da PyPI: se non ne hai di tuoi, il <a href="https://github.com/agiofit/agiofit#quickstart">Quickstart</a> ne fa scaricare due di esempio. Per i test serve un clone di <span class="mono">github.com/agiofit/agiofit</span>.
     
   </p>
   <div class="terminal">
-    <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-    <pre><span class="cmt"># confrontare due file tuoi</span>
+    <pre tabindex="0"><span class="cmt"># confrontare due file tuoi</span>
 <span class="prompt">$</span> pip install agiofit
 <span class="prompt">$</span> python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained
 
@@ -1137,31 +1015,32 @@ a.credit:hover{border-bottom-color:var(--accent-ink)}
 
 <!-- ============ 05: DESIGN DECISIONS ============ -->
 <section class="section" id="decisions">
-  <p class="kicker"><span class="sn">05</span> Da difendere in pubblico</p>
   <h2>Le decisioni che non sono una tabella taglie</h2>
   <div class="decisions">
-    <div class="decision"><div class="pin" aria-hidden="true">a</div><div>
-      <h4>kept_despite</h4>
+    <div class="decision"><div>
+      <h3>kept_despite</h3>
       <p>L'unico campo che registra un compromesso <b>accettato</b>. Senza, il sistema impara che rifiuti le spalle strette; con, impara che accetti una vita larga <b>pur di avere le spalle giuste</b>. Nell'implementazione di riferimento un difetto già accettato pesa la metà quando si sceglie la taglia, e il giudizio sulla zona resta quello che è.
       </p>
     </div></div>
-    <div class="decision"><div class="pin" aria-hidden="true">b</div><div>
-      <h4>measurement_method obbligatorio, senza default</h4>
+    <div class="decision"><div>
+      <h3>measurement_method obbligatorio, senza default</h3>
       <p>Le misure <em>flat laid</em> sono <b>mezze circonferenze</b>. È l'errore più diffuso del settore e produce raccomandazioni sbagliate di un fattore due, in silenzio. Qui, se non lo dichiari, il documento non valida.
       </p>
     </div></div>
-    <div class="decision"><div class="pin" aria-hidden="true">c</div><div>
-      <h4>offset_scale per zona</h4>
+    <div class="decision"><div>
+      <h3>offset_scale per zona</h3>
       <p>Un brand che «veste piccolo» veste piccolo <b>nel torso</b>. Applicare lo stesso spostamento in cm al collo — dove 1 cm è una taglia intera — trasforma una correzione utile in una risposta sbagliata. Lo storico si applica per zona: 1.0 sul torace, 0.2 sul collo. E la correzione va solo sulle zone che lo storico indica come sbagliate: un reso per spalle strette non allarga il torace.
       </p>
     </div></div>
-    <div class="decision"><div class="pin" aria-hidden="true">d</div><div>
-      <h4>Cold start con confidenza dichiarata</h4>
+    <div class="decision"><div>
+      <h3>Cold start con confidenza dichiarata</h3>
       <p>Zero misure corporee, un solo capo tenuto dello stesso brand: il sistema risponde comunque, con confidenza <b>massima 0.40</b>, rifiuta l'inferenza cross-brand e ti dice cosa aggiungere per migliorare. Lo storico vale più dei centimetri.
       </p>
     </div></div>
   </div>
 </section>
+
+</main>
 
 <footer>
   <p class="demo-note">Agio Fit v0.3, interfaccia dimostrativa: le risposte mostrate sono generate dall'implementazione di riferimento (agiofit@<!-- ref:commit -->415a02a<!-- /ref:commit -->); l'algoritmo non è normativo, la forma della risposta sì
@@ -1753,8 +1632,7 @@ function render(){
   var html = '<div class="outcome">'
     + '<div class="size">'+esc(r.recommended_size||'—')+'<small> '+t.size+'</small></div>'
     + '<div class="confidence"><div class="confidence-label"><span>'+t.confidence+'</span><b>'+r.confidence.toFixed(2)+'</b></div>'
-    + '<div class="gauge-wrap"><div class="gauge"><div class="gauge-ticks"></div></div>'
-    + '<div class="gauge-mark" style="left:calc('+pct+'% - 2px)"></div>'
+    + '<div class="gauge-wrap"><div class="gauge"><div style="width:'+pct+'%"></div></div>'
     + (cap !== null ? '<div class="gauge-cap" style="left:'+cap+'%"></div>' : '')
     + '</div>'
     + (cap !== null ? '<div class="cap-row"><span class="cap-label" style="left:'+cap+'%">'+esc(t.cold_start_cap)+'</span></div>' : '')
