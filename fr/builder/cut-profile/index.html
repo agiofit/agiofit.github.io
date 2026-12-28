@@ -260,6 +260,8 @@ input.num{font-variant-numeric:lining-nums tabular-nums;text-align:right}
 @media(max-width:640px){.drawing{--grow:1.5}}
 /* the trousers have their labels close together, and so has the body */
 @media(max-width:640px){.drawing:is([data-category~="trousers"],:not([data-category])){--grow:1.25}}
+/* on the jacket the waist's label stands between the button and the side */
+@media(max-width:640px){.drawing[data-category~="tailoring"]{--grow:1.35}}
 @media(min-width:941px){.drawing:is([data-category~="trousers"],:not([data-category])){--grow:1}}
 
 /* one measurement: its number and its name, how it is taken, and the box for what the tape reads */
@@ -391,7 +393,7 @@ footer .legal{grid-column:1/-1;margin-top:96px}
   <section class="block" id="step-1">
     <div class="bh"><span class="n">Étape 1</span><h2 id="t-garment">Le vêtement</h2></div>
     <div class="body">
-      <p class="hint" id="t-garment-hint">Des chemises, des t-shirts, des pulls et des cardigans, des pantalons et des jeans pour l’instant. Le reste du vocabulaire existe, mais chaque catégorie demande des instructions de mesure bien écrites : elles arrivent quand quelqu’un les demande. Dites-nous laquelle vous voulez.</p>
+      <p class="hint" id="t-garment-hint">Des chemises, des t-shirts, des pulls et des cardigans, des vestes de costume et des blazers, des pantalons et des jeans pour l’instant. Le reste du vocabulaire existe, mais chaque catégorie demande des instructions de mesure bien écrites : elles arrivent quand quelqu’un les demande. Dites-nous laquelle vous voulez.</p>
       <div class="grid">
         <div class="field"><label for="category" id="l-category">Catégorie</label><select id="category"></select></div>
         <div class="field">
@@ -610,6 +612,48 @@ footer .legal{grid-column:1/-1;margin-top:96px}
             <div class="key"><span class="no" aria-hidden="true">6</span><label for="m-knitwear-front_length">Longueur devant</label><code class="code">front_length</code></div>
             <div class="how" id="how-knitwear-front_length">Sur le devant, parallèlement à la ligne médiane, du point le plus haut de l’épaule, là où la couture d’épaule rejoint le col, jusqu’au bord inférieur de l’ourlet.<em> Elle part d’un autre point que la longueur dos : sur un même vêtement, les deux diffèrent de quelques centimètres.</em></div>
             <div class="val"><input id="m-knitwear-front_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="front_length" aria-describedby="how-knitwear-front_length"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <p class="translation-note">Les définitions sont traduites : seul le texte anglais de la <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md#measurement-names">spécification</a> fait foi.</p>
+        </div>
+        <div class="sizeblock" data-size="1" data-category="tailoring">
+          <div class="top">
+            <div class="field">
+              <label for="size-label-tailoring">Taille sur l’étiquette</label>
+              <input id="size-label-tailoring" class="size-label" autocomplete="off">
+              <p class="note">Exactement comme elle est écrite sur l’étiquette du vêtement.</p>
+            </div>
+            <button class="drop" type="button" hidden>Retirer cette taille</button>
+          </div>
+          <p class="warn size-warn" hidden>Cela ne ressemble pas à une taille du système choisi plus haut. Si l’étiquette imprime une taille et une grille de conversions, utilisez la taille seule et choisissez son système.</p>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">1</span><label for="m-tailoring-chest_width">Poitrine</label><code class="code">chest_width</code><span class="tag">mesure décisive</span></div>
+            <div class="how" id="how-tailoring-chest_width">En largeur, d’un bord latéral du vêtement à l’autre, à environ 2 cm sous l’emmanchure.<em> Boutonnez la veste, posez-la sur le dos et lissez bien le devant.</em> <em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></div>
+            <div class="val"><input id="m-tailoring-chest_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="chest_width" aria-describedby="how-tailoring-chest_width"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">2</span><label for="m-tailoring-shoulder_width">Épaules</label><code class="code">shoulder_width</code><span class="tag">mesure décisive</span></div>
+            <div class="how" id="how-tailoring-shoulder_width">D’une couture d’épaule à l’autre, dans le dos. Un vêtement raglan ou kimono n’a pas de coutures d’épaule et doit omettre cette mesure plutôt que l’estimer. Il en va de même pour un vêtement dont la couture d’épaule descend sur le bras : la couture n’est alors pas là où finit l’épaule, et le nombre décrirait la couture plutôt que l’ajustement.<em> Retournez la veste, dos vers le haut. C’est la couture où commence la manche qui compte, même si l’épaulette va plus loin.</em> <em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em></div>
+            <div class="val"><input id="m-tailoring-shoulder_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="shoulder_width" aria-describedby="how-tailoring-shoulder_width"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">3</span><label for="m-tailoring-waist_width">Largeur à la taille</label><code class="code">waist_width</code></div>
+            <div class="how" id="how-tailoring-waist_width">Sur une veste de costume, en largeur à la hauteur du bouton que l’on porte fermé : celui du haut s’il y en a deux, celui du milieu s’il y en a trois. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></div>
+            <div class="val"><input id="m-tailoring-waist_width" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="waist_width" aria-describedby="how-tailoring-waist_width"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">4</span><label for="m-tailoring-sleeve_length">Manche</label><code class="code">sleeve_length</code></div>
+            <div class="how" id="how-tailoring-sleeve_length">De la couture d’épaule au bord du poignet, ou de l’ourlet sur une manche qui n’en a pas, en suivant la manche. Sur une manche raglan ou kimono, ou montée sur une épaule tombante, cette mesure doit être omise. Prise depuis le départ de la manche, elle serait comparée à un bras mesuré depuis la pointe de l’épaule, et jugée fausse de toute la différence.</div>
+            <div class="val"><input id="m-tailoring-sleeve_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="sleeve_length" aria-describedby="how-tailoring-sleeve_length"><span class="u">cm</span></div>
+            <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
+          </div>
+          <div class="pom">
+            <div class="key"><span class="no" aria-hidden="true">5</span><label for="m-tailoring-back_length">Longueur dos</label><code class="code">back_length</code></div>
+            <div class="how" id="how-tailoring-back_length">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Relevez le col de la veste : la couture est dessous.</em> <em> Le calcul de la taille n’utilise pas cette longueur : elle sert à qui compare ce vêtement avec un des siens.</em></div>
+            <div class="val"><input id="m-tailoring-back_length" class="num measure-value" inputmode="decimal" autocomplete="off" data-key="back_length" aria-describedby="how-tailoring-back_length"><span class="u">cm</span></div>
             <p class="warn" hidden>Cela paraît inhabituel pour ce type de vêtement. Vérifiez le mètre et l’unité : si c’est juste, le fichier sera quand même créé.</p>
           </div>
           <p class="translation-note">Les définitions sont traduites : seul le texte anglais de la <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md#measurement-names">spécification</a> fait foi.</p>
@@ -937,6 +981,90 @@ footer .legal{grid-column:1/-1;margin-top:96px}
             <text class="val" x="274" y="254.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
           </g>
         </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="tailoring" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Une veste posée à plat et boutonnée, avec cinq points de mesure : 1 largeur de poitrine, 2 largeur d’épaules, 3 largeur de taille, 4 longueur de manche, 5 longueur dos." hidden>
+          <!-- the garment: two buttons, notched lapels, fronts cut away below -->
+          <g class="garment">
+            <path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/>
+            <path class="cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/>
+            <path class="collar-in" d="M270 81 Q300 64 330 81 L330 200 L270 200 Z"/>
+            <path class="leaf" d="M230 330 L370 330 L372 408 Q300 413 228 408 Z"/>
+            <path class="cloth" d="M266 79 L197.7 100 C190 135 178 170 172.4 200 L183 284 L172 396 Q171.5 405 180 406 L248 413 C274 414 288 392 294 366 L308 326 L308 280 L270 81 Z"/>
+            <path class="collar" d="M270 81 L279 124 L261 138 L236 143 C242 190 266 244 308 280 Z"/>
+            <path class="cloth" d="M334 79 L402.3 100 C410 135 422 170 427.6 200 L417 284 L428 396 Q428.5 405 420 406 L352 413 C326 414 312 392 306 366 L292 326 L292 280 L330 81 Z"/>
+            <path class="collar" d="M330 81 L321 124 L339 138 L364 143 C358 190 334 244 292 280 Z"/>
+            <path class="collar" d="M266 79 Q300 54 334 79 L330 81 Q300 64 270 81 Z"/>
+            <path class="collar" d="M266 79 L245 124 L261 138 L279 124 L270 81 Z"/>
+            <path class="collar" d="M334 79 L355 124 L339 138 L321 124 L330 81 Z"/>
+            <path class="seam" d="M362 184 L394 178 L395 186 L363 192 Z"/>
+            <path class="seam" d="M190 334 L246 338 L246 352 L189 348 Z M410 334 L354 338 L354 352 L411 348 Z"/>
+            <circle class="button" cx="300" cy="284" r="3.4"/>
+            <circle class="button" cx="300" cy="322" r="3.4"/>
+            <circle class="button" cx="75.2" cy="347.4" r="2.2"/>
+            <circle class="button" cx="79.9" cy="338.6" r="2.2"/>
+            <circle class="button" cx="84.6" cy="329.8" r="2.2"/>
+            <circle class="button" cx="524.8" cy="347.4" r="2.2"/>
+            <circle class="button" cx="520.1" cy="338.6" r="2.2"/>
+            <circle class="button" cx="515.4" cy="329.8" r="2.2"/>
+          </g>
+
+          <!-- 1 chest_width: across, about 2 cm below the armhole -->
+          <g class="m" data-key="chest_width">
+            <line class="dim" x1="173.5" y1="209" x2="426.5" y2="209"/>
+            <path class="dim" d="M169.5 213 L177.5 205 M422.5 213 L430.5 205"/>
+            <rect class="label-bg" x="289" y="199" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="300" cy="209" r="8"/>
+            <text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text>
+            <text class="val" x="312" y="213.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 2 shoulder_width: seam to seam, a straight line -->
+          <g class="m" data-key="shoulder_width">
+            <line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/>
+            <line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/>
+            <line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/>
+            <path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/>
+            <rect class="label-bg off" x="268" y="30" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="279" cy="40" r="8"/>
+            <text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text>
+            <text class="val" x="291" y="44.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 3 waist_width: across, level with the button worn closed -->
+          <g class="m" data-key="waist_width">
+            <line class="dim" x1="183" y1="284" x2="417" y2="284"/>
+            <path class="dim" d="M179 288 L187 280 M413 288 L421 280"/>
+            <rect class="label-bg" x="310" y="274" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="321" cy="284" r="8"/>
+            <text class="badge-n" x="321" y="284" text-anchor="middle" dominant-baseline="central">3</text>
+            <text class="val" x="333" y="288.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 4 sleeve_length: shoulder seam to the end of the sleeve -->
+          <g class="m" data-key="sleeve_length">
+            <line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/>
+            <line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/>
+            <line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/>
+            <path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/>
+            <rect class="label-bg off" x="477" y="205" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="488" cy="215" r="8"/>
+            <text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text>
+            <text class="val" x="500" y="219.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+
+          <!-- 5 back_length: along the centre of the back, which only the small view shows -->
+          <g class="m" data-key="back_length">
+            <rect class="inset" x="468" y="26" width="126" height="122" rx="6"/>
+            <path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L501 86 L497 108 L559 108 L555 86 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/>
+            <path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/>
+            <path class="seam" d="M507 92 L505 108 M549 92 L551 108"/>
+            <line class="dim" x1="528" y1="45.5" x2="528" y2="108"/>
+            <path class="dim" d="M524 49.5 L532 41.5 M524 112 L532 104"/>
+            <rect class="label-bg" x="477" y="120" width="39" height="20" rx="3"/>
+            <circle class="badge" cx="488" cy="130" r="8"/>
+            <text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text>
+            <text class="val" x="500" y="134.3"><tspan class="num">—</tspan><tspan class="unit" dx="4"></tspan></text>
+          </g>
+        </svg>
         <svg xmlns="http://www.w3.org/2000/svg" class="drawing" data-category="trousers jeans" viewBox="0 22 600 418" width="600" height="418" role="img" aria-label="Un pantalon posé à plat, jambes réunies, avec six points de mesure : 1 largeur de taille, 2 largeur de hanches, 3 largeur de cuisse, 4 entrejambe, 5 montant devant, 6 largeur du bas." hidden>
           <!-- the garment -->
           <g class="garment">
@@ -1013,7 +1141,7 @@ footer .legal{grid-column:1/-1;margin-top:96px}
         </svg>
         <p class="tg-note" data-category="shirts">Poitrine et taille font la moitié du tour ; le col, le tour complet.</p>
         <p class="tg-note" data-category="tops" hidden>Poitrine, taille et ourlet font la moitié du tour.</p>
-        <p class="tg-note" data-category="knitwear" hidden>Poitrine et taille font la moitié du tour.</p>
+        <p class="tg-note" data-category="knitwear tailoring" hidden>Poitrine et taille font la moitié du tour.</p>
         <p class="tg-note" data-category="trousers jeans" hidden>Taille, hanches, cuisse et bas font la moitié du tour.</p>
       </aside>
       </div>
@@ -1070,21 +1198,21 @@ footer .legal{grid-column:1/-1;margin-top:96px}
                   <input class="num ease-max" inputmode="decimal" autocomplete="off" placeholder="max" data-zone="neck" aria-label="neck maximum">
                 </div>
               </div>
-              <div class="zone" data-category="shirts tops knitwear">
+              <div class="zone" data-category="shirts tops knitwear tailoring">
                 <span class="zone-name">shoulders</span>
                 <div class="row">
                   <input class="num ease-min" inputmode="decimal" autocomplete="off" placeholder="min" data-zone="shoulders" aria-label="shoulders minimum">
                   <input class="num ease-max" inputmode="decimal" autocomplete="off" placeholder="max" data-zone="shoulders" aria-label="shoulders maximum">
                 </div>
               </div>
-              <div class="zone" data-category="shirts tops knitwear">
+              <div class="zone" data-category="shirts tops knitwear tailoring">
                 <span class="zone-name">chest</span>
                 <div class="row">
                   <input class="num ease-min" inputmode="decimal" autocomplete="off" placeholder="min" data-zone="chest" aria-label="chest minimum">
                   <input class="num ease-max" inputmode="decimal" autocomplete="off" placeholder="max" data-zone="chest" aria-label="chest maximum">
                 </div>
               </div>
-              <div class="zone" data-category="shirts tops knitwear trousers jeans">
+              <div class="zone" data-category="shirts tops knitwear tailoring trousers jeans">
                 <span class="zone-name">waist</span>
                 <div class="row">
                   <input class="num ease-min" inputmode="decimal" autocomplete="off" placeholder="min" data-zone="waist" aria-label="waist minimum">
@@ -1105,7 +1233,7 @@ footer .legal{grid-column:1/-1;margin-top:96px}
                   <input class="num ease-max" inputmode="decimal" autocomplete="off" placeholder="max" data-zone="thigh" aria-label="thigh maximum">
                 </div>
               </div>
-              <div class="zone" data-category="shirts knitwear">
+              <div class="zone" data-category="shirts knitwear tailoring">
                 <span class="zone-name">sleeve_length</span>
                 <div class="row">
                   <input class="num ease-min" inputmode="decimal" autocomplete="off" placeholder="min" data-zone="sleeve_length" aria-label="sleeve_length minimum">
@@ -1187,6 +1315,7 @@ const WORDS_BY_LANG = {
     shirts: "Shirt",
     tops: "T-shirt",
     knitwear: "Sweaters and cardigans",
+    tailoring: "Suit jacket or blazer",
     trousers: "Trousers",
     jeans: "Jeans",
     brandSpecific: "whatever the brand prints",
@@ -1197,6 +1326,7 @@ const WORDS_BY_LANG = {
     shirts: "Camicia",
     tops: "T-shirt",
     knitwear: "Maglioni e cardigan",
+    tailoring: "Giacca da abito o blazer",
     trousers: "Pantaloni",
     jeans: "Jeans",
     brandSpecific: "quello che stampa il marchio",
@@ -1207,6 +1337,7 @@ const WORDS_BY_LANG = {
     shirts: "Chemise",
     tops: "T-shirt",
     knitwear: "Pulls et cardigans",
+    tailoring: "Veste de costume ou blazer",
     trousers: "Pantalon",
     jeans: "Jean",
     brandSpecific: "ce qu’imprime la marque",
@@ -1222,6 +1353,8 @@ const WORDS = Object.assign({}, WORDS_BY_LANG.en, WORDS_BY_LANG[PAGE_LANG]);
    - size_systems: the options of "Size system";
    - size_examples: per size system, the examples shown beside it in "Size
      system" and the placeholder of every size label;
+   - number_size: what a size that is a number looks like, where a plain number is
+     not all there is;
    - critical_example: the placeholder of "Critical zones", the zones the
      reference implementation takes as critical for the category;
    - plausible_cm: per measurement, the range in centimetres outside which
@@ -1300,6 +1433,24 @@ const CATEGORIES = {
       front_length:       [30, 120]
     }
   },
+  tailoring: {
+    label: WORDS.tailoring,
+    size_systems: ["IT", "EU", "FR", "UK", "US", "alpha", "brand_specific"],
+    size_examples: {
+      IT: "48, 50, 52", EU: "48, 50, 52", FR: "48, 50, 52", UK: "38R, 40R, 42R", US: "38R, 40R, 42R",
+      alpha: "S, M, L, XL", brand_specific: WORDS.brandSpecific
+    },
+    /* the number of a jacket can carry its length: 40R, 50 L */
+    number_size: /^\d+([.,]\d+)?\s*(XS|S|R|L|XL|C)?$/i,
+    critical_example: "shoulders, chest",
+    plausible_cm: {
+      chest_width:        [35, 85],
+      shoulder_width:     [30, 65],
+      waist_width:        [30, 85],
+      sleeve_length:      [35, 95],
+      back_length:        [35, 120]
+    }
+  },
   trousers: Object.assign({ label: WORDS.trousers }, LEGS),
   jeans: Object.assign({ label: WORDS.jeans }, LEGS)
 };
@@ -1353,7 +1504,7 @@ const UI_BY_LANG = {
     notValidProfile: (name) => name + " is not a valid Cut Profile v0.3, so it was not opened:",
     oldVersion: (name) => name + " was written for version 0.1. This page reads and writes version 0.3, so it was not opened. What changed between the two is listed at https://github.com/agiofit/agiofit/blob/main/spec/07-changes.md",
     cannotHold: (name) => name + " is a valid Cut Profile, but this form cannot hold all of it, so it was not opened. Correcting it here would drop:",
-    otherCategory: (category) => "category " + category + ": this page writes shirts, tops, knitwear, trousers and jeans only.",
+    otherCategory: (category) => "category " + category + ": this page writes shirts, tops, knitwear, tailoring, trousers and jeans only.",
     flatOnly: (method) => "measurement_method " + method + ": this page writes flat-laid measurements only.",
     noPlace: (at) => at + ": the form has no place for it.",
     intentOnly: (field) => field + " (only the brand or the manufacturer can state it)",
@@ -1418,7 +1569,7 @@ const UI_BY_LANG = {
     flatOnly: (method) => "measurement_method " + method + ": questa pagina scrive solo misure prese con il capo steso.",
     noPlace: (at) => at + ": nel modulo non c’è un posto per questo.",
     intentOnly: (field) => field + " (può dichiararlo solo il marchio o il produttore)",
-    otherCategory: (category) => "category " + category + ": questa pagina scrive solo camicie, t-shirt, maglioni e cardigan, pantaloni e jeans.",
+    otherCategory: (category) => "category " + category + ": questa pagina scrive solo camicie, t-shirt, maglioni e cardigan, giacche da abito e blazer, pantaloni e jeans.",
     mixedUnits: "units: il modulo usa una sola unità per tutto il file, e questo file mescola cm e in.",
     replaceForm: "Aprire un file sostituisce quello che c’è nel modulo. Continuare?",
     changeCategory: "Cambiare categoria svuota le misure che hai scritto. Continuare?",
@@ -1480,7 +1631,7 @@ const UI_BY_LANG = {
     flatOnly: (method) => "measurement_method " + method + " : cette page n’écrit que des mesures prises à plat.",
     noPlace: (at) => at + " : le formulaire n’a pas de place pour cela.",
     intentOnly: (field) => field + " (seuls la marque ou le fabricant peuvent l’indiquer)",
-    otherCategory: (category) => "category " + category + " : cette page n’écrit que des chemises, des t-shirts, des pulls et des cardigans, des pantalons et des jeans.",
+    otherCategory: (category) => "category " + category + " : cette page n’écrit que des chemises, des t-shirts, des pulls et des cardigans, des vestes de costume et des blazers, des pantalons et des jeans.",
     mixedUnits: "units : le formulaire utilise une seule unité pour tout le fichier, et ce fichier mélange cm et in.",
     replaceForm: "Ouvrir un fichier remplace le contenu du formulaire. Continuer ?",
     changeCategory: "Changer de catégorie vide les mesures saisies. Continuer ?",
@@ -1521,6 +1672,9 @@ const LISTING_BY_LANG = {
       back_length: "from the collar or neckband seam to the hem, along the centre",
       front_length: "from the highest point of the shoulder to the hem, straight down"
     },
+    whereJacket: {
+      waist_width: "side to side, level with the button worn closed"
+    },
     whereLegs: {
       waist_width: "side to side, top of the waistband, fastened",
       hip_width: "side to side, 20 cm below the top of the waistband",
@@ -1548,6 +1702,9 @@ const LISTING_BY_LANG = {
       back_length: "dalla cucitura del collo o dello scollo all’orlo, lungo il centro",
       front_length: "dal punto più alto della spalla all’orlo, in verticale"
     },
+    whereJacket: {
+      waist_width: "da un lato all’altro, all’altezza del bottone che si porta chiuso"
+    },
     whereLegs: {
       waist_width: "da un lato all’altro, sul bordo alto del cinturino, chiuso",
       hip_width: "da un lato all’altro, 20 cm sotto il bordo alto del cinturino",
@@ -1574,6 +1731,9 @@ const LISTING_BY_LANG = {
       sleeve_length: "de la couture d’épaule au bas de la manche",
       back_length: "de la couture du col ou de l’encolure à l’ourlet, au milieu",
       front_length: "du point le plus haut de l’épaule à l’ourlet, à la verticale"
+    },
+    whereJacket: {
+      waist_width: "d’un bord à l’autre, à la hauteur du bouton que l’on porte fermé"
     },
     whereLegs: {
       waist_width: "d’un bord à l’autre, en haut de la ceinture fermée",
@@ -1685,7 +1845,8 @@ const SIZE_SHAPES = {
 };
 
 function warnIfOtherSystem(label) {
-  const shape = SIZE_SHAPES[$("size_system").value];
+  let shape = SIZE_SHAPES[$("size_system").value];
+  if (shape === NUMBER_SIZE) shape = CATEGORIES[$("category").value].number_size || shape;
   const text = label.value.trim();
   label.closest(".sizeblock").querySelector(".size-warn").hidden = !shape || text === "" || shape.test(text);
 }
@@ -2147,7 +2308,8 @@ function show(doc, problems) {
    are already in the listing, and a file says more than a buyer needs to read. */
 function listingText(doc) {
   const legs = doc.category === "trousers" || doc.category === "jeans";
-  const where = legs ? LISTING.whereLegs : LISTING.where;
+  const jacket = doc.category === "tailoring" ? LISTING.whereJacket : {};
+  const where = legs ? LISTING.whereLegs : Object.assign({}, LISTING.where, jacket);
   /* a country is worth naming beside the number; "Letters" or "The brand's own" is not */
   const system = /^[A-Z]{2}$/.test(doc.size_system) ? doc.size_system : "";
   const sizes = doc.sizes.map(size => [LISTING.size(size.size_label, system)].concat(
