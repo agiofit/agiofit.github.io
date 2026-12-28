@@ -136,7 +136,8 @@ footer .legal{font-size:14.5px;color:var(--ink-70);display:flex;justify-content:
 /* the same page for two visitors: one who looks at how it works, one who came from a shop */
 html.from-shop .for-demo,html:not(.from-shop) .for-shop{display:none!important}
 html.single .for-many,html:not(.single) .for-single{display:none!important}
-html.lower .for-upper,html:not(.lower) .for-lower{display:none!important}
+/* a skirt is compared with the natural waist, as a shirt is, and has no legs */
+html.lower .for-upper:not(.for-skirt),html.lower:not(.skirt) .for-skirt,html:not(.lower) .for-lower,html.skirt .for-legs{display:none!important}
 
 .head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px 48px;align-items:baseline;padding:64px var(--edge) 56px}
 
@@ -341,11 +342,11 @@ td small{display:block;font-size:15px}
               <div class="field for-upper"><label for="m-neck_circumference">Collo</label><input type="text" inputmode="decimal" autocomplete="off" id="m-neck_circumference" data-key="neck_circumference"></div>
               <div class="field for-upper"><label for="m-shoulder_width">Spalle</label><input type="text" inputmode="decimal" autocomplete="off" id="m-shoulder_width" data-key="shoulder_width"></div>
               <div class="field for-upper"><label for="m-chest_circumference">Torace</label><input type="text" inputmode="decimal" autocomplete="off" id="m-chest_circumference" data-key="chest_circumference"></div>
-              <div class="field for-upper"><label for="m-waist_circumference">Vita</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
+              <div class="field for-upper for-skirt"><label for="m-waist_circumference">Vita</label><input type="text" inputmode="decimal" autocomplete="off" id="m-waist_circumference" data-key="waist_circumference"></div>
               <div class="field for-upper"><label for="m-arm_length">Braccio</label><input type="text" inputmode="decimal" autocomplete="off" id="m-arm_length" data-key="arm_length"></div>
-              <div class="field for-lower"><label for="m-trouser_waist_circumference">Vita dei pantaloni</label><input type="text" inputmode="decimal" autocomplete="off" id="m-trouser_waist_circumference" data-key="trouser_waist_circumference"></div>
+              <div class="field for-lower for-legs"><label for="m-trouser_waist_circumference">Vita dei pantaloni</label><input type="text" inputmode="decimal" autocomplete="off" id="m-trouser_waist_circumference" data-key="trouser_waist_circumference"></div>
               <div class="field for-lower"><label for="m-hip_circumference">Fianchi</label><input type="text" inputmode="decimal" autocomplete="off" id="m-hip_circumference" data-key="hip_circumference"></div>
-              <div class="field for-lower"><label for="m-inseam">Interno gamba</label><input type="text" inputmode="decimal" autocomplete="off" id="m-inseam" data-key="inseam"></div>
+              <div class="field for-lower for-legs"><label for="m-inseam">Interno gamba</label><input type="text" inputmode="decimal" autocomplete="off" id="m-inseam" data-key="inseam"></div>
               <div class="field"><label for="unit">Unità</label><select id="unit"><option value="cm">cm</option><option value="in">in</option></select></div>
               <!-- unlike the Fit Profile builder, this starts on an answer: the less certain one, and the
                    profile made here is not a file anyone keeps -->
@@ -1124,7 +1125,8 @@ function handed() {
     return { text, name: [cut.style_name, cut.brand].filter(n => typeof n === "string" && n).join(", "),
              sizes: cut.sizes.map(s => s.size_label).join(", "),
              single: cut.sizes.length === 1,
-             lower: ["trousers", "jeans", "skirts"].includes(cut.category) };
+             lower: ["trousers", "jeans", "skirts"].includes(cut.category),
+             skirt: cut.category === "skirts" };
   } catch { return false; }
 }
 const fromShop = () => document.documentElement.classList.contains("from-shop");
@@ -1135,6 +1137,7 @@ function arrive(garment) {
   document.documentElement.classList.toggle("single", garment.single);
   $("garment-sizes").textContent = (garment.single ? UI.size : UI.sizes) + garment.sizes.slice(0, 400);
   document.documentElement.classList.toggle("lower", garment.lower);
+  document.documentElement.classList.toggle("skirt", garment.skirt);
   $("status").textContent = UI.start;
   choosePerson(null, "");
   chooseGarment("file", garment.text);
@@ -1150,7 +1153,7 @@ async function reset() {
   started = false;
   const garment = handed();
   document.documentElement.classList.toggle("from-shop", Boolean(garment));
-  document.documentElement.classList.remove("lower", "single");
+  document.documentElement.classList.remove("lower", "skirt", "single");
   for (const a of document.querySelectorAll(".sitenav-lang a")) a.hash = garment ? location.hash : "";
   if (garment) { arrive(garment); return; }
   if (garment === false) stop(UI.cutBad);
