@@ -292,7 +292,7 @@ td small{display:block;font-size:15px}
 <div class="page">
   <main>
   <div class="head">
-    <h1><span class="for-demo"><span class="en">Try a comparison</span><span class="it">Prova un confronto</span><span class="fr">Essayez une comparaison</span></span><span class="for-shop"><span class="en">Find your size</span><span class="it">Trova la tua taglia</span><span class="fr">Trouvez votre taille</span></span></h1>
+    <h1><span class="for-demo"><span class="en">Try a comparison</span><span class="it">Prova un confronto</span><span class="fr">Essayez une comparaison</span></span><span class="for-shop"><span class="for-many"><span class="en">Find your size</span><span class="it">Trova la tua taglia</span><span class="fr">Trouvez votre taille</span></span><span class="for-single"><span class="en">Will it fit you?</span><span class="it">Ti va bene?</span><span class="fr">Est-ce qu’il vous va ?</span></span></span></h1>
     <p class="lede for-shop"><span class="en">The shop handed this page the measurements of the garment. Yours stay here: the shop cannot see them, and nothing is sent.</span><span class="it">Il negozio ha passato a questa pagina le misure del capo. Le tue restano qui: il negozio non le vede, e non viene inviato nulla.</span><span class="fr">La boutique a transmis à cette page les mesures du vêtement. Les vôtres restent ici : la boutique ne les voit pas, et rien n’est envoyé.</span></p>
     <p class="lede for-demo"><span class="en">Pick an invented person, or type your own measurements, and compare with a shirt. You see the size and the reasons; beside them, exactly what a shop would receive. It all runs in this page: no install, no sign-up, and nothing is sent.</span><span class="it">Scegli una persona inventata, o scrivi le tue misure, e fai il confronto con una camicia. Vedi la taglia e i motivi; accanto, esattamente ciò che riceverebbe un negozio. Avviene tutto in questa pagina: niente da installare, nessuna registrazione, e non viene inviato nulla.</span><span class="fr">Choisissez une personne inventée, ou écrivez vos mesures, et comparez avec une chemise. Vous voyez la taille et les raisons ; à côté, exactement ce que recevrait une boutique. Tout se passe dans cette page : rien à installer, pas d’inscription, et rien n’est envoyé.</span></p>
   </div>
@@ -382,7 +382,7 @@ td small{display:block;font-size:15px}
 
     <div class="panes" id="panes" hidden>
       <section class="answer" aria-labelledby="t-answer">
-        <h2 id="t-answer"><span class="for-demo"><span class="en">What you see</span><span class="it">Che cosa vedi tu</span><span class="fr">Ce que vous voyez</span></span><span class="for-shop"><span class="en">Your size</span><span class="it">La tua taglia</span><span class="fr">Votre taille</span></span></h2>
+        <h2 id="t-answer"><span class="for-demo"><span class="en">What you see</span><span class="it">Che cosa vedi tu</span><span class="fr">Ce que vous voyez</span></span><span class="for-shop"><span class="for-many"><span class="en">Your size</span><span class="it">La tua taglia</span><span class="fr">Votre taille</span></span><span class="for-single"><span class="en">The answer</span><span class="it">La risposta</span><span class="fr">La réponse</span></span></span></h2>
         <p class="pane-sub"><span class="en">The full answer, for the person only.</span><span class="it">La risposta completa, solo per la persona.</span><span class="fr">La réponse complète, pour la personne seulement.</span></p>
         <div id="answer"></div>
         <p class="back for-shop" id="back"></p>
@@ -500,6 +500,12 @@ const UI_BY_LANG = {
     cutBad: "The garment in this address could not be read. Go back to the shop and press the button again, or try this page with its example.",
     chooseFirst: "Choose first where your Fit Profile is, or type your measurements.",
     start: "The first answer takes a download of about 6 MB. After that it is immediate.",
+    size: "Size ",
+    fits: { yes: "It should fit you", partly: "As far as could be compared, yes", nearly: "Nearly: see the table",
+            no: "Not as it is", unclear: "The measurements cannot tell" },
+    answeredOne: (confidence) => "Confidence " + confidence + ". Change anything above and the answer follows.",
+    closest: (size) => size + " is only the closest: somewhere it is clearly too tight or too loose. Look at the table before you choose.",
+    decide: "Go back to the shop’s page to decide. Nothing is sent from here.",
     sizes: "Sizes ", nameless: "Garment without a name",
     back: (size) => size ? "Go back to the shop’s page and choose " + size + ". Nothing is sent from here." : "There is no size to choose here: the reasons are above.",
     notNumber: "Write just the number, such as 98 or 41.5.",
@@ -532,6 +538,12 @@ const UI_BY_LANG = {
     cutBad: "Non è stato possibile leggere il capo in questo indirizzo. Torna al negozio e premi di nuovo il pulsante, oppure prova questa pagina con il suo esempio.",
     chooseFirst: "Scegli prima dov’è il tuo Fit Profile, o scrivi le tue misure.",
     start: "La prima risposta scarica circa 6 MB. Dopo è immediato.",
+    size: "Taglia ",
+    fits: { yes: "Dovrebbe andarti bene", partly: "Per quanto si è potuto confrontare, sì", nearly: "Quasi: guarda la tabella",
+            no: "Così com’è, no", unclear: "Dalle misure non si può dire" },
+    answeredOne: (confidence) => "Confidenza " + confidence + ". Cambia qualcosa qui sopra e la risposta si aggiorna.",
+    closest: (size) => "La " + size + " è solo la più vicina: in qualche zona è chiaramente troppo stretta o troppo larga. Guarda la tabella prima di scegliere.",
+    decide: "Per decidere, torna alla pagina del negozio. Da qui non parte nulla.",
     sizes: "Taglie ", nameless: "Capo senza nome",
     back: (size) => size ? "Torna alla pagina del negozio e scegli la " + size + ". Da qui non parte nulla." : "Qui non c’è una taglia da scegliere: i motivi sono qui sopra.",
     notNumber: "Scrivi solo il numero, come 98 o 41,5.",
@@ -577,6 +589,12 @@ const UI_BY_LANG = {
     cutBad: "Le vêtement contenu dans cette adresse n’a pas pu être lu. Retournez à la boutique et pressez de nouveau le bouton, ou essayez cette page avec son exemple.",
     chooseFirst: "Choisissez d’abord où se trouve votre Fit Profile, ou écrivez vos mesures.",
     start: "La première réponse télécharge environ 6 Mo. Ensuite, c’est immédiat.",
+    size: "Taille ",
+    fits: { yes: "Il devrait vous aller", partly: "Pour ce qui a pu être comparé, oui", nearly: "Presque : voyez le tableau",
+            no: "Pas tel quel", unclear: "Les mesures ne permettent pas de le dire" },
+    answeredOne: (confidence) => "Confiance " + confidence + ". Changez quelque chose ci-dessus et la réponse suit.",
+    closest: (size) => "La taille " + size + " est seulement la plus proche : quelque part, elle est nettement trop serrée ou trop large. Regardez le tableau avant de choisir.",
+    decide: "Pour décider, retournez à la page de la boutique. Rien ne part d’ici.",
     sizes: "Tailles ", nameless: "Vêtement sans nom",
     back: (size) => size ? "Retournez à la page de la boutique et choisissez " + size + ". Rien ne part d’ici." : "Il n’y a pas de taille à choisir ici : les raisons sont ci-dessus.",
     notNumber: "Écrivez seulement le nombre, comme 98 ou 41,5.",
@@ -817,12 +835,25 @@ function stop(text, isProgram) {
   $("status").textContent = "";
 }
 
+/* A garment that exists in one size only, as second-hand ones do: which size to take is no question,
+   and the program names that one even when it is clearly wrong somewhere, saying so in a caveat. The
+   question is whether it fits, and the answer is read from the zones. */
+const single = () => document.documentElement.classList.contains("single");
+const has = (r, code) => r.caveats.some(c => c.code === code);
+function fits(r) {
+  const judged = (r.explanation || []).map(l => l.assessment).filter(a => a !== "unknown");
+  if (!judged.length) return "unclear";
+  if (!r.recommended_size || has(r, "closest_size_only") || judged.some(a => a.startsWith("too_"))) return "no";
+  if (judged.some(a => a !== "as_cut")) return "nearly";
+  return judged.length < r.explanation.length ? "partly" : "yes";
+}
 function showAnswer(r) {
   const box = $("answer");
   box.replaceChildren();
 
   const outcome = el("div", undefined, "outcome");
-  outcome.append(el("p", r.recommended_size || UI.noSize, r.recommended_size ? "size" : "size none"));
+  if (single()) outcome.append(el("p", UI.fits[fits(r)], "size none"));
+  else outcome.append(el("p", r.recommended_size || UI.noSize, r.recommended_size ? "size" : "size none"));
   const confidence = el("div", undefined, "confidence");
   const line = el("p");
   line.append(el("span", UI.confidence), el("b", r.confidence.toFixed(2)));
@@ -879,7 +910,8 @@ function showAnswer(r) {
     said.append(el("p", UI.codes, "table-note for-demo"));
     box.append(said);
   }
-  $("back").textContent = UI.back(r.recommended_size);
+  $("back").textContent = single() ? UI.decide
+    : has(r, "closest_size_only") ? UI.closest(r.recommended_size) : UI.back(r.recommended_size);
 }
 
 function showReport(text, level, isDefault) {
@@ -943,7 +975,9 @@ async function compareNow() {
     }, full.err.trim());
     $("stopped").hidden = true;
     $("panes").hidden = false;
-    $("status").textContent = UI.answered(report.recommended_size, report.confidence.toFixed(2));
+    $("status").textContent = single()
+      ? UI.fits[fits(report)] + ". " + UI.answeredOne(report.confidence.toFixed(2))
+      : UI.answered(report.recommended_size, report.confidence.toFixed(2));
   } catch (error) {
     console.error(error);
     python = null;    // Python may have stopped for good: the next comparison loads it again
@@ -1085,6 +1119,7 @@ function handed() {
     if (!cut.sizes.length || !cut.sizes.every(s => typeof s.size_label === "string")) return false;
     return { text, name: [cut.style_name, cut.brand].filter(n => typeof n === "string" && n).join(", "),
              sizes: cut.sizes.map(s => s.size_label).join(", "),
+             single: cut.sizes.length === 1,
              lower: ["trousers", "jeans", "skirts"].includes(cut.category) };
   } catch { return false; }
 }
@@ -1093,7 +1128,8 @@ const fromShop = () => document.documentElement.classList.contains("from-shop");
 /* The visitor from a shop: the garment is chosen, the person is not. */
 function arrive(garment) {
   $("garment-name").textContent = garment.name.slice(0, 200) || UI.nameless;
-  $("garment-sizes").textContent = UI.sizes + garment.sizes.slice(0, 400);
+  document.documentElement.classList.toggle("single", garment.single);
+  $("garment-sizes").textContent = (garment.single ? UI.size : UI.sizes) + garment.sizes.slice(0, 400);
   document.documentElement.classList.toggle("lower", garment.lower);
   $("status").textContent = UI.start;
   choosePerson(null, "");
@@ -1110,7 +1146,7 @@ async function reset() {
   started = false;
   const garment = handed();
   document.documentElement.classList.toggle("from-shop", Boolean(garment));
-  document.documentElement.classList.remove("lower");
+  document.documentElement.classList.remove("lower", "single");
   for (const a of document.querySelectorAll(".sitenav-lang a")) a.hash = garment ? location.hash : "";
   if (garment) { arrive(garment); return; }
   if (garment === false) stop(UI.cutBad);
