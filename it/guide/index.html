@@ -999,11 +999,11 @@ footer .demo-note{max-width:86ch;margin-bottom:28px;font-size:14.5px;color:var(-
 <span class="prompt">$</span> pip install agiofit
 <span class="prompt">$</span> python -m agiofit.cli fit-profile.json shirts.cut-profile.json explained
 
-<span class="cmt"># da un clone del repository: installazione e verifica (<!-- ref:tests -->164<!-- /ref:tests --> test, devono passare tutti)</span>
+<span class="cmt"># da un clone del repository: installazione e verifica (<!-- ref:tests -->178<!-- /ref:tests --> test, devono passare tutti)</span>
 <span class="prompt">$</span> cd agiofit/reference
 <span class="prompt">$</span> pip install -e ".[dev]"
 <span class="prompt">$</span> pytest
-<span class="out"><!-- ref:tests -->164<!-- /ref:tests --> passed</span>
+<span class="out"><!-- ref:tests -->178<!-- /ref:tests --> passed</span>
 
 <span class="cmt"># profilo maturo: senza livello vale quello della persona (result_only), qui si chiede explained</span>
 <span class="prompt">$</span> python -m agiofit.cli ../examples/profile-mature.json ../examples/cut-shirt.json explained
@@ -1045,7 +1045,7 @@ footer .demo-note{max-width:86ch;margin-bottom:28px;font-size:14.5px;color:var(-
 </main>
 
 <footer>
-  <p class="demo-note">Agio Fit v0.3, interfaccia dimostrativa: le risposte mostrate sono generate dall'implementazione di riferimento (agiofit@<!-- ref:commit -->415a02a<!-- /ref:commit -->); l'algoritmo non è normativo, la forma della risposta sì
+  <p class="demo-note">Agio Fit v0.3, interfaccia dimostrativa: le risposte mostrate sono generate dall'implementazione di riferimento (agiofit@<!-- ref:commit -->9df2c9b<!-- /ref:commit -->); l'algoritmo non è normativo, la forma della risposta sì
   </p>
   <div class="legal">
     <span>© 2026 Antonio Ferraioli. Agio Fit, un progetto personale di <a href="https://github.com/antferr">antferr</a>.</span>
@@ -1057,8 +1057,8 @@ footer .demo-note{max-width:86ch;margin-bottom:28px;font-size:14.5px;color:var(-
 <!-- reference-reports:start -->
 <script type="application/json" id="reference-reports">
 {
-  "commit": "415a02a",
-  "tests": 164,
+  "commit": "9df2c9b",
+  "tests": 178,
   "default_level": {
     "mature": "result_only",
     "cold-start": "result_only"

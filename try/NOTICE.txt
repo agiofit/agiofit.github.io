@@ -1,7 +1,7 @@
 What the page https://agiofit.org/try/ runs, unmodified and as published:
 
-agiofit-0.3.0-py3-none-any.whl
-  The Agio Fit reference implementation, from https://pypi.org/project/agiofit/0.3.0/
+agiofit-0.3.1-py3-none-any.whl
+  The Agio Fit reference implementation, from https://pypi.org/project/agiofit/0.3.1/
   Apache License 2.0. Source: https://github.com/agiofit/agiofit
 
 pyodide/
