@@ -39,6 +39,11 @@ written.
     _src/try/index.html                  ->  /try/  /it/try/  /fr/try/
     _src/ucp/index.html                  ->  /ucp/  /it/ucp/  /fr/ucp/
     _src/demo-shop/index.html            ->  /demo-shop/  /it/demo-shop/  /fr/demo-shop/
+    _src/how-to-measure/index.html       ->  /how-to-measure/  /it/how-to-measure/
+                                             /fr/how-to-measure/
+
+The last one takes its drawings and instructions from the Cut Profile builder's source, before the
+languages are taken apart: measuring_guide.py puts them where the page marks their places.
 """
 
 import ast
@@ -53,6 +58,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 sys.dont_write_bytecode = True    # importing it leaves no __pycache__ in this repository
+import measuring_guide
 import shop_answers
 
 ROOT = Path(__file__).resolve().parent
@@ -86,6 +92,7 @@ PAGES = {
     "try/index.html": "try/",
     "ucp/index.html": "ucp/",
     "demo-shop/index.html": "demo-shop/",
+    "how-to-measure/index.html": "how-to-measure/",
 }
 
 
@@ -324,7 +331,7 @@ def build_page(source: str, page: str, lang: str) -> str:
                r"\g<1>%s/%s\g<2>" % (SITE, out_path(page, lang)), h)
 
     # 4. every internal link is absolute, so a page works from any folder; and inside a
-    #    language folder the guide, builder, try, ucp and demo shop links point at that language's
+    #    language folder the guide, builder, try, ucp, demo shop and measuring links point at that language's
     #    pages, the builders under /builder/ included
     h = re.sub(r'href="(?!http|#|mailto|/)([^"]+)"', r'href="/\1"', h)
     if lang != "en":
@@ -333,6 +340,7 @@ def build_page(source: str, page: str, lang: str) -> str:
         h = h.replace('href="/try/"', 'href="/%s/try/"' % lang)
         h = h.replace('href="/ucp/"', 'href="/%s/ucp/"' % lang)
         h = h.replace('href="/demo-shop/"', 'href="/%s/demo-shop/"' % lang)
+        h = h.replace('href="/how-to-measure/"', 'href="/%s/how-to-measure/"' % lang)
         h = h.replace('href="/"', 'href="/%s/"' % lang)
         h = h.replace('href="/#schemas"', 'href="/%s/#schemas"' % lang)
 
@@ -382,6 +390,8 @@ class SelectOptions(HTMLParser):
 
 # the Cut Profile builder's source, under _src/, and the page it becomes
 CUT_BUILDER = "builder/cut-profile/index.html"
+# the page that takes its drawings and instructions from that source
+MEASURING = "how-to-measure/index.html"
 
 
 def check_builder() -> tuple:
@@ -598,6 +608,12 @@ def main() -> int:
             print(f"\n  Nothing written: {src} is missing\n")
             return 1
         text = src.read_text(encoding="utf-8")
+        if page == MEASURING:
+            try:
+                text = measuring_guide.fill(text, (SRC / CUT_BUILDER).read_text(encoding="utf-8"))
+            except (measuring_guide.Stop, OSError) as e:
+                print(f"\n  Nothing written: {page}: {e}\n")
+                return 1
         source_problems = check_svg_text_languages(text)
         if source_problems:
             print(f"\n  Nothing written: {page}")

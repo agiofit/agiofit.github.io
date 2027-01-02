@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment mesurer un vêtement, une mesure à la fois</title>
+<meta name="description" content="Où passe le mètre sur une chemise, un t-shirt, un pull, une veste, un manteau, un pantalon, un jean et une jupe : un dessin par mesure et une feuille à imprimer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agio Fit">
+<meta property="og:url" content="https://agiofit.org/fr/how-to-measure/">
+<meta property="og:title" content="Comment mesurer un vêtement, une mesure à la fois">
+<meta property="og:description" content="Où passe le mètre sur une chemise, un t-shirt, un pull, une veste, un manteau, un pantalon, un jean et une jupe : un dessin par mesure et une feuille à imprimer.">
+<meta property="og:image" content="https://agiofit.org/assets/social-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une chemise bleu clair posée à plat, la poitrine mesurée à 58 cm, et un ticket rose : la boutique reçoit la taille, 41, pas vos mensurations. À côté, le logo Agio Fit et les mots : un profil de bien-aller ouvert, qui reste à vous.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/zilla-slab-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/zilla-slab-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --ink:#1E2430;            /* brand night blue */
+  --ink-70:#4A5262;
+  --table:#E3E6E8;          /* the table a shirt is laid on */
+  --rule:#C9CDD0;
+  --slip:#F7B7C3;           /* the laundry's ticket: what belongs to the person */
+  --slip-lt:#FBD8DF;
+  --slip-line:#D9899A;
+  --biro:#1B2A6B;           /* and the pen it is written with */
+  --bad:#8E0017;
+  --edge:max(clamp(16px,2.4vw,36px),(100vw - 1680px)/2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{font-family:'Source Sans 3','Source Sans 3 Fallback',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--biro);outline-offset:3px}
+
+/* ---------- three languages: the source shows one at a time, build.py drops these rules ---------- */
+
+
+
+
+/* ---------- the site bar, shared by every page ---------- */
+.sitenav{line-height:1.5;background:#fff;
+  position:sticky;top:0;z-index:20}
+.sitenav-inner{padding:0 var(--edge);height:58px;
+  display:flex;align-items:center;gap:24px}
+.sitenav-mark{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:20px;color:var(--ink);
+  text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.sitenav-mark svg{display:block}
+.sitenav a.sitenav-link{font-size:16px;color:var(--ink);text-decoration:none;padding:6px 0}
+.sitenav a.sitenav-link:hover,.sitenav-gh:hover{text-decoration:underline;text-underline-offset:5px}
+.sitenav a.sitenav-link[aria-current]{font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.sitenav-lang{position:relative;display:flex;align-items:center;gap:2px;padding-left:18px;border-left:1px solid var(--rule);
+  font-size:14.5px}
+/* the buttons exist only in the source; build.py turns them into links */
+.sitenav-lang button{font:inherit;letter-spacing:inherit;border:0;background:none;cursor:pointer}
+.sitenav-lang a,.sitenav-lang button{padding:5px 6px;text-decoration:none;color:var(--ink)}
+.sitenav-lang a:hover,.sitenav-lang button:hover{color:var(--ink)}
+.sitenav-lang a[aria-current],.sitenav-lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sitenav-ver{font-size:16px;color:var(--ink-70);white-space:nowrap}
+.sitenav-gh{font-size:16px;color:var(--ink);text-decoration:none;padding:6px 0;white-space:nowrap}
+/* two rows below 840 px, no sideways scroll: mark, languages, badge and GitHub on top, the four links
+   below a rule; order only moves the boxes, so the tab order still follows the markup */
+@media(max-width:840px){
+  .sitenav-inner{flex-wrap:wrap;height:auto;column-gap:18px;row-gap:0}
+  .sitenav-mark{order:0;height:48px}
+  .sitenav-lang,.sitenav-ver,.sitenav-gh{order:1}
+  .sitenav-lang{margin-left:auto;border-left:0;padding-left:0}
+  .sitenav-inner::after{content:"";order:2;flex-basis:calc(100% + 2*var(--edge));height:1px;background:var(--rule);margin:0 calc(-1*var(--edge))}
+  .sitenav a.sitenav-link{order:3;height:40px;display:flex;align-items:center;padding:0}
+}
+@media(max-width:640px){
+  .sitenav-ver,.sitenav-gh{display:none}
+}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+[hidden]{display:none!important}
+
+/* The table a garment is laid on is grey, and the only colours are those of the cloth. What is pink belongs to
+   the person: the ticket a laundry staples to your shirts, with the number on it. The two never mix. */
+h1,h2,h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(38px,4.3vw,66px);line-height:1.02;letter-spacing:-.022em}
+h2{font-size:clamp(29px,3.1vw,44px);line-height:1.08}
+h3{font-size:23px;line-height:1.2;letter-spacing:-.005em}
+p,dd,li{text-wrap:pretty}
+.mono{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.9em}
+.lede{font-size:19px;line-height:1.5;max-width:56ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:1.5px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;
+  font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:#3A4358;border-color:#3A4358}
+
+/* ---------- a heading on the left, what it says on the right ---------- */
+.together{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:48px;padding:112px var(--edge) 0}
+.together>*{grid-column:2;max-width:760px}
+.together>h2{grid-column:1;grid-row:1/span 9}
+.together p{font-size:17.5px;line-height:1.55}
+.together>*+p,.together>p+*{margin-top:16px}
+.together>h2+*{margin-top:4px}
+.facts>div+div{margin-top:32px}
+.facts h3+p{margin-top:4px}
+.facts p{overflow-wrap:anywhere}
+.facts p+p{margin-top:10px}
+/* the command: on one line where it fits, wrapped on a phone rather than scrolling the page sideways */
+.cmd{padding:18px 20px;background:var(--table);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+
+footer{padding:120px var(--edge) 44px}
+/* the legal line, as on the home page */
+footer .legal{font-size:14.5px;color:var(--ink-70);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+@media(max-width:940px){
+  .together{grid-template-columns:minmax(0,1fr);padding-top:80px}
+  .together>*,.together>h2{grid-column:1;grid-row:auto}
+  .together>h2+*{margin-top:20px}
+}
+@media(max-width:640px){.lede{font-size:18px}.cmd{padding:14px;font-size:13px}}
+
+/* ---------- the drawings, as in the Cut Profile builder ---------- */
+:root{--pen:var(--ink);--light:#F1F3F4}
+.drawing :is(.cloth,.collar,.band){fill:#fff;stroke:var(--pen);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.drawing .collar-in,.drawing .leaf{fill:var(--light);stroke:var(--pen);stroke-width:1.1;stroke-linejoin:round}
+.drawing .collar-in{stroke:none}
+.drawing .inset{fill:none}
+.drawing :is(.hole,.seam){fill:none;stroke:var(--pen);stroke-width:.9;opacity:.7}
+.drawing .button{fill:#fff;stroke:var(--pen);stroke-width:.9}
+.drawing .dim{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-linecap:round}
+.drawing .dim.ext{stroke-width:.9;opacity:.6}
+.drawing .dim.round{stroke-dasharray:4 3.5}
+.drawing .badge{fill:var(--pen)}
+.drawing .badge-n{fill:#fff;font:600 11px 'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-variant-numeric:lining-nums}
+.cloths{position:absolute}
+
+/* ---------- the garments on the table: the one chosen opens onto the page ---------- */
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 48px;align-items:start;background:var(--table);padding:56px var(--edge) 0}
+.top .lede{margin-top:18px}
+.top .rules{padding-top:8px}
+.choose{grid-column:1/-1;margin-top:44px}
+.choose p{font-weight:600}
+.choose ul{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px calc(-1*clamp(6px,1vw,16px)) 0}
+.choose a{display:block;height:100%;padding:18px clamp(6px,1vw,16px) 16px;text-align:center;text-decoration:none;line-height:1.25}
+.choose a:hover{text-decoration:underline}
+.choose svg{display:block;width:100%;height:auto;margin-bottom:12px}
+.choose a[aria-current]{background:#fff;font-weight:600}
+
+.garment{padding:52px var(--edge) 0}
+.garment-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px}
+.garment-top p{margin-top:8px}
+.print{max-width:380px}
+.print small{display:block;margin-top:8px;font-size:15px;color:var(--ink-70)}
+.steps{list-style:none;margin-top:30px}
+.steps li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,4fr) minmax(0,7fr);gap:14px 40px;align-items:center;padding:20px 0;border-top:1px solid var(--rule)}
+.steps h3 small{margin-left:4px;font:400 15px 'Source Sans 3','Source Sans 3 Fallback',sans-serif;letter-spacing:0;color:var(--ink-70)}
+.what p{margin-top:4px;font-weight:600}
+.what p::first-letter{text-transform:uppercase}
+.how{max-width:66ch}
+.how em{font-style:normal}
+.pic{background:var(--table);aspect-ratio:10/7;padding:16px}
+.pic svg{display:block;width:100%;height:100%}
+.pic .dim{stroke:var(--bad);stroke-width:4}
+.pic .dim.ext{stroke-width:1.5}
+.pic .badge{fill:var(--bad)}
+.pic .near .dim{stroke-width:2}
+.pic svg:not(.near) :is(.badge,.badge-n){transform-box:fill-box;transform-origin:center;transform:scale(2)}
+
+.rules{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.rules strong,.wrong strong{display:block;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:21px;line-height:1.25;letter-spacing:-.005em}
+.wrong{list-style:none}
+.wrong li+li{margin-top:24px}
+@media(max-width:940px){
+  .top{grid-template-columns:minmax(0,1fr);padding-top:40px}
+  .top .rules{padding-top:32px}
+  .steps li{grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:start}
+  .steps .pic{grid-row:1/3}
+}
+@media(max-width:640px){
+  .choose ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .choose a{padding-block:12px;font-size:15.5px}
+  .garment{padding-top:36px}
+  .steps li{grid-template-columns:minmax(0,1fr)}
+  .steps .pic{grid-row:auto;max-width:320px}
+  .rules{grid-template-columns:minmax(0,1fr);gap:22px}
+}
+
+/* ---------- the sheet: on paper only, and nothing else goes there ---------- */
+.sheet{display:none}
+@page{margin:11mm 12mm}
+@media print{
+  body{font-size:10.5pt;line-height:1.35}
+  .sitenav,.top,.garment-top,.steps,.together,footer{display:none!important}
+  .garment{padding:0}
+  .garment+.garment{break-before:page}
+  .sheet{display:block;break-inside:avoid}
+  .sheet-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5pt solid var(--ink);padding-bottom:2.5mm}
+  .sheet-name{font:700 20pt/1.1 'Zilla Slab','Zilla Slab Fallback',serif;letter-spacing:-.012em}
+  .sheet-top>span+span{display:flex;align-items:center;gap:2mm;font-weight:600;font-size:12pt}
+  .sheet-top svg{width:7mm;height:7mm}
+  .unit{margin-top:2.5mm}
+  .unit i{display:inline-block;width:3.2mm;height:3.2mm;border:.8pt solid var(--ink);margin:0 1.2mm 0 3mm;vertical-align:-.4mm}
+  .laid{display:grid;grid-template-columns:6fr 4fr;gap:6mm;align-items:center;margin:2mm 0}
+  .laid svg{display:block;width:100%;height:auto;max-height:76mm}
+  .laid .dim{stroke-width:1.8}
+  .laid .badge{r:12px}
+  .laid .badge-n{font-size:16px}
+  .laid .rules{display:block}
+  .laid li+li{margin-top:1.6mm}
+  .laid strong{font:600 10.5pt/1.3 'Source Sans 3','Source Sans 3 Fallback',sans-serif;letter-spacing:0}
+  .sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sheet :is(td,th){border:.8pt solid var(--ink);padding:.6mm 2mm;text-align:start;font-weight:400}
+  .sheet th:first-child{width:67mm;border-left:0;padding-left:0}
+  .sheet td:last-child{border-right:0}
+  .sheet thead tr{height:8mm}
+  .sheet tbody tr{height:12.6mm}
+  .sheet thead th,.sheet tbody th{font-size:12pt;font-weight:600}
+  .sheet th :is(small,em){font:400 9.5pt/1.25 'Source Sans 3','Source Sans 3 Fallback',sans-serif}
+  .sheet th small{display:block;padding-left:6.6mm}
+  .sheet th b{display:inline-block;width:6.6mm;font:700 12pt/1 'Zilla Slab','Zilla Slab Fallback',serif}
+  .sheet-foot{display:flex;justify-content:space-between;gap:8mm;margin-top:2mm;font-size:9.5pt}
+  .sheet-foot span+span{text-align:end;white-space:nowrap}
+}
+</style>
+<link rel="canonical" href="https://agiofit.org/fr/how-to-measure/">
+<link rel="alternate" hreflang="en" href="https://agiofit.org/how-to-measure/">
+<link rel="alternate" hreflang="it" href="https://agiofit.org/it/how-to-measure/">
+<link rel="alternate" hreflang="fr" href="https://agiofit.org/fr/how-to-measure/">
+<link rel="alternate" hreflang="x-default" href="https://agiofit.org/how-to-measure/">
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site">
+  <div class="sitenav-inner">
+    <a class="sitenav-mark" href="/fr/"><svg width="22" height="22" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</a>
+    <a class="sitenav-link" href="/fr/">Aperçu</a>
+    <a class="sitenav-link" href="/fr/guide/">Guide</a>
+    <a class="sitenav-link" href="/fr/builder/">Builder</a>
+    <a class="sitenav-link" href="/fr/#schemas">Schémas</a>
+    <!-- build.py writes the three links of each page; these are the English page's -->
+    <div class="sitenav-lang" role="group" aria-label="Language / Lingua / Langue">
+      <a href="/how-to-measure/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+      <a href="/it/how-to-measure/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
+      <a href="/fr/how-to-measure/" hreflang="fr" lang="fr" aria-label="FR, Français" aria-current="true">FR</a>
+    </div>
+    <span class="sitenav-ver">v0.3 draft</span>
+    <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
+  </div>
+</nav>
+
+<!-- build.py fills the places marked here with the builder's drawings and instructions: measuring_guide.py says how -->
+<svg class="cloths" width="0" height="0" aria-hidden="true" focusable="false"><defs><g class="drawing" id="cloth-shirts"><path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/><path class="cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/><path class="cloth" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/><path class="collar-in" d="M270 81 Q300 64 330 81 L300 101 Z"/><path class="collar" d="M266 79 Q300 54 334 79 L330 81 Q300 64 270 81 Z"/><path class="collar" d="M266 79 L281 124 L300 101 L270 81 Z"/><path class="collar" d="M334 79 L319 124 L300 101 L330 81 Z"/><line class="seam" x1="293.5" y1="106" x2="293.5" y2="429"/><line class="seam" x1="306.5" y1="106" x2="306.5" y2="429"/><line class="seam" x1="75.6" y1="329.5" x2="118.3" y2="354.4"/><line class="seam" x1="524.4" y1="329.5" x2="481.7" y2="354.4"/><circle class="button" cx="300" cy="105" r="2.2"/><circle class="button" cx="300" cy="142" r="2.6"/><circle class="button" cx="300" cy="176" r="2.6"/><circle class="button" cx="300" cy="246" r="2.6"/><circle class="button" cx="300" cy="336" r="2.6"/><circle class="button" cx="300" cy="374" r="2.6"/><circle class="button" cx="91.9" cy="353.5" r="2.2"/><circle class="button" cx="508.1" cy="353.5" r="2.2"/></g><g class="drawing" id="cloth-tops"><path class="cloth" d="M190 104 L112 186 L148 222 L180 178 Q176 140 190 104 Z"/><path class="cloth" d="M410 104 L488 186 L452 222 L420 178 Q424 140 410 104 Z"/><path class="cloth" d="M262 82 L190 104 Q176 140 180 178 L184 404 L416 404 L420 178 Q424 140 410 104 L338 82 Q300 92 262 82 Z"/><path class="collar-in" d="M267 86 Q300 97 333 86 L338 82 Q300 124 262 82 Z"/><path class="band" d="M262 82 Q300 92 338 82 L333 86 Q300 97 267 86 Z"/><path class="band" d="M262 82 Q300 124 338 82 L334 88 Q300 134 266 88 Z"/><line class="seam" x1="117" y1="181" x2="153" y2="217"/><line class="seam" x1="483" y1="181" x2="447" y2="217"/><line class="seam" x1="184.3" y1="397" x2="415.7" y2="397"/></g><g class="drawing" id="cloth-knitwear"><path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/><path class="cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/><path class="band" d="M63.4 352.5 L110.2 377.4 L116.2 360.4 L71.9 336.6 Z"/><path class="band" d="M536.6 352.5 L489.8 377.4 L483.8 360.4 L528.1 336.6 Z"/><path class="cloth" d="M262 82 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L178 396 L422 396 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L338 82 Q300 92 262 82 Z"/><path class="band" d="M178.5 380 L421.5 380 L422 396 L178 396 Z"/><path class="collar-in" d="M267 86 Q300 97 333 86 L338 82 Q300 124 262 82 Z"/><path class="band" d="M262 82 Q300 92 338 82 L333 86 Q300 97 267 86 Z"/><path class="band" d="M262 82 Q300 124 338 82 L334 88 Q300 134 266 88 Z"/></g><g class="drawing" id="cloth-tailoring"><path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/><path class="cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/><path class="collar-in" d="M270 81 Q300 64 330 81 L330 200 L270 200 Z"/><path class="leaf" d="M230 330 L370 330 L372 408 Q300 413 228 408 Z"/><path class="cloth" d="M266 79 L197.7 100 C190 135 178 170 172.4 200 L183 284 L172 396 Q171.5 405 180 406 L248 413 C274 414 288 392 294 366 L308 326 L308 280 L270 81 Z"/><path class="collar" d="M270 81 L279 124 L261 138 L236 143 C242 190 266 244 308 280 Z"/><path class="cloth" d="M334 79 L402.3 100 C410 135 422 170 427.6 200 L417 284 L428 396 Q428.5 405 420 406 L352 413 C326 414 312 392 306 366 L292 326 L292 280 L330 81 Z"/><path class="collar" d="M330 81 L321 124 L339 138 L364 143 C358 190 334 244 292 280 Z"/><path class="collar" d="M266 79 Q300 54 334 79 L330 81 Q300 64 270 81 Z"/><path class="collar" d="M266 79 L245 124 L261 138 L279 124 L270 81 Z"/><path class="collar" d="M334 79 L355 124 L339 138 L321 124 L330 81 Z"/><path class="seam" d="M362 184 L394 178 L395 186 L363 192 Z"/><path class="seam" d="M190 334 L246 338 L246 352 L189 348 Z M410 334 L354 338 L354 352 L411 348 Z"/><circle class="button" cx="300" cy="284" r="3.4"/><circle class="button" cx="300" cy="322" r="3.4"/><circle class="button" cx="75.2" cy="347.4" r="2.2"/><circle class="button" cx="79.9" cy="338.6" r="2.2"/><circle class="button" cx="84.6" cy="329.8" r="2.2"/><circle class="button" cx="524.8" cy="347.4" r="2.2"/><circle class="button" cx="520.1" cy="338.6" r="2.2"/><circle class="button" cx="515.4" cy="329.8" r="2.2"/></g><g class="drawing" id="cloth-outerwear"><path class="cloth" d="M 216 92 L 111 290 L 155 313 L 199 178 C 204 150 213 122 216 92 Z"/><path class="cloth" d="M 384 92 L 489 290 L 445 313 L 401 178 C 396 150 387 122 384 92 Z"/><path class="collar-in" d="M276 76 Q300 60 324 76 L324 200 L276 200 Z"/><path class="cloth" d="M 272 74 L 216 92 C 213 122 204 150 199 178 L 188 424 Q 246 430 310 428 L 310 214 L 276 76 Z"/><path class="collar" d="M 276 76 L 283 112 L 262 122 L 246 124 C 254 160 278 196 310 214 Z"/><path class="cloth" d="M 328 74 L 384 92 C 387 122 396 150 401 178 L 412 424 Q 354 430 290 428 L 290 214 L 324 76 Z"/><path class="collar" d="M 324 76 L 317 112 L 338 122 L 354 124 C 346 160 322 196 290 214 Z"/><path class="collar" d="M272 74 Q300 51 328 74 L324 76 Q300 60 276 76 Z"/><path class="collar" d="M 272 74 L 252 112 L 262 122 L 283 112 L 276 76 Z"/><path class="collar" d="M 328 74 L 348 112 L 338 122 L 317 112 L 324 76 Z"/><path class="seam" d="M 207 306 L 249 310 L 249 322 L 206.5 318 Z"/><path class="seam" d="M 393 306 L 351 310 L 351 322 L 393.5 318 Z"/><circle class="button" cx="300" cy="228" r="3.2"/><circle class="button" cx="300" cy="270" r="3.2"/><circle class="button" cx="300" cy="312" r="3.2"/></g><g class="drawing" id="cloth-trousers"><path class="cloth" d="M216 44 L384 44 L384 60 C392 92 401 126 404 160 L386 428 L307 428 L300 160 L293 428 L214 428 L196 160 C199 126 208 92 216 60 Z"/><line class="seam" x1="216" y1="60" x2="384" y2="60"/><line class="seam" x1="300" y1="60" x2="300" y2="152"/><path class="seam" d="M313 60 V124 Q313 140 300 146"/><path class="seam" d="M236 60 Q240 96 206 106"/><path class="seam" d="M364 60 Q360 96 394 106"/><line class="seam" x1="213.5" y1="421" x2="293.2" y2="421"/><line class="seam" x1="306.8" y1="421" x2="386.5" y2="421"/><circle class="button" cx="290" cy="52" r="3"/></g><g class="drawing" id="cloth-skirts"><path class="cloth" d="M194 44 L406 44 L406 61 C424 92 443 122 445.5 156 L451 424 Q300 432 149 424 L154.5 156 C157 122 176 92 194 61 Z"/><line class="seam" x1="194" y1="61" x2="406" y2="61"/><path class="seam" d="M246 61 L240 112 M354 61 L360 112"/><path class="seam" d="M149.2 416 Q300 424 450.8 416"/></g></defs></svg>
+
+<div class="page">
+  <main>
+  <div class="top">
+    <div class="intro"><h1>Comment mesurer un vêtement</h1>
+    <p class="lede">Il faut une table et un mètre de couturière, le modèle souple. Deux personnes qui mesurent le même vêtement devraient lire le même chiffre : cette page dit où placer le mètre.</p></div>
+    <ol class="rules"><li><strong>Fermez et posez à plat</strong>Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</li><li><strong>Écrivez ce que vous lisez</strong>Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</li><li><strong>Dans le doute, laissez vide</strong>Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</li><li><strong>Revérifiez les décisives</strong>Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</li></ol>
+    <nav class="choose" aria-labelledby="choose-t">
+      <p id="choose-t">Quel vêtement avez-vous devant vous ?</p>
+      <ul>
+        <li><a href="#shirts"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/></svg>Chemise</a></li>
+        <li><a href="#tops"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/></svg>T-shirt</a></li>
+        <li><a href="#knitwear"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/></svg>Pull</a></li>
+        <li><a href="#tailoring"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/></svg>Veste</a></li>
+        <li><a href="#outerwear"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/></svg>Manteau</a></li>
+        <li><a href="#trousers"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/></svg>Pantalon</a></li>
+        <li><a href="#skirts"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/></svg>Jupe</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="garment" id="shirts">
+    <div class="garment-top">
+      <div><h2>Chemise</h2><p>Poitrine et taille font la moitié du tour ; le col, le tour complet.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Imprimer la feuille</button><small>Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="6 26 162 122" aria-hidden="true" focusable="false"><path class="dim round" d="M268 80 Q300 59 332 80"/><rect class="inset" x="6" y="26" width="162" height="122" rx="6"/><path class="leaf" d="M32 90.7 Q87 107.5 142 90.7 L152 52 Q87 72 22 52 Z"/><path class="band" d="M18 86 Q87 112 156 86 L156 100 Q87 126 18 100 Z"/><circle class="button" cx="27" cy="96" r="3.2"/><rect class="hole" x="140" y="94" width="14" height="4" rx="2"/><path class="dim round" d="M27 96 Q87 115.5 147 96"/><circle class="badge" cx="77" cy="130" r="8"/><text class="badge-n" x="77" y="130" text-anchor="middle" dominant-baseline="central">1</text></svg></div>
+        <div class="what"><h3>Col <small>décisive</small></h3><p>tour complet, col ouvert</p></div>
+        <p class="how">Contrairement au reste du vêtement, le col se mesure ouvert. Une fois le col posé à plat, on mesure le long de la ligne médiane du pied de col, la bande cousue à l’encolure et non le col rabattu, du centre du bouton au centre de la boutonnière, ou entre les centres des deux parties d’un bouton-pression. C’est la circonférence entière, pas la moitié, bien que le vêtement soit à plat.<em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Épaules <small>décisive</small></h3><p>de couture à couture, dans le dos</p></div>
+        <p class="how">D’une couture d’épaule à l’autre, dans le dos. Un vêtement raglan ou kimono n’a pas de coutures d’épaule et doit omettre cette mesure plutôt que l’estimer. Il en va de même pour un vêtement dont la couture d’épaule descend sur le bras : la couture n’est alors pas là où finit l’épaule, et le nombre décrirait la couture plutôt que l’ajustement.<em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim" x1="172.4" y1="209" x2="427.6" y2="209"/><path class="dim" d="M168.4 213 L176.4 205 M423.6 213 L431.6 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Poitrine</h3><p>environ 2 cm sous l’emmanchure</p></div>
+        <p class="how">En largeur, d’un bord latéral du vêtement à l’autre, à environ 2 cm sous l’emmanchure. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/><path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/><circle class="badge" cx="300" cy="300" r="8"/><text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Largeur à la taille</h3><p>au point le plus étroit, ou à mi-hauteur si le vêtement est droit</p></div>
+        <p class="how">Sur une chemise ou un haut, en largeur au point le plus étroit ; si le vêtement ne se resserre pas, à mi-chemin entre l’emmanchure et l’ourlet. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">5</text></g></svg></div>
+        <div class="what"><h3>Manche</h3><p>de la couture d’épaule au poignet ; si elle est courte, laissez vide</p></div>
+        <p class="how">De la couture d’épaule au bord du poignet, ou de l’ourlet sur une manche qui n’en a pas, en suivant la manche. Sur une manche raglan ou kimono, ou montée sur une épaule tombante, cette mesure doit être omise. Prise depuis le départ de la manche, elle serait comparée à un bras mesuré depuis la pointe de l’épaule, et jugée fausse de toute la différence.<em> Omettez-la sur une chemise à manches courtes : elle serait comparée à la longueur d’un bras.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="468 26 126 122" aria-hidden="true" focusable="false"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 101 Q498 106 505 106 Q528 113 551 106 Q558 106 558 101 L558 69 L566 74 L574 61 L556 47 L540 42 L516 42 Z"/><path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/><path class="seam" d="M499 55 H557"/><line class="dim" x1="528" y1="45.5" x2="528" y2="109.5"/><path class="dim" d="M524 49.5 L532 41.5 M524 113.5 L532 105.5"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">6</text></svg></div>
+        <div class="what"><h3>Longueur dos</h3><p>de la couture du col à l’ourlet, au milieu</p></div>
+        <p class="how">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Le calcul de la taille n’utilise pas les deux longueurs : elles servent à qui compare ce vêtement avec un des siens.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim" x1="268" y1="78" x2="268" y2="416.6"/><path class="dim" d="M264 82 L272 74 M264 420.6 L272 412.6"/><circle class="badge" cx="268" cy="250" r="8"/><text class="badge-n" x="268" y="250" text-anchor="middle" dominant-baseline="central">7</text></g></svg></div>
+        <div class="what"><h3>Longueur devant</h3><p>du point le plus haut de l’épaule à l’ourlet</p></div>
+        <p class="how">Sur le devant, parallèlement à la ligne médiane, du point le plus haut de l’épaule, là où la couture d’épaule rejoint le col, jusqu’au bord inférieur de l’ourlet.<em> Elle part d’un autre point que la longueur dos : sur un même vêtement, les deux diffèrent de quelques centimètres.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Feuille de mesure: Chemise</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Le mètre est en</strong><i></i>cm<i></i>pouces</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><path class="dim round" d="M268 80 Q300 59 332 80"/><line class="dim lead" x1="264" y1="75" x2="170" y2="64"/><rect class="inset" x="6" y="26" width="162" height="122" rx="6"/><path class="leaf" d="M32 90.7 Q87 107.5 142 90.7 L152 52 Q87 72 22 52 Z"/><path class="band" d="M18 86 Q87 112 156 86 L156 100 Q87 126 18 100 Z"/><circle class="button" cx="27" cy="96" r="3.2"/><rect class="hole" x="140" y="94" width="14" height="4" rx="2"/><path class="dim round" d="M27 96 Q87 115.5 147 96"/><circle class="badge" cx="77" cy="130" r="8"/><text class="badge-n" x="77" y="130" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="172.4" y1="209" x2="427.6" y2="209"/><path class="dim" d="M168.4 213 L176.4 205 M423.6 213 L431.6 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/><path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/><circle class="badge" cx="300" cy="300" r="8"/><text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">5</text></g><g class="m"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 101 Q498 106 505 106 Q528 113 551 106 Q558 106 558 101 L558 69 L566 74 L574 61 L556 47 L540 42 L516 42 Z"/><path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/><path class="seam" d="M499 55 H557"/><line class="dim" x1="528" y1="45.5" x2="528" y2="109.5"/><path class="dim" d="M524 49.5 L532 41.5 M524 113.5 L532 105.5"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">6</text></g><g class="m"><line class="dim" x1="268" y1="78" x2="268" y2="416.6"/><path class="dim" d="M264 82 L272 74 M264 420.6 L272 412.6"/><circle class="badge" cx="268" cy="250" r="8"/><text class="badge-n" x="268" y="250" text-anchor="middle" dominant-baseline="central">7</text></g></svg><ol class="rules"><li><strong>Fermez et posez à plat</strong>Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</li><li><strong>Écrivez ce que vous lisez</strong>Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</li><li><strong>Dans le doute, laissez vide</strong>Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</li><li><strong>Revérifiez les décisives</strong>Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Vêtement <em>nom ou code</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taille <em>comme sur l’étiquette : IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Extensible ? <em>non, un peu, nettement, beaucoup</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Col <em>(décisive)</em><small>tour complet, col ouvert</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Épaules <em>(décisive)</em><small>de couture à couture, dans le dos</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Poitrine<small>environ 2 cm sous l’emmanchure</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Largeur à la taille<small>au point le plus étroit, ou à mi-hauteur si le vêtement est droit</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Manche<small>de la couture d’épaule au poignet ; si elle est courte, laissez vide</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>6</b>Longueur dos<small>de la couture du col à l’ourlet, au milieu</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>7</b>Longueur devant<small>du point le plus haut de l’épaule à l’ourlet</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Une colonne par taille, ou par pièce unique. Poitrine et taille font la moitié du tour ; le col, le tour complet.</span><span>Instructions : agiofit.org/fr/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="tops">
+    <div class="garment-top">
+      <div><h2>T-shirt</h2><p>Poitrine, taille et ourlet font la moitié du tour.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Imprimer la feuille</button><small>Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="180.2" y1="190" x2="419.8" y2="190"/><path class="dim" d="M176.2 194 L184.2 186 M415.8 194 L423.8 186"/><circle class="badge" cx="300" cy="190" r="8"/><text class="badge-n" x="300" y="190" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Poitrine <small>décisive</small></h3><p>environ 2 cm sous l’emmanchure</p></div>
+        <p class="how">En largeur, d’un bord latéral du vêtement à l’autre, à environ 2 cm sous l’emmanchure.<em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim ext" x1="190" y1="33" x2="190" y2="97"/><line class="dim ext" x1="410" y1="33" x2="410" y2="97"/><line class="dim" x1="190" y1="40" x2="410" y2="40"/><path class="dim" d="M186 44 L194 36 M406 44 L414 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Épaules</h3><p>de couture à couture, dans le dos</p></div>
+        <p class="how">D’une couture d’épaule à l’autre, dans le dos. Un vêtement raglan ou kimono n’a pas de coutures d’épaule et doit omettre cette mesure plutôt que l’estimer. Il en va de même pour un vêtement dont la couture d’épaule descend sur le bras : la couture n’est alors pas là où finit l’épaule, et le nombre décrirait la couture plutôt que l’ajustement.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="182" y1="291" x2="418" y2="291"/><path class="dim" d="M178 295 L186 287 M414 295 L422 287"/><circle class="badge" cx="300" cy="291" r="8"/><text class="badge-n" x="300" y="291" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Largeur à la taille</h3><p>au point le plus étroit, ou à mi-hauteur si le vêtement est droit</p></div>
+        <p class="how">Sur une chemise ou un haut, en largeur au point le plus étroit ; si le vêtement ne se resserre pas, à mi-chemin entre l’emmanchure et l’ourlet. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="183.8" y1="389" x2="416.2" y2="389"/><path class="dim" d="M179.8 393 L187.8 385 M412.2 393 L420.2 385"/><circle class="badge" cx="300" cy="389" r="8"/><text class="badge-n" x="300" y="389" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Hanches</h3><p>à l’ourlet</p></div>
+        <p class="how">Sur les hauts, en largeur à l’ourlet. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="468 26 126 122" aria-hidden="true" focusable="false"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L480 65 L490 75 L498 69 L498 108 L558 108 L558 69 L566 75 L576 65 L556 47 L542 41 Q528 47 514 41 Z"/><path class="band" d="M514 41 Q528 47 542 41 L540 38 Q528 43 516 38 Z"/><line class="seam" x1="498" y1="105" x2="558" y2="105"/><line class="dim" x1="528" y1="44" x2="528" y2="108"/><path class="dim" d="M524 48 L532 40 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></svg></div>
+        <div class="what"><h3>Longueur dos</h3><p>de la couture du col à l’ourlet, au milieu</p></div>
+        <p class="how">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Le calcul de la taille n’utilise pas les deux longueurs : elles servent à qui compare ce vêtement avec un des siens.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="262" y1="82" x2="262" y2="404"/><path class="dim" d="M258 86 L266 78 M258 408 L266 400"/><circle class="badge" cx="262" cy="240" r="8"/><text class="badge-n" x="262" y="240" text-anchor="middle" dominant-baseline="central">6</text></g></svg></div>
+        <div class="what"><h3>Longueur devant</h3><p>du point le plus haut de l’épaule à l’ourlet</p></div>
+        <p class="how">Sur le devant, parallèlement à la ligne médiane, du point le plus haut de l’épaule, là où la couture d’épaule rejoint le col, jusqu’au bord inférieur de l’ourlet.<em> Elle part d’un autre point que la longueur dos : sur un même vêtement, les deux diffèrent de quelques centimètres.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Feuille de mesure: T-shirt</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Le mètre est en</strong><i></i>cm<i></i>pouces</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="180.2" y1="190" x2="419.8" y2="190"/><path class="dim" d="M176.2 194 L184.2 186 M415.8 194 L423.8 186"/><circle class="badge" cx="300" cy="190" r="8"/><text class="badge-n" x="300" y="190" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim ext" x1="190" y1="33" x2="190" y2="97"/><line class="dim ext" x1="410" y1="33" x2="410" y2="97"/><line class="dim" x1="190" y1="40" x2="410" y2="40"/><path class="dim" d="M186 44 L194 36 M406 44 L414 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="182" y1="291" x2="418" y2="291"/><path class="dim" d="M178 295 L186 287 M414 295 L422 287"/><circle class="badge" cx="300" cy="291" r="8"/><text class="badge-n" x="300" y="291" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim" x1="183.8" y1="389" x2="416.2" y2="389"/><path class="dim" d="M179.8 393 L187.8 385 M412.2 393 L420.2 385"/><circle class="badge" cx="300" cy="389" r="8"/><text class="badge-n" x="300" y="389" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L480 65 L490 75 L498 69 L498 108 L558 108 L558 69 L566 75 L576 65 L556 47 L542 41 Q528 47 514 41 Z"/><path class="band" d="M514 41 Q528 47 542 41 L540 38 Q528 43 516 38 Z"/><line class="seam" x1="498" y1="105" x2="558" y2="105"/><line class="dim" x1="528" y1="44" x2="528" y2="108"/><path class="dim" d="M524 48 L532 40 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></g><g class="m"><line class="dim" x1="262" y1="82" x2="262" y2="404"/><path class="dim" d="M258 86 L266 78 M258 408 L266 400"/><circle class="badge" cx="262" cy="240" r="8"/><text class="badge-n" x="262" y="240" text-anchor="middle" dominant-baseline="central">6</text></g></svg><ol class="rules"><li><strong>Fermez et posez à plat</strong>Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</li><li><strong>Écrivez ce que vous lisez</strong>Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</li><li><strong>Dans le doute, laissez vide</strong>Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</li><li><strong>Revérifiez les décisives</strong>Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Vêtement <em>nom ou code</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taille <em>comme sur l’étiquette : IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Extensible ? <em>non, un peu, nettement, beaucoup</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Poitrine <em>(décisive)</em><small>environ 2 cm sous l’emmanchure</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Épaules<small>de couture à couture, dans le dos</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Largeur à la taille<small>au point le plus étroit, ou à mi-hauteur si le vêtement est droit</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Hanches<small>à l’ourlet</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Longueur dos<small>de la couture du col à l’ourlet, au milieu</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>6</b>Longueur devant<small>du point le plus haut de l’épaule à l’ourlet</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Une colonne par taille, ou par pièce unique. Poitrine, taille et ourlet font la moitié du tour.</span><span>Instructions : agiofit.org/fr/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="knitwear">
+    <div class="garment-top">
+      <div><h2>Pull ou cardigan</h2><p>Poitrine et taille font la moitié du tour.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Imprimer la feuille</button><small>Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim" x1="173.2" y1="209" x2="426.8" y2="209"/><path class="dim" d="M169.2 213 L177.2 205 M422.8 213 L430.8 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Poitrine <small>décisive</small></h3><p>environ 2 cm sous l’emmanchure</p></div>
+        <p class="how">En largeur, d’un bord latéral du vêtement à l’autre, à environ 2 cm sous l’emmanchure.<em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/><path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/><circle class="badge" cx="300" cy="300" r="8"/><text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Largeur à la taille</h3><p>au point le plus étroit, ou à mi-hauteur si le vêtement est droit</p></div>
+        <p class="how">Sur une chemise ou un haut, en largeur au point le plus étroit ; si le vêtement ne se resserre pas, à mi-chemin entre l’emmanchure et l’ourlet. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Épaules</h3><p>de couture à couture, dans le dos</p></div>
+        <p class="how">D’une couture d’épaule à l’autre, dans le dos. Un vêtement raglan ou kimono n’a pas de coutures d’épaule et doit omettre cette mesure plutôt que l’estimer. Il en va de même pour un vêtement dont la couture d’épaule descend sur le bras : la couture n’est alors pas là où finit l’épaule, et le nombre décrirait la couture plutôt que l’ajustement.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Manche</h3><p>de la couture d’épaule au bas de la manche</p></div>
+        <p class="how">De la couture d’épaule au bord du poignet, ou de l’ourlet sur une manche qui n’en a pas, en suivant la manche. Sur une manche raglan ou kimono, ou montée sur une épaule tombante, cette mesure doit être omise. Prise depuis le départ de la manche, elle serait comparée à un bras mesuré depuis la pointe de l’épaule, et jugée fausse de toute la différence.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="468 26 126 122" aria-hidden="true" focusable="false"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 108 L558 108 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/><path class="band" d="M514 41 Q528 47 542 41 L540 37 Q528 42 516 37 Z"/><path class="band" d="M498 103 H558 V108 H498 Z"/><line class="dim" x1="528" y1="44" x2="528" y2="108"/><path class="dim" d="M524 48 L532 40 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></svg></div>
+        <div class="what"><h3>Longueur dos</h3><p>de la couture du col à l’ourlet, au milieu</p></div>
+        <p class="how">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Le calcul de la taille n’utilise pas les deux longueurs : elles servent à qui compare ce vêtement avec un des siens.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim" x1="262" y1="82" x2="262" y2="396"/><path class="dim" d="M258 86 L266 78 M258 400 L266 392"/><circle class="badge" cx="262" cy="250" r="8"/><text class="badge-n" x="262" y="250" text-anchor="middle" dominant-baseline="central">6</text></g></svg></div>
+        <div class="what"><h3>Longueur devant</h3><p>du point le plus haut de l’épaule à l’ourlet</p></div>
+        <p class="how">Sur le devant, parallèlement à la ligne médiane, du point le plus haut de l’épaule, là où la couture d’épaule rejoint le col, jusqu’au bord inférieur de l’ourlet.<em> Elle part d’un autre point que la longueur dos : sur un même vêtement, les deux diffèrent de quelques centimètres.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Feuille de mesure: Pull ou cardigan</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Le mètre est en</strong><i></i>cm<i></i>pouces</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim" x1="173.2" y1="209" x2="426.8" y2="209"/><path class="dim" d="M169.2 213 L177.2 205 M422.8 213 L430.8 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/><path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/><circle class="badge" cx="300" cy="300" r="8"/><text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 108 L558 108 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/><path class="band" d="M514 41 Q528 47 542 41 L540 37 Q528 42 516 37 Z"/><path class="band" d="M498 103 H558 V108 H498 Z"/><line class="dim" x1="528" y1="44" x2="528" y2="108"/><path class="dim" d="M524 48 L532 40 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></g><g class="m"><line class="dim" x1="262" y1="82" x2="262" y2="396"/><path class="dim" d="M258 86 L266 78 M258 400 L266 392"/><circle class="badge" cx="262" cy="250" r="8"/><text class="badge-n" x="262" y="250" text-anchor="middle" dominant-baseline="central">6</text></g></svg><ol class="rules"><li><strong>Fermez et posez à plat</strong>Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</li><li><strong>Écrivez ce que vous lisez</strong>Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</li><li><strong>Dans le doute, laissez vide</strong>Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</li><li><strong>Revérifiez les décisives</strong>Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Vêtement <em>nom ou code</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taille <em>comme sur l’étiquette : IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Extensible ? <em>non, un peu, nettement, beaucoup</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Poitrine <em>(décisive)</em><small>environ 2 cm sous l’emmanchure</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Largeur à la taille<small>au point le plus étroit, ou à mi-hauteur si le vêtement est droit</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Épaules<small>de couture à couture, dans le dos</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Manche<small>de la couture d’épaule au bas de la manche</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Longueur dos<small>de la couture du col à l’ourlet, au milieu</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>6</b>Longueur devant<small>du point le plus haut de l’épaule à l’ourlet</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Une colonne par taille, ou par pièce unique. Poitrine et taille font la moitié du tour.</span><span>Instructions : agiofit.org/fr/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="tailoring">
+    <div class="garment-top">
+      <div><h2>Veste de costume ou blazer</h2><p>Poitrine et taille font la moitié du tour.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Imprimer la feuille</button><small>Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim" x1="173.5" y1="209" x2="426.5" y2="209"/><path class="dim" d="M169.5 213 L177.5 205 M422.5 213 L430.5 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Poitrine <small>décisive</small></h3><p>environ 2 cm sous l’emmanchure</p></div>
+        <p class="how">En largeur, d’un bord latéral du vêtement à l’autre, à environ 2 cm sous l’emmanchure.<em> Boutonnez la veste, posez-la sur le dos et lissez bien le devant.</em> <em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Épaules <small>décisive</small></h3><p>de couture à couture, dans le dos</p></div>
+        <p class="how">D’une couture d’épaule à l’autre, dans le dos. Un vêtement raglan ou kimono n’a pas de coutures d’épaule et doit omettre cette mesure plutôt que l’estimer. Il en va de même pour un vêtement dont la couture d’épaule descend sur le bras : la couture n’est alors pas là où finit l’épaule, et le nombre décrirait la couture plutôt que l’ajustement.<em> Retournez la veste, dos vers le haut. C’est la couture où commence la manche qui compte, même si l’épaulette va plus loin.</em> <em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim" x1="183" y1="284" x2="417" y2="284"/><path class="dim" d="M179 288 L187 280 M413 288 L421 280"/><circle class="badge" cx="321" cy="284" r="8"/><text class="badge-n" x="321" y="284" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Largeur à la taille</h3><p>à la hauteur du bouton que l’on porte fermé</p></div>
+        <p class="how">Sur une veste de costume, en largeur à la hauteur du bouton que l’on porte fermé : celui du haut s’il y en a deux, celui du milieu s’il y en a trois. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Manche</h3><p>de la couture d’épaule au bas de la manche</p></div>
+        <p class="how">De la couture d’épaule au bord du poignet, ou de l’ourlet sur une manche qui n’en a pas, en suivant la manche. Sur une manche raglan ou kimono, ou montée sur une épaule tombante, cette mesure doit être omise. Prise depuis le départ de la manche, elle serait comparée à un bras mesuré depuis la pointe de l’épaule, et jugée fausse de toute la différence.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="468 26 126 122" aria-hidden="true" focusable="false"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L501 86 L497 108 L559 108 L555 86 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/><path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/><path class="seam" d="M507 92 L505 108 M549 92 L551 108"/><line class="dim" x1="528" y1="45.5" x2="528" y2="108"/><path class="dim" d="M524 49.5 L532 41.5 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></svg></div>
+        <div class="what"><h3>Longueur dos</h3><p>de la couture du col à l’ourlet, au milieu</p></div>
+        <p class="how">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Relevez le col de la veste : la couture est dessous.</em> <em> Le calcul de la taille n’utilise pas cette longueur : elle sert à qui compare ce vêtement avec un des siens.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Feuille de mesure: Veste de costume ou blazer</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Le mètre est en</strong><i></i>cm<i></i>pouces</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim" x1="173.5" y1="209" x2="426.5" y2="209"/><path class="dim" d="M169.5 213 L177.5 205 M422.5 213 L430.5 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="183" y1="284" x2="417" y2="284"/><path class="dim" d="M179 288 L187 280 M413 288 L421 280"/><circle class="badge" cx="321" cy="284" r="8"/><text class="badge-n" x="321" y="284" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L501 86 L497 108 L559 108 L555 86 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/><path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/><path class="seam" d="M507 92 L505 108 M549 92 L551 108"/><line class="dim" x1="528" y1="45.5" x2="528" y2="108"/><path class="dim" d="M524 49.5 L532 41.5 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></g></svg><ol class="rules"><li><strong>Fermez et posez à plat</strong>Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</li><li><strong>Écrivez ce que vous lisez</strong>Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</li><li><strong>Dans le doute, laissez vide</strong>Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</li><li><strong>Revérifiez les décisives</strong>Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Vêtement <em>nom ou code</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taille <em>comme sur l’étiquette : IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Extensible ? <em>non, un peu, nettement, beaucoup</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Poitrine <em>(décisive)</em><small>environ 2 cm sous l’emmanchure</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Épaules <em>(décisive)</em><small>de couture à couture, dans le dos</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Largeur à la taille<small>à la hauteur du bouton que l’on porte fermé</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Manche<small>de la couture d’épaule au bas de la manche</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Longueur dos<small>de la couture du col à l’ourlet, au milieu</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Une colonne par taille, ou par pièce unique. Poitrine et taille font la moitié du tour.</span><span>Instructions : agiofit.org/fr/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="outerwear">
+    <div class="garment-top">
+      <div><h2>Manteau ou blouson</h2><p>La poitrine fait la moitié du tour.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Imprimer la feuille</button><small>Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim" x1="198.7" y1="185" x2="401.3" y2="185"/><path class="dim" d="M194.7 189 L202.7 181 M397.3 189 L405.3 181"/><circle class="badge" cx="224" cy="185" r="8"/><text class="badge-n" x="224" y="185" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Poitrine <small>décisive</small></h3><p>environ 2 cm sous l’emmanchure</p></div>
+        <p class="how">En largeur, d’un bord latéral du vêtement à l’autre, à environ 2 cm sous l’emmanchure.<em> Fermez le manteau, posez-le sur le dos et lissez le devant, sans écraser le rembourrage s’il y en a un.</em> <em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim ext" x1="216" y1="33" x2="216" y2="85"/><line class="dim ext" x1="384" y1="33" x2="384" y2="85"/><line class="dim" x1="216" y1="40" x2="384" y2="40"/><path class="dim" d="M212 44 L220 36 M380 44 L388 36"/><circle class="badge" cx="272" cy="40" r="8"/><text class="badge-n" x="272" y="40" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Épaules <small>décisive</small></h3><p>de couture à couture, dans le dos</p></div>
+        <p class="how">D’une couture d’épaule à l’autre, dans le dos. Un vêtement raglan ou kimono n’a pas de coutures d’épaule et doit omettre cette mesure plutôt que l’estimer. Il en va de même pour un vêtement dont la couture d’épaule descend sur le bras : la couture n’est alors pas là où finit l’épaule, et le nombre décrirait la couture plutôt que l’ajustement.<em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim ext" x1="387.5" y1="90.1" x2="410.5" y2="77.9"/><line class="dim ext" x1="492.5" y1="288.1" x2="515.5" y2="275.9"/><line class="dim" x1="405.2" y1="80.7" x2="510.2" y2="278.7"/><path class="dim" d="M399.9 79.1 L410.5 82.3 M504.9 277.1 L515.5 280.3"/><circle class="badge" cx="476" cy="214" r="8"/><text class="badge-n" x="476" y="214" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Manche</h3><p>de la couture d’épaule au bas de la manche</p></div>
+        <p class="how">De la couture d’épaule au bord du poignet, ou de l’ourlet sur une manche qui n’en a pas, en suivant la manche. Sur une manche raglan ou kimono, ou montée sur une épaule tombante, cette mesure doit être omise. Prise depuis le départ de la manche, elle serait comparée à un bras mesuré depuis la pointe de l’épaule, et jugée fausse de toute la différence.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="482 26 112 146" aria-hidden="true" focusable="false"><rect class="inset" x="482" y="26" width="112" height="146" rx="6"/><path class="cloth" d="M514 47 L495 100 L505 104 L513 76 L511 132 L565 132 L563 76 L571 104 L581 100 L562 47 L550 41 Q538 47 526 41 Z"/><path class="collar" d="M526 43 Q538 29 550 43 Q538 48 526 43 Z"/><line class="dim" x1="538" y1="45.5" x2="538" y2="132"/><path class="dim" d="M534 49.5 L542 41.5 M534 136 L542 128"/><circle class="badge" cx="502" cy="154" r="8"/><text class="badge-n" x="502" y="154" text-anchor="middle" dominant-baseline="central">4</text></svg></div>
+        <div class="what"><h3>Longueur dos</h3><p>de la couture du col à l’ourlet, au milieu</p></div>
+        <p class="how">Le long du milieu du dos, de la couture où le col ou la bande d’encolure rejoint le corps du vêtement jusqu’au bord inférieur de l’ourlet. Sans col, depuis le bord de l’encolure. Le col et la capuche n’en font pas partie.<em> Le calcul de la taille n’utilise pas les deux longueurs : elles servent à qui compare ce vêtement avec un des siens.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim" x1="328" y1="74" x2="328" y2="428"/><path class="dim" d="M324 78 L332 70 M324 432 L332 424"/><circle class="badge" cx="312" cy="372" r="8"/><text class="badge-n" x="312" y="372" text-anchor="middle" dominant-baseline="central">5</text></g></svg></div>
+        <div class="what"><h3>Longueur devant</h3><p>du point le plus haut de l’épaule à l’ourlet</p></div>
+        <p class="how">Sur le devant, parallèlement à la ligne médiane, du point le plus haut de l’épaule, là où la couture d’épaule rejoint le col, jusqu’au bord inférieur de l’ourlet.<em> Elle part d’un autre point que la longueur dos : sur un même vêtement, les deux diffèrent de quelques centimètres.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Feuille de mesure: Manteau ou blouson</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Le mètre est en</strong><i></i>cm<i></i>pouces</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim" x1="198.7" y1="185" x2="401.3" y2="185"/><path class="dim" d="M194.7 189 L202.7 181 M397.3 189 L405.3 181"/><circle class="badge" cx="224" cy="185" r="8"/><text class="badge-n" x="224" y="185" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim ext" x1="216" y1="33" x2="216" y2="85"/><line class="dim ext" x1="384" y1="33" x2="384" y2="85"/><line class="dim" x1="216" y1="40" x2="384" y2="40"/><path class="dim" d="M212 44 L220 36 M380 44 L388 36"/><circle class="badge" cx="272" cy="40" r="8"/><text class="badge-n" x="272" y="40" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim ext" x1="387.5" y1="90.1" x2="410.5" y2="77.9"/><line class="dim ext" x1="492.5" y1="288.1" x2="515.5" y2="275.9"/><line class="dim" x1="405.2" y1="80.7" x2="510.2" y2="278.7"/><path class="dim" d="M399.9 79.1 L410.5 82.3 M504.9 277.1 L515.5 280.3"/><circle class="badge" cx="476" cy="214" r="8"/><text class="badge-n" x="476" y="214" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><rect class="inset" x="482" y="26" width="112" height="146" rx="6"/><path class="cloth" d="M514 47 L495 100 L505 104 L513 76 L511 132 L565 132 L563 76 L571 104 L581 100 L562 47 L550 41 Q538 47 526 41 Z"/><path class="collar" d="M526 43 Q538 29 550 43 Q538 48 526 43 Z"/><line class="dim" x1="538" y1="45.5" x2="538" y2="132"/><path class="dim" d="M534 49.5 L542 41.5 M534 136 L542 128"/><circle class="badge" cx="502" cy="154" r="8"/><text class="badge-n" x="502" y="154" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><line class="dim" x1="328" y1="74" x2="328" y2="428"/><path class="dim" d="M324 78 L332 70 M324 432 L332 424"/><circle class="badge" cx="312" cy="372" r="8"/><text class="badge-n" x="312" y="372" text-anchor="middle" dominant-baseline="central">5</text></g></svg><ol class="rules"><li><strong>Fermez et posez à plat</strong>Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</li><li><strong>Écrivez ce que vous lisez</strong>Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</li><li><strong>Dans le doute, laissez vide</strong>Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</li><li><strong>Revérifiez les décisives</strong>Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Vêtement <em>nom ou code</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taille <em>comme sur l’étiquette : IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Extensible ? <em>non, un peu, nettement, beaucoup</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Poitrine <em>(décisive)</em><small>environ 2 cm sous l’emmanchure</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Épaules <em>(décisive)</em><small>de couture à couture, dans le dos</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Manche<small>de la couture d’épaule au bas de la manche</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Longueur dos<small>de la couture du col à l’ourlet, au milieu</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Longueur devant<small>du point le plus haut de l’épaule à l’ourlet</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Une colonne par taille, ou par pièce unique. La poitrine fait la moitié du tour.</span><span>Instructions : agiofit.org/fr/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="trousers">
+    <div class="garment-top">
+      <div><h2>Pantalon et jean</h2><p>Taille, hanches, cuisse et bas font la moitié du tour.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Imprimer la feuille</button><small>Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="216" y1="47" x2="384" y2="47"/><path class="dim" d="M212 51 L220 43 M380 51 L388 43"/><circle class="badge" cx="243" cy="47" r="8"/><text class="badge-n" x="243" y="47" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Largeur à la taille <small>décisive</small></h3><p>en haut de la ceinture fermée</p></div>
+        <p class="how">Sur les pantalons et les jupes, en largeur au bord supérieur de la ceinture, fermée, bords avant et arrière alignés. Avec une ceinture élastique, cette mesure doit être omise : à plat, elle est plus étroite que le corps, et cette version ne peut pas dire de combien elle s’étire.<em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="199.7" y1="132" x2="400.3" y2="132"/><path class="dim" d="M195.7 136 L203.7 128 M396.3 136 L404.3 128"/><circle class="badge" cx="237" cy="132" r="8"/><text class="badge-n" x="237" y="132" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Hanches <small>décisive</small></h3><p>20 cm sous le haut de la ceinture</p></div>
+        <p class="how">Sur les pantalons et les jupes, en largeur à 20 cm sous le bord supérieur de la ceinture. Sur un pantalon taille basse, si cette ligne arrive à l’entrejambe, cette mesure doit être omise : elle ne passerait plus sur les hanches.<em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="300" y1="160" x2="404" y2="160"/><path class="dim" d="M296 164 L304 156 M400 164 L408 156"/><circle class="badge" cx="341" cy="160" r="8"/><text class="badge-n" x="341" y="160" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Cuisse</h3><p>une jambe, au niveau de la fourche</p></div>
+        <p class="how">Pantalon plié jambes réunies, en largeur depuis la fourche, perpendiculairement au pli de la jambe. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="292" y1="162" x2="285" y2="426"/><path class="dim" d="M288 166 L296 158 M281 430 L289 422"/><circle class="badge" cx="237" cy="292" r="8"/><text class="badge-n" x="237" y="292" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Entrejambe</h3><p>de la fourche au bas de la jambe</p></div>
+        <p class="how">Le long de la couture intérieure, du point où se rejoignent les coutures de fourche jusqu’au bas de la jambe.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="300" y1="44" x2="300" y2="160"/><path class="dim" d="M296 48 L304 40 M296 164 L304 156"/><circle class="badge" cx="333" cy="100" r="8"/><text class="badge-n" x="333" y="100" text-anchor="middle" dominant-baseline="central">5</text></g></svg></div>
+        <div class="what"><h3>Montant devant</h3><p>de la couture de fourche au haut de la ceinture</p></div>
+        <p class="how">Sur le devant, de la couture de fourche au bord supérieur de la ceinture.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="306.6" y1="414" x2="386.9" y2="414"/><path class="dim" d="M302.6 418 L310.6 410 M382.9 418 L390.9 410"/><circle class="badge" cx="333" cy="414" r="8"/><text class="badge-n" x="333" y="414" text-anchor="middle" dominant-baseline="central">6</text></g></svg></div>
+        <div class="what"><h3>Bas de jambe</h3><p>l’ouverture du bas</p></div>
+        <p class="how">En largeur, sur l’ouverture au bas d’une jambe ou d’une jupe. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Feuille de mesure: Pantalon et jean</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Le mètre est en</strong><i></i>cm<i></i>pouces</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="216" y1="47" x2="384" y2="47"/><path class="dim" d="M212 51 L220 43 M380 51 L388 43"/><circle class="badge" cx="243" cy="47" r="8"/><text class="badge-n" x="243" y="47" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim" x1="199.7" y1="132" x2="400.3" y2="132"/><path class="dim" d="M195.7 136 L203.7 128 M396.3 136 L404.3 128"/><circle class="badge" cx="237" cy="132" r="8"/><text class="badge-n" x="237" y="132" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="300" y1="160" x2="404" y2="160"/><path class="dim" d="M296 164 L304 156 M400 164 L408 156"/><circle class="badge" cx="341" cy="160" r="8"/><text class="badge-n" x="341" y="160" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim" x1="292" y1="162" x2="285" y2="426"/><path class="dim" d="M288 166 L296 158 M281 430 L289 422"/><circle class="badge" cx="237" cy="292" r="8"/><text class="badge-n" x="237" y="292" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><line class="dim" x1="300" y1="44" x2="300" y2="160"/><path class="dim" d="M296 48 L304 40 M296 164 L304 156"/><circle class="badge" cx="333" cy="100" r="8"/><text class="badge-n" x="333" y="100" text-anchor="middle" dominant-baseline="central">5</text></g><g class="m"><line class="dim" x1="306.6" y1="414" x2="386.9" y2="414"/><path class="dim" d="M302.6 418 L310.6 410 M382.9 418 L390.9 410"/><circle class="badge" cx="333" cy="414" r="8"/><text class="badge-n" x="333" y="414" text-anchor="middle" dominant-baseline="central">6</text></g></svg><ol class="rules"><li><strong>Fermez et posez à plat</strong>Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</li><li><strong>Écrivez ce que vous lisez</strong>Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</li><li><strong>Dans le doute, laissez vide</strong>Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</li><li><strong>Revérifiez les décisives</strong>Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Vêtement <em>nom ou code</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taille <em>comme sur l’étiquette : IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Extensible ? <em>non, un peu, nettement, beaucoup</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Largeur à la taille <em>(décisive)</em><small>en haut de la ceinture fermée</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Hanches <em>(décisive)</em><small>20 cm sous le haut de la ceinture</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Cuisse<small>une jambe, au niveau de la fourche</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Entrejambe<small>de la fourche au bas de la jambe</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Montant devant<small>de la couture de fourche au haut de la ceinture</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>6</b>Bas de jambe<small>l’ouverture du bas</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Une colonne par taille, ou par pièce unique. Taille, hanches, cuisse et bas font la moitié du tour.</span><span>Instructions : agiofit.org/fr/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="skirts">
+    <div class="garment-top">
+      <div><h2>Jupe</h2><p>Taille, hanches et ourlet font la moitié du tour.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Imprimer la feuille</button><small>Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/><g class="m"><line class="dim" x1="194" y1="47" x2="406" y2="47"/><path class="dim" d="M190 51 L198 43 M402 51 L410 43"/><circle class="badge" cx="291" cy="47" r="8"/><text class="badge-n" x="291" y="47" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Largeur à la taille <small>décisive</small></h3><p>en haut de la ceinture fermée</p></div>
+        <p class="how">Sur les pantalons et les jupes, en largeur au bord supérieur de la ceinture, fermée, bords avant et arrière alignés. Avec une ceinture élastique, cette mesure doit être omise : à plat, elle est plus étroite que le corps, et cette version ne peut pas dire de combien elle s’étire.<em> Si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em> <em> Si la jupe est faite pour se porter sous la taille naturelle, seul qui l’a dessinée peut le dire, plus loin, dans « Aisance prévue ».</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/><g class="m"><line class="dim" x1="154.5" y1="156" x2="445.5" y2="156"/><path class="dim" d="M150.5 160 L158.5 152 M441.5 160 L449.5 152"/><circle class="badge" cx="291" cy="156" r="8"/><text class="badge-n" x="291" y="156" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Hanches <small>décisive</small></h3><p>20 cm sous le haut de la ceinture</p></div>
+        <p class="how">Sur les pantalons et les jupes, en largeur à 20 cm sous le bord supérieur de la ceinture. Sur une jupe ample, froncée ou coupée en cercle, cette mesure doit être omise : ses hanches sont larges dans toutes les tailles.<em> Sur toute autre jupe, si vous l’omettez, chaque réponse sur ce vêtement vaudra moins, et le dira.</em> <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/><g class="m"><line class="dim" x1="149.4" y1="406" x2="450.6" y2="406"/><path class="dim" d="M145.4 410 L153.4 402 M446.6 410 L454.6 402"/><circle class="badge" cx="291" cy="406" r="8"/><text class="badge-n" x="291" y="406" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Ourlet</h3><p>l’ouverture du bas</p></div>
+        <p class="how">En largeur, sur l’ouverture au bas d’une jambe ou d’une jupe. <em> Écrivez ce que vous lisez sur le mètre, sans le doubler.</em> <em> Le calcul de la taille ne l’utilise pas : elle sert à qui compare cette jupe avec une des siennes.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Feuille de mesure: Jupe</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Le mètre est en</strong><i></i>cm<i></i>pouces</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/><g class="m"><line class="dim" x1="194" y1="47" x2="406" y2="47"/><path class="dim" d="M190 51 L198 43 M402 51 L410 43"/><circle class="badge" cx="291" cy="47" r="8"/><text class="badge-n" x="291" y="47" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim" x1="154.5" y1="156" x2="445.5" y2="156"/><path class="dim" d="M150.5 160 L158.5 152 M441.5 160 L449.5 152"/><circle class="badge" cx="291" cy="156" r="8"/><text class="badge-n" x="291" y="156" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="149.4" y1="406" x2="450.6" y2="406"/><path class="dim" d="M145.4 410 L153.4 402 M446.6 410 L454.6 402"/><circle class="badge" cx="291" cy="406" r="8"/><text class="badge-n" x="291" y="406" text-anchor="middle" dominant-baseline="central">3</text></g></svg><ol class="rules"><li><strong>Fermez et posez à plat</strong>Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</li><li><strong>Écrivez ce que vous lisez</strong>Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</li><li><strong>Dans le doute, laissez vide</strong>Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</li><li><strong>Revérifiez les décisives</strong>Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Vêtement <em>nom ou code</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taille <em>comme sur l’étiquette : IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Extensible ? <em>non, un peu, nettement, beaucoup</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Largeur à la taille <em>(décisive)</em><small>en haut de la ceinture fermée</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Hanches <em>(décisive)</em><small>20 cm sous le haut de la ceinture</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Ourlet<small>l’ouverture du bas</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Une colonne par taille, ou par pièce unique. Taille, hanches et ourlet font la moitié du tour.</span><span>Instructions : agiofit.org/fr/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="together" id="mistakes">
+    <h2>Erreurs à éviter</h2>
+    <ul class="wrong">
+      <li><strong>Le tour complet au lieu de la largeur</strong>116 au lieu de 58. Si un chiffre semble le double de l’habituel, vous avez mesuré tout le tour. Seul le col s’écrit en entier.</li>
+      <li><strong>Un doigt sous le mètre au col</strong>C’est pour mesurer une personne. Sur une chemise, le mètre reste posé sur le pied de col, sans ajouter d’espace.</li>
+      <li><strong>Le devant mesuré le long des boutons</strong>La longueur devant part de plus haut, là où la couture d’épaule rejoint l’encolure.</li>
+      <li><strong>Les hanches prises au plus large</strong>Sur un pantalon ou une jupe, elles se prennent toujours 20 cm sous le haut de la ceinture, même si c’est plus large plus bas.</li>
+      <li><strong>Les chiffres copiés du guide des tailles de la marque</strong>Ils décrivent souvent le corps de la personne. Ici, il faut le vêtement, mesuré au mètre.</li>
+    </ul>
+  </section>
+
+  <section class="together" id="next">
+    <h2>Vous avez les chiffres</h2>
+    <p>Écrivez-les dans le <a href="/fr/builder/cut-profile/">builder de Cut Profile</a>. Vous obtenez un fichier qui dit comment le vêtement est coupé, et le texte à coller dans une annonce. Rien n’est envoyé.</p>
+    <p>Quelque chose n’est pas clair, ou deux personnes ont lu des chiffres différents ? <a href="https://github.com/agiofit/agiofit/issues/new?template=measuring-report.yml">Dites-le-nous</a> : c’est le signalement le plus utile. Il faut un compte GitHub.</p>
+    <p>Les définitions sont traduites : le texte anglais de la <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md">spécification</a> fait foi.</p>
+  </section>
+  </main>
+
+  <footer>
+    <div class="legal">
+      <span>© 2026 Antonio Ferraioli. Agio Fit, un projet personnel d’<a href="https://github.com/antferr">antferr</a>.</span>
+      <span>spec: CC BY 4.0, code: Apache-2.0, <a href="https://github.com/agiofit">github.com/agiofit</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+{
+  /* one garment at a time; without this script the page shows them all, and prints them all */
+  const sections = [...document.querySelectorAll(".garment")];
+  const links = [...document.querySelectorAll(".choose a")];
+  const wanted = () => {
+    const id = location.hash.slice(1) === "jeans" ? "trousers" : location.hash.slice(1);
+    return sections.some((s) => s.id === id) ? id : null;
+  };
+  const show = (id) => {
+    for (const s of sections) s.hidden = s.id !== id;
+    for (const a of links) a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  };
+  for (const a of links) a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.hash);
+    show(a.hash.slice(1));
+  });
+  addEventListener("hashchange", () => { if (wanted()) show(wanted()); });
+  for (const p of document.querySelectorAll(".print")) {
+    p.hidden = false;
+    p.querySelector("button").addEventListener("click", () => print());
+  }
+  show(wanted() || sections[0].id);
+  if (wanted()) document.querySelector(".choose").scrollIntoView();
+}
+</script>
+</body>
+</html>

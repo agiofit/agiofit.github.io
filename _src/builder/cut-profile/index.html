@@ -431,6 +431,7 @@ footer .legal{grid-column:1/-1;margin-top:96px}
     <div class="bh"><span class="n"><span class="en">Step 2</span><span class="it">Passo 2</span><span class="fr">Étape 2</span></span><h2 id="t-flat"><span class="en">Lay it flat</span><span class="it">Stendilo</span><span class="fr">Posez-le à plat</span></h2></div>
     <div class="body">
       <p class="hint" id="t-flat-hint"><span class="en">The garment is laid flat, fastened, and not stretched. Widths are taken perpendicular to the centre line. Leave out anything you cannot measure rather than estimating it: a gap is useful, a guess is not.</span><span class="it">Il capo va steso, abbottonato e senza tirarlo. Le larghezze si prendono perpendicolari alla linea centrale. Lascia fuori ciò che non riesci a misurare invece di stimarlo: un vuoto serve, una stima no.</span><span class="fr">Le vêtement est posé à plat, fermé, sans être tendu. Les largeurs se prennent perpendiculairement à la ligne médiane. Laissez de côté ce que vous ne pouvez pas mesurer plutôt que de l’estimer : un manque est utile, une estimation non.</span></p>
+      <p class="hint" id="t-guide"><span class="en">Measuring away from the computer? There is <a class="to-guide" href="/how-to-measure/">a page with one drawing for each measurement, and a sheet to print</a>.</span><span class="it">Misuri lontano dal computer? C’è <a class="to-guide" href="/how-to-measure/">una pagina con un disegno per ogni misura e un foglio da stampare</a>.</span><span class="fr">Vous mesurez loin de l’ordinateur ? Il y a <a class="to-guide" href="/how-to-measure/">une page avec un dessin par mesure et une feuille à imprimer</a>.</span></p>
       <div class="grid">
         <div class="field side">
           <label for="unit" id="l-unit"><span class="en">Your tape reads in</span><span class="it">Il tuo metro è in</span><span class="fr">Votre mètre ruban est en</span></label>
@@ -2033,6 +2034,7 @@ function paintCategory() {
   for (const el of document.querySelectorAll(".tapeguide [data-category], #ease .zone")) {
     el.toggleAttribute("hidden", !inCategory(el, key));
   }
+  for (const a of document.querySelectorAll(".to-guide")) a.hash = key;
   $("critical_zones").placeholder = c.critical_example;
   paintSizeLabels();
   paintUnit();

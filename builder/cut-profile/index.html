@@ -435,6 +435,7 @@ footer .legal{grid-column:1/-1;margin-top:96px}
     <div class="bh"><span class="n">Step 2</span><h2 id="t-flat">Lay it flat</h2></div>
     <div class="body">
       <p class="hint" id="t-flat-hint">The garment is laid flat, fastened, and not stretched. Widths are taken perpendicular to the centre line. Leave out anything you cannot measure rather than estimating it: a gap is useful, a guess is not.</p>
+      <p class="hint" id="t-guide">Measuring away from the computer? There is <a class="to-guide" href="/how-to-measure/">a page with one drawing for each measurement, and a sheet to print</a>.</p>
       <div class="grid">
         <div class="field side">
           <label for="unit" id="l-unit">Your tape reads in</label>
@@ -2037,6 +2038,7 @@ function paintCategory() {
   for (const el of document.querySelectorAll(".tapeguide [data-category], #ease .zone")) {
     el.toggleAttribute("hidden", !inCategory(el, key));
   }
+  for (const a of document.querySelectorAll(".to-guide")) a.hash = key;
   $("critical_zones").placeholder = c.critical_example;
   paintSizeLabels();
   paintUnit();

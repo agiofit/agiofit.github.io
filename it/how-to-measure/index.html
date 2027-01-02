@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come si misura un capo, una misura alla volta</title>
+<meta name="description" content="Dove passa il metro su camicia, t-shirt, maglione, giacca, cappotto, pantaloni, jeans e gonna: un disegno per ogni misura e un foglio da stampare.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agio Fit">
+<meta property="og:url" content="https://agiofit.org/it/how-to-measure/">
+<meta property="og:title" content="Come si misura un capo, una misura alla volta">
+<meta property="og:description" content="Dove passa il metro su camicia, t-shirt, maglione, giacca, cappotto, pantaloni, jeans e gonna: un disegno per ogni misura e un foglio da stampare.">
+<meta property="og:image" content="https://agiofit.org/assets/social-it.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una camicia azzurra stesa, con il torace misurato a 58 cm e un biglietto rosa: al negozio arriva la taglia, 41, non le tue misure. Accanto, il logo Agio Fit e la scritta: un profilo di vestibilità aperto, che resta tuo.">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/zilla-slab-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/zilla-slab-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --ink:#1E2430;            /* brand night blue */
+  --ink-70:#4A5262;
+  --table:#E3E6E8;          /* the table a shirt is laid on */
+  --rule:#C9CDD0;
+  --slip:#F7B7C3;           /* the laundry's ticket: what belongs to the person */
+  --slip-lt:#FBD8DF;
+  --slip-line:#D9899A;
+  --biro:#1B2A6B;           /* and the pen it is written with */
+  --bad:#8E0017;
+  --edge:max(clamp(16px,2.4vw,36px),(100vw - 1680px)/2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{font-family:'Source Sans 3','Source Sans 3 Fallback',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--biro);outline-offset:3px}
+
+/* ---------- three languages: the source shows one at a time, build.py drops these rules ---------- */
+
+
+
+
+/* ---------- the site bar, shared by every page ---------- */
+.sitenav{line-height:1.5;background:#fff;
+  position:sticky;top:0;z-index:20}
+.sitenav-inner{padding:0 var(--edge);height:58px;
+  display:flex;align-items:center;gap:24px}
+.sitenav-mark{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:20px;color:var(--ink);
+  text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.sitenav-mark svg{display:block}
+.sitenav a.sitenav-link{font-size:16px;color:var(--ink);text-decoration:none;padding:6px 0}
+.sitenav a.sitenav-link:hover,.sitenav-gh:hover{text-decoration:underline;text-underline-offset:5px}
+.sitenav a.sitenav-link[aria-current]{font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.sitenav-lang{position:relative;display:flex;align-items:center;gap:2px;padding-left:18px;border-left:1px solid var(--rule);
+  font-size:14.5px}
+/* the buttons exist only in the source; build.py turns them into links */
+.sitenav-lang button{font:inherit;letter-spacing:inherit;border:0;background:none;cursor:pointer}
+.sitenav-lang a,.sitenav-lang button{padding:5px 6px;text-decoration:none;color:var(--ink)}
+.sitenav-lang a:hover,.sitenav-lang button:hover{color:var(--ink)}
+.sitenav-lang a[aria-current],.sitenav-lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sitenav-ver{font-size:16px;color:var(--ink-70);white-space:nowrap}
+.sitenav-gh{font-size:16px;color:var(--ink);text-decoration:none;padding:6px 0;white-space:nowrap}
+/* two rows below 840 px, no sideways scroll: mark, languages, badge and GitHub on top, the four links
+   below a rule; order only moves the boxes, so the tab order still follows the markup */
+@media(max-width:840px){
+  .sitenav-inner{flex-wrap:wrap;height:auto;column-gap:18px;row-gap:0}
+  .sitenav-mark{order:0;height:48px}
+  .sitenav-lang,.sitenav-ver,.sitenav-gh{order:1}
+  .sitenav-lang{margin-left:auto;border-left:0;padding-left:0}
+  .sitenav-inner::after{content:"";order:2;flex-basis:calc(100% + 2*var(--edge));height:1px;background:var(--rule);margin:0 calc(-1*var(--edge))}
+  .sitenav a.sitenav-link{order:3;height:40px;display:flex;align-items:center;padding:0}
+}
+@media(max-width:640px){
+  .sitenav-ver,.sitenav-gh{display:none}
+}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+[hidden]{display:none!important}
+
+/* The table a garment is laid on is grey, and the only colours are those of the cloth. What is pink belongs to
+   the person: the ticket a laundry staples to your shirts, with the number on it. The two never mix. */
+h1,h2,h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(38px,4.3vw,66px);line-height:1.02;letter-spacing:-.022em}
+h2{font-size:clamp(29px,3.1vw,44px);line-height:1.08}
+h3{font-size:23px;line-height:1.2;letter-spacing:-.005em}
+p,dd,li{text-wrap:pretty}
+.mono{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.9em}
+.lede{font-size:19px;line-height:1.5;max-width:56ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:1.5px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;
+  font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:#3A4358;border-color:#3A4358}
+
+/* ---------- a heading on the left, what it says on the right ---------- */
+.together{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:48px;padding:112px var(--edge) 0}
+.together>*{grid-column:2;max-width:760px}
+.together>h2{grid-column:1;grid-row:1/span 9}
+.together p{font-size:17.5px;line-height:1.55}
+.together>*+p,.together>p+*{margin-top:16px}
+.together>h2+*{margin-top:4px}
+.facts>div+div{margin-top:32px}
+.facts h3+p{margin-top:4px}
+.facts p{overflow-wrap:anywhere}
+.facts p+p{margin-top:10px}
+/* the command: on one line where it fits, wrapped on a phone rather than scrolling the page sideways */
+.cmd{padding:18px 20px;background:var(--table);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+
+footer{padding:120px var(--edge) 44px}
+/* the legal line, as on the home page */
+footer .legal{font-size:14.5px;color:var(--ink-70);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+@media(max-width:940px){
+  .together{grid-template-columns:minmax(0,1fr);padding-top:80px}
+  .together>*,.together>h2{grid-column:1;grid-row:auto}
+  .together>h2+*{margin-top:20px}
+}
+@media(max-width:640px){.lede{font-size:18px}.cmd{padding:14px;font-size:13px}}
+
+/* ---------- the drawings, as in the Cut Profile builder ---------- */
+:root{--pen:var(--ink);--light:#F1F3F4}
+.drawing :is(.cloth,.collar,.band){fill:#fff;stroke:var(--pen);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.drawing .collar-in,.drawing .leaf{fill:var(--light);stroke:var(--pen);stroke-width:1.1;stroke-linejoin:round}
+.drawing .collar-in{stroke:none}
+.drawing .inset{fill:none}
+.drawing :is(.hole,.seam){fill:none;stroke:var(--pen);stroke-width:.9;opacity:.7}
+.drawing .button{fill:#fff;stroke:var(--pen);stroke-width:.9}
+.drawing .dim{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-linecap:round}
+.drawing .dim.ext{stroke-width:.9;opacity:.6}
+.drawing .dim.round{stroke-dasharray:4 3.5}
+.drawing .badge{fill:var(--pen)}
+.drawing .badge-n{fill:#fff;font:600 11px 'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-variant-numeric:lining-nums}
+.cloths{position:absolute}
+
+/* ---------- the garments on the table: the one chosen opens onto the page ---------- */
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 48px;align-items:start;background:var(--table);padding:56px var(--edge) 0}
+.top .lede{margin-top:18px}
+.top .rules{padding-top:8px}
+.choose{grid-column:1/-1;margin-top:44px}
+.choose p{font-weight:600}
+.choose ul{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px calc(-1*clamp(6px,1vw,16px)) 0}
+.choose a{display:block;height:100%;padding:18px clamp(6px,1vw,16px) 16px;text-align:center;text-decoration:none;line-height:1.25}
+.choose a:hover{text-decoration:underline}
+.choose svg{display:block;width:100%;height:auto;margin-bottom:12px}
+.choose a[aria-current]{background:#fff;font-weight:600}
+
+.garment{padding:52px var(--edge) 0}
+.garment-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px}
+.garment-top p{margin-top:8px}
+.print{max-width:380px}
+.print small{display:block;margin-top:8px;font-size:15px;color:var(--ink-70)}
+.steps{list-style:none;margin-top:30px}
+.steps li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,4fr) minmax(0,7fr);gap:14px 40px;align-items:center;padding:20px 0;border-top:1px solid var(--rule)}
+.steps h3 small{margin-left:4px;font:400 15px 'Source Sans 3','Source Sans 3 Fallback',sans-serif;letter-spacing:0;color:var(--ink-70)}
+.what p{margin-top:4px;font-weight:600}
+.what p::first-letter{text-transform:uppercase}
+.how{max-width:66ch}
+.how em{font-style:normal}
+.pic{background:var(--table);aspect-ratio:10/7;padding:16px}
+.pic svg{display:block;width:100%;height:100%}
+.pic .dim{stroke:var(--bad);stroke-width:4}
+.pic .dim.ext{stroke-width:1.5}
+.pic .badge{fill:var(--bad)}
+.pic .near .dim{stroke-width:2}
+.pic svg:not(.near) :is(.badge,.badge-n){transform-box:fill-box;transform-origin:center;transform:scale(2)}
+
+.rules{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.rules strong,.wrong strong{display:block;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:21px;line-height:1.25;letter-spacing:-.005em}
+.wrong{list-style:none}
+.wrong li+li{margin-top:24px}
+@media(max-width:940px){
+  .top{grid-template-columns:minmax(0,1fr);padding-top:40px}
+  .top .rules{padding-top:32px}
+  .steps li{grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:start}
+  .steps .pic{grid-row:1/3}
+}
+@media(max-width:640px){
+  .choose ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .choose a{padding-block:12px;font-size:15.5px}
+  .garment{padding-top:36px}
+  .steps li{grid-template-columns:minmax(0,1fr)}
+  .steps .pic{grid-row:auto;max-width:320px}
+  .rules{grid-template-columns:minmax(0,1fr);gap:22px}
+}
+
+/* ---------- the sheet: on paper only, and nothing else goes there ---------- */
+.sheet{display:none}
+@page{margin:11mm 12mm}
+@media print{
+  body{font-size:10.5pt;line-height:1.35}
+  .sitenav,.top,.garment-top,.steps,.together,footer{display:none!important}
+  .garment{padding:0}
+  .garment+.garment{break-before:page}
+  .sheet{display:block;break-inside:avoid}
+  .sheet-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5pt solid var(--ink);padding-bottom:2.5mm}
+  .sheet-name{font:700 20pt/1.1 'Zilla Slab','Zilla Slab Fallback',serif;letter-spacing:-.012em}
+  .sheet-top>span+span{display:flex;align-items:center;gap:2mm;font-weight:600;font-size:12pt}
+  .sheet-top svg{width:7mm;height:7mm}
+  .unit{margin-top:2.5mm}
+  .unit i{display:inline-block;width:3.2mm;height:3.2mm;border:.8pt solid var(--ink);margin:0 1.2mm 0 3mm;vertical-align:-.4mm}
+  .laid{display:grid;grid-template-columns:6fr 4fr;gap:6mm;align-items:center;margin:2mm 0}
+  .laid svg{display:block;width:100%;height:auto;max-height:76mm}
+  .laid .dim{stroke-width:1.8}
+  .laid .badge{r:12px}
+  .laid .badge-n{font-size:16px}
+  .laid .rules{display:block}
+  .laid li+li{margin-top:1.6mm}
+  .laid strong{font:600 10.5pt/1.3 'Source Sans 3','Source Sans 3 Fallback',sans-serif;letter-spacing:0}
+  .sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sheet :is(td,th){border:.8pt solid var(--ink);padding:.6mm 2mm;text-align:start;font-weight:400}
+  .sheet th:first-child{width:67mm;border-left:0;padding-left:0}
+  .sheet td:last-child{border-right:0}
+  .sheet thead tr{height:8mm}
+  .sheet tbody tr{height:12.6mm}
+  .sheet thead th,.sheet tbody th{font-size:12pt;font-weight:600}
+  .sheet th :is(small,em){font:400 9.5pt/1.25 'Source Sans 3','Source Sans 3 Fallback',sans-serif}
+  .sheet th small{display:block;padding-left:6.6mm}
+  .sheet th b{display:inline-block;width:6.6mm;font:700 12pt/1 'Zilla Slab','Zilla Slab Fallback',serif}
+  .sheet-foot{display:flex;justify-content:space-between;gap:8mm;margin-top:2mm;font-size:9.5pt}
+  .sheet-foot span+span{text-align:end;white-space:nowrap}
+}
+</style>
+<link rel="canonical" href="https://agiofit.org/it/how-to-measure/">
+<link rel="alternate" hreflang="en" href="https://agiofit.org/how-to-measure/">
+<link rel="alternate" hreflang="it" href="https://agiofit.org/it/how-to-measure/">
+<link rel="alternate" hreflang="fr" href="https://agiofit.org/fr/how-to-measure/">
+<link rel="alternate" hreflang="x-default" href="https://agiofit.org/how-to-measure/">
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site">
+  <div class="sitenav-inner">
+    <a class="sitenav-mark" href="/it/"><svg width="22" height="22" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</a>
+    <a class="sitenav-link" href="/it/">Panoramica</a>
+    <a class="sitenav-link" href="/it/guide/">Guida</a>
+    <a class="sitenav-link" href="/it/builder/">Builder</a>
+    <a class="sitenav-link" href="/it/#schemas">Schemi</a>
+    <!-- build.py writes the three links of each page; these are the English page's -->
+    <div class="sitenav-lang" role="group" aria-label="Language / Lingua / Langue">
+      <a href="/how-to-measure/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+      <a href="/it/how-to-measure/" hreflang="it" lang="it" aria-label="IT, Italiano" aria-current="true">IT</a>
+      <a href="/fr/how-to-measure/" hreflang="fr" lang="fr" aria-label="FR, Français">FR</a>
+    </div>
+    <span class="sitenav-ver">v0.3 draft</span>
+    <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
+  </div>
+</nav>
+
+<!-- build.py fills the places marked here with the builder's drawings and instructions: measuring_guide.py says how -->
+<svg class="cloths" width="0" height="0" aria-hidden="true" focusable="false"><defs><g class="drawing" id="cloth-shirts"><path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/><path class="cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/><path class="cloth" d="M268 78 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L177 386 C177 392 180 396 186 397 C230 402 262 428 300 430 C338 428 370 402 414 397 C420 396 423 392 423 386 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L332 78 Z"/><path class="collar-in" d="M270 81 Q300 64 330 81 L300 101 Z"/><path class="collar" d="M266 79 Q300 54 334 79 L330 81 Q300 64 270 81 Z"/><path class="collar" d="M266 79 L281 124 L300 101 L270 81 Z"/><path class="collar" d="M334 79 L319 124 L300 101 L330 81 Z"/><line class="seam" x1="293.5" y1="106" x2="293.5" y2="429"/><line class="seam" x1="306.5" y1="106" x2="306.5" y2="429"/><line class="seam" x1="75.6" y1="329.5" x2="118.3" y2="354.4"/><line class="seam" x1="524.4" y1="329.5" x2="481.7" y2="354.4"/><circle class="button" cx="300" cy="105" r="2.2"/><circle class="button" cx="300" cy="142" r="2.6"/><circle class="button" cx="300" cy="176" r="2.6"/><circle class="button" cx="300" cy="246" r="2.6"/><circle class="button" cx="300" cy="336" r="2.6"/><circle class="button" cx="300" cy="374" r="2.6"/><circle class="button" cx="91.9" cy="353.5" r="2.2"/><circle class="button" cx="508.1" cy="353.5" r="2.2"/></g><g class="drawing" id="cloth-tops"><path class="cloth" d="M190 104 L112 186 L148 222 L180 178 Q176 140 190 104 Z"/><path class="cloth" d="M410 104 L488 186 L452 222 L420 178 Q424 140 410 104 Z"/><path class="cloth" d="M262 82 L190 104 Q176 140 180 178 L184 404 L416 404 L420 178 Q424 140 410 104 L338 82 Q300 92 262 82 Z"/><path class="collar-in" d="M267 86 Q300 97 333 86 L338 82 Q300 124 262 82 Z"/><path class="band" d="M262 82 Q300 92 338 82 L333 86 Q300 97 267 86 Z"/><path class="band" d="M262 82 Q300 124 338 82 L334 88 Q300 134 266 88 Z"/><line class="seam" x1="117" y1="181" x2="153" y2="217"/><line class="seam" x1="483" y1="181" x2="447" y2="217"/><line class="seam" x1="184.3" y1="397" x2="415.7" y2="397"/></g><g class="drawing" id="cloth-knitwear"><path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/><path class="cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/><path class="band" d="M63.4 352.5 L110.2 377.4 L116.2 360.4 L71.9 336.6 Z"/><path class="band" d="M536.6 352.5 L489.8 377.4 L483.8 360.4 L528.1 336.6 Z"/><path class="cloth" d="M262 82 L197.7 100 C190 135 178 170 172.4 200 L181.2 300 L178 396 L422 396 L418.8 300 L427.6 200 C422 170 410 135 402.3 100 L338 82 Q300 92 262 82 Z"/><path class="band" d="M178.5 380 L421.5 380 L422 396 L178 396 Z"/><path class="collar-in" d="M267 86 Q300 97 333 86 L338 82 Q300 124 262 82 Z"/><path class="band" d="M262 82 Q300 92 338 82 L333 86 Q300 97 267 86 Z"/><path class="band" d="M262 82 Q300 124 338 82 L334 88 Q300 134 266 88 Z"/></g><g class="drawing" id="cloth-tailoring"><path class="cloth" d="M197.7 100 L63.4 352.5 L110.2 377.4 L172.4 200 C178 170 190 135 197.7 100 Z"/><path class="cloth" d="M402.3 100 L536.6 352.5 L489.8 377.4 L427.6 200 C422 170 410 135 402.3 100 Z"/><path class="collar-in" d="M270 81 Q300 64 330 81 L330 200 L270 200 Z"/><path class="leaf" d="M230 330 L370 330 L372 408 Q300 413 228 408 Z"/><path class="cloth" d="M266 79 L197.7 100 C190 135 178 170 172.4 200 L183 284 L172 396 Q171.5 405 180 406 L248 413 C274 414 288 392 294 366 L308 326 L308 280 L270 81 Z"/><path class="collar" d="M270 81 L279 124 L261 138 L236 143 C242 190 266 244 308 280 Z"/><path class="cloth" d="M334 79 L402.3 100 C410 135 422 170 427.6 200 L417 284 L428 396 Q428.5 405 420 406 L352 413 C326 414 312 392 306 366 L292 326 L292 280 L330 81 Z"/><path class="collar" d="M330 81 L321 124 L339 138 L364 143 C358 190 334 244 292 280 Z"/><path class="collar" d="M266 79 Q300 54 334 79 L330 81 Q300 64 270 81 Z"/><path class="collar" d="M266 79 L245 124 L261 138 L279 124 L270 81 Z"/><path class="collar" d="M334 79 L355 124 L339 138 L321 124 L330 81 Z"/><path class="seam" d="M362 184 L394 178 L395 186 L363 192 Z"/><path class="seam" d="M190 334 L246 338 L246 352 L189 348 Z M410 334 L354 338 L354 352 L411 348 Z"/><circle class="button" cx="300" cy="284" r="3.4"/><circle class="button" cx="300" cy="322" r="3.4"/><circle class="button" cx="75.2" cy="347.4" r="2.2"/><circle class="button" cx="79.9" cy="338.6" r="2.2"/><circle class="button" cx="84.6" cy="329.8" r="2.2"/><circle class="button" cx="524.8" cy="347.4" r="2.2"/><circle class="button" cx="520.1" cy="338.6" r="2.2"/><circle class="button" cx="515.4" cy="329.8" r="2.2"/></g><g class="drawing" id="cloth-outerwear"><path class="cloth" d="M 216 92 L 111 290 L 155 313 L 199 178 C 204 150 213 122 216 92 Z"/><path class="cloth" d="M 384 92 L 489 290 L 445 313 L 401 178 C 396 150 387 122 384 92 Z"/><path class="collar-in" d="M276 76 Q300 60 324 76 L324 200 L276 200 Z"/><path class="cloth" d="M 272 74 L 216 92 C 213 122 204 150 199 178 L 188 424 Q 246 430 310 428 L 310 214 L 276 76 Z"/><path class="collar" d="M 276 76 L 283 112 L 262 122 L 246 124 C 254 160 278 196 310 214 Z"/><path class="cloth" d="M 328 74 L 384 92 C 387 122 396 150 401 178 L 412 424 Q 354 430 290 428 L 290 214 L 324 76 Z"/><path class="collar" d="M 324 76 L 317 112 L 338 122 L 354 124 C 346 160 322 196 290 214 Z"/><path class="collar" d="M272 74 Q300 51 328 74 L324 76 Q300 60 276 76 Z"/><path class="collar" d="M 272 74 L 252 112 L 262 122 L 283 112 L 276 76 Z"/><path class="collar" d="M 328 74 L 348 112 L 338 122 L 317 112 L 324 76 Z"/><path class="seam" d="M 207 306 L 249 310 L 249 322 L 206.5 318 Z"/><path class="seam" d="M 393 306 L 351 310 L 351 322 L 393.5 318 Z"/><circle class="button" cx="300" cy="228" r="3.2"/><circle class="button" cx="300" cy="270" r="3.2"/><circle class="button" cx="300" cy="312" r="3.2"/></g><g class="drawing" id="cloth-trousers"><path class="cloth" d="M216 44 L384 44 L384 60 C392 92 401 126 404 160 L386 428 L307 428 L300 160 L293 428 L214 428 L196 160 C199 126 208 92 216 60 Z"/><line class="seam" x1="216" y1="60" x2="384" y2="60"/><line class="seam" x1="300" y1="60" x2="300" y2="152"/><path class="seam" d="M313 60 V124 Q313 140 300 146"/><path class="seam" d="M236 60 Q240 96 206 106"/><path class="seam" d="M364 60 Q360 96 394 106"/><line class="seam" x1="213.5" y1="421" x2="293.2" y2="421"/><line class="seam" x1="306.8" y1="421" x2="386.5" y2="421"/><circle class="button" cx="290" cy="52" r="3"/></g><g class="drawing" id="cloth-skirts"><path class="cloth" d="M194 44 L406 44 L406 61 C424 92 443 122 445.5 156 L451 424 Q300 432 149 424 L154.5 156 C157 122 176 92 194 61 Z"/><line class="seam" x1="194" y1="61" x2="406" y2="61"/><path class="seam" d="M246 61 L240 112 M354 61 L360 112"/><path class="seam" d="M149.2 416 Q300 424 450.8 416"/></g></defs></svg>
+
+<div class="page">
+  <main>
+  <div class="top">
+    <div class="intro"><h1>Come si misura un capo</h1>
+    <p class="lede">Servono un tavolo e un metro da sarta, quello morbido. Due persone che misurano lo stesso capo dovrebbero leggere lo stesso numero: questa pagina dice dove mettere il metro.</p></div>
+    <ol class="rules"><li><strong>Chiudi e stendi</strong>Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</li><li><strong>Scrivi quello che leggi</strong>Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</li><li><strong>Nel dubbio, lascia vuoto</strong>Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</li><li><strong>Ricontrolla le decisive</strong>Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</li></ol>
+    <nav class="choose" aria-labelledby="choose-t">
+      <p id="choose-t">Che capo hai davanti?</p>
+      <ul>
+        <li><a href="#shirts"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/></svg>Camicia</a></li>
+        <li><a href="#tops"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/></svg>T-shirt</a></li>
+        <li><a href="#knitwear"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/></svg>Maglione</a></li>
+        <li><a href="#tailoring"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/></svg>Giacca</a></li>
+        <li><a href="#outerwear"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/></svg>Cappotto</a></li>
+        <li><a href="#trousers"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/></svg>Pantaloni</a></li>
+        <li><a href="#skirts"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/></svg>Gonna</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="garment" id="shirts">
+    <div class="garment-top">
+      <div><h2>Camicia</h2><p>Torace e vita sono metà del giro; il collo, il giro intero.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Stampa il foglio</button><small>Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="6 26 162 122" aria-hidden="true" focusable="false"><path class="dim round" d="M268 80 Q300 59 332 80"/><rect class="inset" x="6" y="26" width="162" height="122" rx="6"/><path class="leaf" d="M32 90.7 Q87 107.5 142 90.7 L152 52 Q87 72 22 52 Z"/><path class="band" d="M18 86 Q87 112 156 86 L156 100 Q87 126 18 100 Z"/><circle class="button" cx="27" cy="96" r="3.2"/><rect class="hole" x="140" y="94" width="14" height="4" rx="2"/><path class="dim round" d="M27 96 Q87 115.5 147 96"/><circle class="badge" cx="77" cy="130" r="8"/><text class="badge-n" x="77" y="130" text-anchor="middle" dominant-baseline="central">1</text></svg></div>
+        <div class="what"><h3>Collo <small>decisiva</small></h3><p>giro intero, a collo aperto</p></div>
+        <p class="how">A differenza del resto del capo, il collo si misura aperto. Steso il collo, si misura lungo la linea di mezzo del piede, la fascia cucita allo scollo e non il collo che si ripiega, dal centro del bottone al centro dell’asola, oppure tra i centri delle due metà di un automatico. È la circonferenza intera, non la metà, anche se il capo è steso.<em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Spalle <small>decisiva</small></h3><p>da cucitura a cucitura, sul dietro</p></div>
+        <p class="how">Da una cucitura della spalla all’altra, sul dietro. Un capo raglan o kimono non ha cuciture sulle spalle, e questa misura va lasciata fuori invece di stimarla. Lo stesso vale per un capo a spalla scesa, con la cucitura lungo il braccio: lì la cucitura non è dove finisce la spalla, e il numero descriverebbe la cucitura, non la vestibilità.<em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim" x1="172.4" y1="209" x2="427.6" y2="209"/><path class="dim" d="M168.4 213 L176.4 205 M423.6 213 L431.6 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Torace</h3><p>circa 2 cm sotto il giromanica</p></div>
+        <p class="how">In larghezza, da un bordo laterale del capo all’altro, circa 2 cm sotto il giromanica. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/><path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/><circle class="badge" cx="300" cy="300" r="8"/><text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Vita</h3><p>nel punto più stretto, o a metà se il capo è dritto</p></div>
+        <p class="how">Su una camicia o una t-shirt, in larghezza nel punto più stretto; se il capo non si stringe, a metà tra giromanica e orlo. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">5</text></g></svg></div>
+        <div class="what"><h3>Manica</h3><p>dalla cucitura della spalla al polsino; se è corta, lascia vuoto</p></div>
+        <p class="how">Dalla cucitura della spalla al bordo del polsino, o dell’orlo su una manica che non lo ha, seguendo la manica. Su una manica raglan o kimono, o montata su una spalla scesa, questa misura va omessa. Presa da dove la manica parte, verrebbe confrontata con un braccio misurato dalla punta della spalla, e risulterebbe sbagliata proprio di quella differenza.<em> Lasciala fuori su una camicia a maniche corte: verrebbe confrontata con la lunghezza di un braccio.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="468 26 126 122" aria-hidden="true" focusable="false"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 101 Q498 106 505 106 Q528 113 551 106 Q558 106 558 101 L558 69 L566 74 L574 61 L556 47 L540 42 L516 42 Z"/><path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/><path class="seam" d="M499 55 H557"/><line class="dim" x1="528" y1="45.5" x2="528" y2="109.5"/><path class="dim" d="M524 49.5 L532 41.5 M524 113.5 L532 105.5"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">6</text></svg></div>
+        <div class="what"><h3>Lunghezza dietro</h3><p>dalla cucitura del collo all’orlo, lungo il centro</p></div>
+        <p class="how">Lungo il centro del dietro, dalla cucitura dove il collo o il bordo dello scollo incontra il corpo del capo fino al bordo inferiore dell’orlo. Senza collo, dal bordo dello scollo. Il collo e il cappuccio non ne fanno parte.<em> Il calcolo della taglia non usa le due lunghezze: servono a chi confronta questo capo con uno dei suoi.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><line class="dim" x1="268" y1="78" x2="268" y2="416.6"/><path class="dim" d="M264 82 L272 74 M264 420.6 L272 412.6"/><circle class="badge" cx="268" cy="250" r="8"/><text class="badge-n" x="268" y="250" text-anchor="middle" dominant-baseline="central">7</text></g></svg></div>
+        <div class="what"><h3>Lunghezza davanti</h3><p>dal punto più alto della spalla all’orlo</p></div>
+        <p class="how">Sul davanti, parallela alla linea centrale, dal punto più alto della spalla, dove la cucitura della spalla incontra il collo, fino al bordo inferiore dell’orlo.<em> Parte da un punto diverso dalla lunghezza dietro, quindi sullo stesso capo le due differiscono di qualche centimetro.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Foglio di misura: Camicia</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Il metro è in</strong><i></i>cm<i></i>pollici</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-shirts"/><g class="m"><path class="dim round" d="M268 80 Q300 59 332 80"/><line class="dim lead" x1="264" y1="75" x2="170" y2="64"/><rect class="inset" x="6" y="26" width="162" height="122" rx="6"/><path class="leaf" d="M32 90.7 Q87 107.5 142 90.7 L152 52 Q87 72 22 52 Z"/><path class="band" d="M18 86 Q87 112 156 86 L156 100 Q87 126 18 100 Z"/><circle class="button" cx="27" cy="96" r="3.2"/><rect class="hole" x="140" y="94" width="14" height="4" rx="2"/><path class="dim round" d="M27 96 Q87 115.5 147 96"/><circle class="badge" cx="77" cy="130" r="8"/><text class="badge-n" x="77" y="130" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="172.4" y1="209" x2="427.6" y2="209"/><path class="dim" d="M168.4 213 L176.4 205 M423.6 213 L431.6 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/><path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/><circle class="badge" cx="300" cy="300" r="8"/><text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">5</text></g><g class="m"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 101 Q498 106 505 106 Q528 113 551 106 Q558 106 558 101 L558 69 L566 74 L574 61 L556 47 L540 42 L516 42 Z"/><path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/><path class="seam" d="M499 55 H557"/><line class="dim" x1="528" y1="45.5" x2="528" y2="109.5"/><path class="dim" d="M524 49.5 L532 41.5 M524 113.5 L532 105.5"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">6</text></g><g class="m"><line class="dim" x1="268" y1="78" x2="268" y2="416.6"/><path class="dim" d="M264 82 L272 74 M264 420.6 L272 412.6"/><circle class="badge" cx="268" cy="250" r="8"/><text class="badge-n" x="268" y="250" text-anchor="middle" dominant-baseline="central">7</text></g></svg><ol class="rules"><li><strong>Chiudi e stendi</strong>Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</li><li><strong>Scrivi quello che leggi</strong>Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</li><li><strong>Nel dubbio, lascia vuoto</strong>Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</li><li><strong>Ricontrolla le decisive</strong>Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Capo <em>nome o codice</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taglia <em>come in etichetta: IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Elastico? <em>no, poco, abbastanza, molto</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Collo <em>(decisiva)</em><small>giro intero, a collo aperto</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Spalle <em>(decisiva)</em><small>da cucitura a cucitura, sul dietro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Torace<small>circa 2 cm sotto il giromanica</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Vita<small>nel punto più stretto, o a metà se il capo è dritto</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Manica<small>dalla cucitura della spalla al polsino; se è corta, lascia vuoto</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>6</b>Lunghezza dietro<small>dalla cucitura del collo all’orlo, lungo il centro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>7</b>Lunghezza davanti<small>dal punto più alto della spalla all’orlo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Una colonna per ogni taglia, o per ogni pezzo unico. Torace e vita sono metà del giro; il collo, il giro intero.</span><span>Istruzioni: agiofit.org/it/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="tops">
+    <div class="garment-top">
+      <div><h2>T-shirt</h2><p>Torace, vita e orlo sono metà del giro.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Stampa il foglio</button><small>Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="180.2" y1="190" x2="419.8" y2="190"/><path class="dim" d="M176.2 194 L184.2 186 M415.8 194 L423.8 186"/><circle class="badge" cx="300" cy="190" r="8"/><text class="badge-n" x="300" y="190" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Torace <small>decisiva</small></h3><p>circa 2 cm sotto il giromanica</p></div>
+        <p class="how">In larghezza, da un bordo laterale del capo all’altro, circa 2 cm sotto il giromanica.<em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em> <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim ext" x1="190" y1="33" x2="190" y2="97"/><line class="dim ext" x1="410" y1="33" x2="410" y2="97"/><line class="dim" x1="190" y1="40" x2="410" y2="40"/><path class="dim" d="M186 44 L194 36 M406 44 L414 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Spalle</h3><p>da cucitura a cucitura, sul dietro</p></div>
+        <p class="how">Da una cucitura della spalla all’altra, sul dietro. Un capo raglan o kimono non ha cuciture sulle spalle, e questa misura va lasciata fuori invece di stimarla. Lo stesso vale per un capo a spalla scesa, con la cucitura lungo il braccio: lì la cucitura non è dove finisce la spalla, e il numero descriverebbe la cucitura, non la vestibilità.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="182" y1="291" x2="418" y2="291"/><path class="dim" d="M178 295 L186 287 M414 295 L422 287"/><circle class="badge" cx="300" cy="291" r="8"/><text class="badge-n" x="300" y="291" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Vita</h3><p>nel punto più stretto, o a metà se il capo è dritto</p></div>
+        <p class="how">Su una camicia o una t-shirt, in larghezza nel punto più stretto; se il capo non si stringe, a metà tra giromanica e orlo. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="183.8" y1="389" x2="416.2" y2="389"/><path class="dim" d="M179.8 393 L187.8 385 M412.2 393 L420.2 385"/><circle class="badge" cx="300" cy="389" r="8"/><text class="badge-n" x="300" y="389" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Fianchi</h3><p>all’orlo</p></div>
+        <p class="how">Sui capi superiori, in larghezza all’orlo. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="468 26 126 122" aria-hidden="true" focusable="false"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L480 65 L490 75 L498 69 L498 108 L558 108 L558 69 L566 75 L576 65 L556 47 L542 41 Q528 47 514 41 Z"/><path class="band" d="M514 41 Q528 47 542 41 L540 38 Q528 43 516 38 Z"/><line class="seam" x1="498" y1="105" x2="558" y2="105"/><line class="dim" x1="528" y1="44" x2="528" y2="108"/><path class="dim" d="M524 48 L532 40 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></svg></div>
+        <div class="what"><h3>Lunghezza dietro</h3><p>dalla cucitura del collo all’orlo, lungo il centro</p></div>
+        <p class="how">Lungo il centro del dietro, dalla cucitura dove il collo o il bordo dello scollo incontra il corpo del capo fino al bordo inferiore dell’orlo. Senza collo, dal bordo dello scollo. Il collo e il cappuccio non ne fanno parte.<em> Il calcolo della taglia non usa le due lunghezze: servono a chi confronta questo capo con uno dei suoi.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="262" y1="82" x2="262" y2="404"/><path class="dim" d="M258 86 L266 78 M258 408 L266 400"/><circle class="badge" cx="262" cy="240" r="8"/><text class="badge-n" x="262" y="240" text-anchor="middle" dominant-baseline="central">6</text></g></svg></div>
+        <div class="what"><h3>Lunghezza davanti</h3><p>dal punto più alto della spalla all’orlo</p></div>
+        <p class="how">Sul davanti, parallela alla linea centrale, dal punto più alto della spalla, dove la cucitura della spalla incontra il collo, fino al bordo inferiore dell’orlo.<em> Parte da un punto diverso dalla lunghezza dietro, quindi sullo stesso capo le due differiscono di qualche centimetro.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Foglio di misura: T-shirt</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Il metro è in</strong><i></i>cm<i></i>pollici</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tops"/><g class="m"><line class="dim" x1="180.2" y1="190" x2="419.8" y2="190"/><path class="dim" d="M176.2 194 L184.2 186 M415.8 194 L423.8 186"/><circle class="badge" cx="300" cy="190" r="8"/><text class="badge-n" x="300" y="190" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim ext" x1="190" y1="33" x2="190" y2="97"/><line class="dim ext" x1="410" y1="33" x2="410" y2="97"/><line class="dim" x1="190" y1="40" x2="410" y2="40"/><path class="dim" d="M186 44 L194 36 M406 44 L414 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="182" y1="291" x2="418" y2="291"/><path class="dim" d="M178 295 L186 287 M414 295 L422 287"/><circle class="badge" cx="300" cy="291" r="8"/><text class="badge-n" x="300" y="291" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim" x1="183.8" y1="389" x2="416.2" y2="389"/><path class="dim" d="M179.8 393 L187.8 385 M412.2 393 L420.2 385"/><circle class="badge" cx="300" cy="389" r="8"/><text class="badge-n" x="300" y="389" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L480 65 L490 75 L498 69 L498 108 L558 108 L558 69 L566 75 L576 65 L556 47 L542 41 Q528 47 514 41 Z"/><path class="band" d="M514 41 Q528 47 542 41 L540 38 Q528 43 516 38 Z"/><line class="seam" x1="498" y1="105" x2="558" y2="105"/><line class="dim" x1="528" y1="44" x2="528" y2="108"/><path class="dim" d="M524 48 L532 40 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></g><g class="m"><line class="dim" x1="262" y1="82" x2="262" y2="404"/><path class="dim" d="M258 86 L266 78 M258 408 L266 400"/><circle class="badge" cx="262" cy="240" r="8"/><text class="badge-n" x="262" y="240" text-anchor="middle" dominant-baseline="central">6</text></g></svg><ol class="rules"><li><strong>Chiudi e stendi</strong>Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</li><li><strong>Scrivi quello che leggi</strong>Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</li><li><strong>Nel dubbio, lascia vuoto</strong>Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</li><li><strong>Ricontrolla le decisive</strong>Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Capo <em>nome o codice</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taglia <em>come in etichetta: IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Elastico? <em>no, poco, abbastanza, molto</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Torace <em>(decisiva)</em><small>circa 2 cm sotto il giromanica</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Spalle<small>da cucitura a cucitura, sul dietro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Vita<small>nel punto più stretto, o a metà se il capo è dritto</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Fianchi<small>all’orlo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Lunghezza dietro<small>dalla cucitura del collo all’orlo, lungo il centro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>6</b>Lunghezza davanti<small>dal punto più alto della spalla all’orlo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Una colonna per ogni taglia, o per ogni pezzo unico. Torace, vita e orlo sono metà del giro.</span><span>Istruzioni: agiofit.org/it/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="knitwear">
+    <div class="garment-top">
+      <div><h2>Maglione o cardigan</h2><p>Torace e vita sono metà del giro.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Stampa il foglio</button><small>Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim" x1="173.2" y1="209" x2="426.8" y2="209"/><path class="dim" d="M169.2 213 L177.2 205 M422.8 213 L430.8 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Torace <small>decisiva</small></h3><p>circa 2 cm sotto il giromanica</p></div>
+        <p class="how">In larghezza, da un bordo laterale del capo all’altro, circa 2 cm sotto il giromanica.<em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em> <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/><path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/><circle class="badge" cx="300" cy="300" r="8"/><text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Vita</h3><p>nel punto più stretto, o a metà se il capo è dritto</p></div>
+        <p class="how">Su una camicia o una t-shirt, in larghezza nel punto più stretto; se il capo non si stringe, a metà tra giromanica e orlo. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Spalle</h3><p>da cucitura a cucitura, sul dietro</p></div>
+        <p class="how">Da una cucitura della spalla all’altra, sul dietro. Un capo raglan o kimono non ha cuciture sulle spalle, e questa misura va lasciata fuori invece di stimarla. Lo stesso vale per un capo a spalla scesa, con la cucitura lungo il braccio: lì la cucitura non è dove finisce la spalla, e il numero descriverebbe la cucitura, non la vestibilità.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Manica</h3><p>dalla cucitura della spalla al fondo</p></div>
+        <p class="how">Dalla cucitura della spalla al bordo del polsino, o dell’orlo su una manica che non lo ha, seguendo la manica. Su una manica raglan o kimono, o montata su una spalla scesa, questa misura va omessa. Presa da dove la manica parte, verrebbe confrontata con un braccio misurato dalla punta della spalla, e risulterebbe sbagliata proprio di quella differenza.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="468 26 126 122" aria-hidden="true" focusable="false"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 108 L558 108 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/><path class="band" d="M514 41 Q528 47 542 41 L540 37 Q528 42 516 37 Z"/><path class="band" d="M498 103 H558 V108 H498 Z"/><line class="dim" x1="528" y1="44" x2="528" y2="108"/><path class="dim" d="M524 48 L532 40 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></svg></div>
+        <div class="what"><h3>Lunghezza dietro</h3><p>dalla cucitura del collo all’orlo, lungo il centro</p></div>
+        <p class="how">Lungo il centro del dietro, dalla cucitura dove il collo o il bordo dello scollo incontra il corpo del capo fino al bordo inferiore dell’orlo. Senza collo, dal bordo dello scollo. Il collo e il cappuccio non ne fanno parte.<em> Il calcolo della taglia non usa le due lunghezze: servono a chi confronta questo capo con uno dei suoi.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim" x1="262" y1="82" x2="262" y2="396"/><path class="dim" d="M258 86 L266 78 M258 400 L266 392"/><circle class="badge" cx="262" cy="250" r="8"/><text class="badge-n" x="262" y="250" text-anchor="middle" dominant-baseline="central">6</text></g></svg></div>
+        <div class="what"><h3>Lunghezza davanti</h3><p>dal punto più alto della spalla all’orlo</p></div>
+        <p class="how">Sul davanti, parallela alla linea centrale, dal punto più alto della spalla, dove la cucitura della spalla incontra il collo, fino al bordo inferiore dell’orlo.<em> Parte da un punto diverso dalla lunghezza dietro, quindi sullo stesso capo le due differiscono di qualche centimetro.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Foglio di misura: Maglione o cardigan</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Il metro è in</strong><i></i>cm<i></i>pollici</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-knitwear"/><g class="m"><line class="dim" x1="173.2" y1="209" x2="426.8" y2="209"/><path class="dim" d="M169.2 213 L177.2 205 M422.8 213 L430.8 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim" x1="181.2" y1="300" x2="418.8" y2="300"/><path class="dim" d="M177.2 304 L185.2 296 M414.8 304 L422.8 296"/><circle class="badge" cx="300" cy="300" r="8"/><text class="badge-n" x="300" y="300" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L498 108 L558 108 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/><path class="band" d="M514 41 Q528 47 542 41 L540 37 Q528 42 516 37 Z"/><path class="band" d="M498 103 H558 V108 H498 Z"/><line class="dim" x1="528" y1="44" x2="528" y2="108"/><path class="dim" d="M524 48 L532 40 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></g><g class="m"><line class="dim" x1="262" y1="82" x2="262" y2="396"/><path class="dim" d="M258 86 L266 78 M258 400 L266 392"/><circle class="badge" cx="262" cy="250" r="8"/><text class="badge-n" x="262" y="250" text-anchor="middle" dominant-baseline="central">6</text></g></svg><ol class="rules"><li><strong>Chiudi e stendi</strong>Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</li><li><strong>Scrivi quello che leggi</strong>Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</li><li><strong>Nel dubbio, lascia vuoto</strong>Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</li><li><strong>Ricontrolla le decisive</strong>Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Capo <em>nome o codice</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taglia <em>come in etichetta: IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Elastico? <em>no, poco, abbastanza, molto</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Torace <em>(decisiva)</em><small>circa 2 cm sotto il giromanica</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Vita<small>nel punto più stretto, o a metà se il capo è dritto</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Spalle<small>da cucitura a cucitura, sul dietro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Manica<small>dalla cucitura della spalla al fondo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Lunghezza dietro<small>dalla cucitura del collo all’orlo, lungo il centro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>6</b>Lunghezza davanti<small>dal punto più alto della spalla all’orlo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Una colonna per ogni taglia, o per ogni pezzo unico. Torace e vita sono metà del giro.</span><span>Istruzioni: agiofit.org/it/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="tailoring">
+    <div class="garment-top">
+      <div><h2>Giacca da abito o blazer</h2><p>Torace e vita sono metà del giro.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Stampa il foglio</button><small>Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim" x1="173.5" y1="209" x2="426.5" y2="209"/><path class="dim" d="M169.5 213 L177.5 205 M422.5 213 L430.5 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Torace <small>decisiva</small></h3><p>circa 2 cm sotto il giromanica</p></div>
+        <p class="how">In larghezza, da un bordo laterale del capo all’altro, circa 2 cm sotto il giromanica.<em> Abbottona la giacca, appoggiala sul dietro e distendi bene il davanti.</em> <em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em> <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Spalle <small>decisiva</small></h3><p>da cucitura a cucitura, sul dietro</p></div>
+        <p class="how">Da una cucitura della spalla all’altra, sul dietro. Un capo raglan o kimono non ha cuciture sulle spalle, e questa misura va lasciata fuori invece di stimarla. Lo stesso vale per un capo a spalla scesa, con la cucitura lungo il braccio: lì la cucitura non è dove finisce la spalla, e il numero descriverebbe la cucitura, non la vestibilità.<em> Gira la giacca con il dietro verso l’alto. Conta la cucitura dove comincia la manica, anche se l’imbottitura va oltre.</em> <em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim" x1="183" y1="284" x2="417" y2="284"/><path class="dim" d="M179 288 L187 280 M413 288 L421 280"/><circle class="badge" cx="321" cy="284" r="8"/><text class="badge-n" x="321" y="284" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Vita</h3><p>all’altezza del bottone che si porta chiuso</p></div>
+        <p class="how">Su una giacca, in larghezza all’altezza del bottone che si porta chiuso: quello in alto se sono due, quello in mezzo se sono tre. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Manica</h3><p>dalla cucitura della spalla al fondo</p></div>
+        <p class="how">Dalla cucitura della spalla al bordo del polsino, o dell’orlo su una manica che non lo ha, seguendo la manica. Su una manica raglan o kimono, o montata su una spalla scesa, questa misura va omessa. Presa da dove la manica parte, verrebbe confrontata con un braccio misurato dalla punta della spalla, e risulterebbe sbagliata proprio di quella differenza.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="468 26 126 122" aria-hidden="true" focusable="false"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L501 86 L497 108 L559 108 L555 86 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/><path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/><path class="seam" d="M507 92 L505 108 M549 92 L551 108"/><line class="dim" x1="528" y1="45.5" x2="528" y2="108"/><path class="dim" d="M524 49.5 L532 41.5 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></svg></div>
+        <div class="what"><h3>Lunghezza dietro</h3><p>dalla cucitura del collo all’orlo, lungo il centro</p></div>
+        <p class="how">Lungo il centro del dietro, dalla cucitura dove il collo o il bordo dello scollo incontra il corpo del capo fino al bordo inferiore dell’orlo. Senza collo, dal bordo dello scollo. Il collo e il cappuccio non ne fanno parte.<em> Alza il collo della giacca: la cucitura è lì sotto.</em> <em> Il calcolo della taglia non usa questa lunghezza: serve a chi confronta questo capo con uno dei suoi.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Foglio di misura: Giacca da abito o blazer</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Il metro è in</strong><i></i>cm<i></i>pollici</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-tailoring"/><g class="m"><line class="dim" x1="173.5" y1="209" x2="426.5" y2="209"/><path class="dim" d="M169.5 213 L177.5 205 M422.5 213 L430.5 205"/><circle class="badge" cx="300" cy="209" r="8"/><text class="badge-n" x="300" y="209" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim ext" x1="197.7" y1="33" x2="197.7" y2="93"/><line class="dim ext" x1="402.3" y1="33" x2="402.3" y2="93"/><line class="dim" x1="197.7" y1="40" x2="402.3" y2="40"/><path class="dim" d="M193.7 44 L201.7 36 M398.3 44 L406.3 36"/><circle class="badge" cx="279" cy="40" r="8"/><text class="badge-n" x="279" y="40" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="183" y1="284" x2="417" y2="284"/><path class="dim" d="M179 288 L187 280 M413 288 L421 280"/><circle class="badge" cx="321" cy="284" r="8"/><text class="badge-n" x="321" y="284" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim ext" x1="405.8" y1="98.1" x2="428.8" y2="85.9"/><line class="dim ext" x1="540.1" y1="350.6" x2="563.1" y2="338.4"/><line class="dim" x1="423.5" y1="88.7" x2="557.8" y2="341.2"/><path class="dim" d="M418.2 87.1 L428.8 90.3 M552.5 339.6 L563.1 342.8"/><circle class="badge" cx="488" cy="215" r="8"/><text class="badge-n" x="488" y="215" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><rect class="inset" x="468" y="26" width="126" height="122" rx="6"/><path class="cloth" d="M500 47 L482 61 L490 74 L498 69 L501 86 L497 108 L559 108 L555 86 L558 69 L566 74 L574 61 L556 47 L542 41 Q528 47 514 41 Z"/><path class="collar" d="M514 43 Q528 28 542 43 Q528 48 514 43 Z"/><path class="seam" d="M507 92 L505 108 M549 92 L551 108"/><line class="dim" x1="528" y1="45.5" x2="528" y2="108"/><path class="dim" d="M524 49.5 L532 41.5 M524 112 L532 104"/><circle class="badge" cx="488" cy="130" r="8"/><text class="badge-n" x="488" y="130" text-anchor="middle" dominant-baseline="central">5</text></g></svg><ol class="rules"><li><strong>Chiudi e stendi</strong>Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</li><li><strong>Scrivi quello che leggi</strong>Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</li><li><strong>Nel dubbio, lascia vuoto</strong>Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</li><li><strong>Ricontrolla le decisive</strong>Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Capo <em>nome o codice</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taglia <em>come in etichetta: IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Elastico? <em>no, poco, abbastanza, molto</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Torace <em>(decisiva)</em><small>circa 2 cm sotto il giromanica</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Spalle <em>(decisiva)</em><small>da cucitura a cucitura, sul dietro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Vita<small>all’altezza del bottone che si porta chiuso</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Manica<small>dalla cucitura della spalla al fondo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Lunghezza dietro<small>dalla cucitura del collo all’orlo, lungo il centro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Una colonna per ogni taglia, o per ogni pezzo unico. Torace e vita sono metà del giro.</span><span>Istruzioni: agiofit.org/it/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="outerwear">
+    <div class="garment-top">
+      <div><h2>Cappotto o giubbotto</h2><p>Il torace è metà del giro.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Stampa il foglio</button><small>Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim" x1="198.7" y1="185" x2="401.3" y2="185"/><path class="dim" d="M194.7 189 L202.7 181 M397.3 189 L405.3 181"/><circle class="badge" cx="224" cy="185" r="8"/><text class="badge-n" x="224" y="185" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Torace <small>decisiva</small></h3><p>circa 2 cm sotto il giromanica</p></div>
+        <p class="how">In larghezza, da un bordo laterale del capo all’altro, circa 2 cm sotto il giromanica.<em> Chiudi il cappotto, appoggialo sul dietro e distendi il davanti, senza schiacciare l’imbottitura se c’è.</em> <em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em> <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim ext" x1="216" y1="33" x2="216" y2="85"/><line class="dim ext" x1="384" y1="33" x2="384" y2="85"/><line class="dim" x1="216" y1="40" x2="384" y2="40"/><path class="dim" d="M212 44 L220 36 M380 44 L388 36"/><circle class="badge" cx="272" cy="40" r="8"/><text class="badge-n" x="272" y="40" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Spalle <small>decisiva</small></h3><p>da cucitura a cucitura, sul dietro</p></div>
+        <p class="how">Da una cucitura della spalla all’altra, sul dietro. Un capo raglan o kimono non ha cuciture sulle spalle, e questa misura va lasciata fuori invece di stimarla. Lo stesso vale per un capo a spalla scesa, con la cucitura lungo il braccio: lì la cucitura non è dove finisce la spalla, e il numero descriverebbe la cucitura, non la vestibilità.<em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim ext" x1="387.5" y1="90.1" x2="410.5" y2="77.9"/><line class="dim ext" x1="492.5" y1="288.1" x2="515.5" y2="275.9"/><line class="dim" x1="405.2" y1="80.7" x2="510.2" y2="278.7"/><path class="dim" d="M399.9 79.1 L410.5 82.3 M504.9 277.1 L515.5 280.3"/><circle class="badge" cx="476" cy="214" r="8"/><text class="badge-n" x="476" y="214" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Manica</h3><p>dalla cucitura della spalla al fondo</p></div>
+        <p class="how">Dalla cucitura della spalla al bordo del polsino, o dell’orlo su una manica che non lo ha, seguendo la manica. Su una manica raglan o kimono, o montata su una spalla scesa, questa misura va omessa. Presa da dove la manica parte, verrebbe confrontata con un braccio misurato dalla punta della spalla, e risulterebbe sbagliata proprio di quella differenza.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing near" viewBox="482 26 112 146" aria-hidden="true" focusable="false"><rect class="inset" x="482" y="26" width="112" height="146" rx="6"/><path class="cloth" d="M514 47 L495 100 L505 104 L513 76 L511 132 L565 132 L563 76 L571 104 L581 100 L562 47 L550 41 Q538 47 526 41 Z"/><path class="collar" d="M526 43 Q538 29 550 43 Q538 48 526 43 Z"/><line class="dim" x1="538" y1="45.5" x2="538" y2="132"/><path class="dim" d="M534 49.5 L542 41.5 M534 136 L542 128"/><circle class="badge" cx="502" cy="154" r="8"/><text class="badge-n" x="502" y="154" text-anchor="middle" dominant-baseline="central">4</text></svg></div>
+        <div class="what"><h3>Lunghezza dietro</h3><p>dalla cucitura del collo all’orlo, lungo il centro</p></div>
+        <p class="how">Lungo il centro del dietro, dalla cucitura dove il collo o il bordo dello scollo incontra il corpo del capo fino al bordo inferiore dell’orlo. Senza collo, dal bordo dello scollo. Il collo e il cappuccio non ne fanno parte.<em> Il calcolo della taglia non usa le due lunghezze: servono a chi confronta questo capo con uno dei suoi.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim" x1="328" y1="74" x2="328" y2="428"/><path class="dim" d="M324 78 L332 70 M324 432 L332 424"/><circle class="badge" cx="312" cy="372" r="8"/><text class="badge-n" x="312" y="372" text-anchor="middle" dominant-baseline="central">5</text></g></svg></div>
+        <div class="what"><h3>Lunghezza davanti</h3><p>dal punto più alto della spalla all’orlo</p></div>
+        <p class="how">Sul davanti, parallela alla linea centrale, dal punto più alto della spalla, dove la cucitura della spalla incontra il collo, fino al bordo inferiore dell’orlo.<em> Parte da un punto diverso dalla lunghezza dietro, quindi sullo stesso capo le due differiscono di qualche centimetro.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Foglio di misura: Cappotto o giubbotto</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Il metro è in</strong><i></i>cm<i></i>pollici</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-outerwear"/><g class="m"><line class="dim" x1="198.7" y1="185" x2="401.3" y2="185"/><path class="dim" d="M194.7 189 L202.7 181 M397.3 189 L405.3 181"/><circle class="badge" cx="224" cy="185" r="8"/><text class="badge-n" x="224" y="185" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim ext" x1="216" y1="33" x2="216" y2="85"/><line class="dim ext" x1="384" y1="33" x2="384" y2="85"/><line class="dim" x1="216" y1="40" x2="384" y2="40"/><path class="dim" d="M212 44 L220 36 M380 44 L388 36"/><circle class="badge" cx="272" cy="40" r="8"/><text class="badge-n" x="272" y="40" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim ext" x1="387.5" y1="90.1" x2="410.5" y2="77.9"/><line class="dim ext" x1="492.5" y1="288.1" x2="515.5" y2="275.9"/><line class="dim" x1="405.2" y1="80.7" x2="510.2" y2="278.7"/><path class="dim" d="M399.9 79.1 L410.5 82.3 M504.9 277.1 L515.5 280.3"/><circle class="badge" cx="476" cy="214" r="8"/><text class="badge-n" x="476" y="214" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><rect class="inset" x="482" y="26" width="112" height="146" rx="6"/><path class="cloth" d="M514 47 L495 100 L505 104 L513 76 L511 132 L565 132 L563 76 L571 104 L581 100 L562 47 L550 41 Q538 47 526 41 Z"/><path class="collar" d="M526 43 Q538 29 550 43 Q538 48 526 43 Z"/><line class="dim" x1="538" y1="45.5" x2="538" y2="132"/><path class="dim" d="M534 49.5 L542 41.5 M534 136 L542 128"/><circle class="badge" cx="502" cy="154" r="8"/><text class="badge-n" x="502" y="154" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><line class="dim" x1="328" y1="74" x2="328" y2="428"/><path class="dim" d="M324 78 L332 70 M324 432 L332 424"/><circle class="badge" cx="312" cy="372" r="8"/><text class="badge-n" x="312" y="372" text-anchor="middle" dominant-baseline="central">5</text></g></svg><ol class="rules"><li><strong>Chiudi e stendi</strong>Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</li><li><strong>Scrivi quello che leggi</strong>Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</li><li><strong>Nel dubbio, lascia vuoto</strong>Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</li><li><strong>Ricontrolla le decisive</strong>Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Capo <em>nome o codice</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taglia <em>come in etichetta: IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Elastico? <em>no, poco, abbastanza, molto</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Torace <em>(decisiva)</em><small>circa 2 cm sotto il giromanica</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Spalle <em>(decisiva)</em><small>da cucitura a cucitura, sul dietro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Manica<small>dalla cucitura della spalla al fondo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Lunghezza dietro<small>dalla cucitura del collo all’orlo, lungo il centro</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Lunghezza davanti<small>dal punto più alto della spalla all’orlo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Una colonna per ogni taglia, o per ogni pezzo unico. Il torace è metà del giro.</span><span>Istruzioni: agiofit.org/it/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="trousers">
+    <div class="garment-top">
+      <div><h2>Pantaloni e jeans</h2><p>Vita, fianchi, coscia e fondo sono metà del giro.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Stampa il foglio</button><small>Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="216" y1="47" x2="384" y2="47"/><path class="dim" d="M212 51 L220 43 M380 51 L388 43"/><circle class="badge" cx="243" cy="47" r="8"/><text class="badge-n" x="243" y="47" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Vita <small>decisiva</small></h3><p>sul bordo alto del cinturino, chiuso</p></div>
+        <p class="how">Su pantaloni e gonne, in larghezza sul bordo alto del cinturino, chiuso, con il bordo davanti e quello dietro allineati. Con un cinturino elastico questa misura va omessa: steso è più stretto del corpo, e questa versione non può dire quanto si allarga.<em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em> <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="199.7" y1="132" x2="400.3" y2="132"/><path class="dim" d="M195.7 136 L203.7 128 M396.3 136 L404.3 128"/><circle class="badge" cx="237" cy="132" r="8"/><text class="badge-n" x="237" y="132" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Fianchi <small>decisiva</small></h3><p>20 cm sotto il bordo alto del cinturino</p></div>
+        <p class="how">Su pantaloni e gonne, in larghezza 20 cm sotto il bordo alto del cinturino. Sui pantaloni a vita bassa, se quella linea arriva al cavallo, questa misura va omessa: non passerebbe più sui fianchi.<em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em> <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="300" y1="160" x2="404" y2="160"/><path class="dim" d="M296 164 L304 156 M400 164 L408 156"/><circle class="badge" cx="341" cy="160" r="8"/><text class="badge-n" x="341" y="160" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Coscia</h3><p>una gamba, all’altezza del cavallo</p></div>
+        <p class="how">Con il pantalone piegato a gambe unite, in larghezza dal punto del cavallo, perpendicolare alla piega della gamba. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="292" y1="162" x2="285" y2="426"/><path class="dim" d="M288 166 L296 158 M281 430 L289 422"/><circle class="badge" cx="237" cy="292" r="8"/><text class="badge-n" x="237" y="292" text-anchor="middle" dominant-baseline="central">4</text></g></svg></div>
+        <div class="what"><h3>Interno gamba</h3><p>dal cavallo al fondo della gamba</p></div>
+        <p class="how">Lungo la cucitura interna, dal punto in cui si incontrano le cuciture del cavallo al fondo della gamba.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="300" y1="44" x2="300" y2="160"/><path class="dim" d="M296 48 L304 40 M296 164 L304 156"/><circle class="badge" cx="333" cy="100" r="8"/><text class="badge-n" x="333" y="100" text-anchor="middle" dominant-baseline="central">5</text></g></svg></div>
+        <div class="what"><h3>Cavallo davanti</h3><p>dalla cucitura del cavallo al bordo alto del cinturino</p></div>
+        <p class="how">Sul davanti, dalla cucitura del cavallo al bordo alto del cinturino.</p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="306.6" y1="414" x2="386.9" y2="414"/><path class="dim" d="M302.6 418 L310.6 410 M382.9 418 L390.9 410"/><circle class="badge" cx="333" cy="414" r="8"/><text class="badge-n" x="333" y="414" text-anchor="middle" dominant-baseline="central">6</text></g></svg></div>
+        <div class="what"><h3>Fondo gamba</h3><p>l’apertura in basso</p></div>
+        <p class="how">In larghezza, sull’apertura in fondo a una gamba o a una gonna. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Foglio di misura: Pantaloni e jeans</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Il metro è in</strong><i></i>cm<i></i>pollici</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-trousers"/><g class="m"><line class="dim" x1="216" y1="47" x2="384" y2="47"/><path class="dim" d="M212 51 L220 43 M380 51 L388 43"/><circle class="badge" cx="243" cy="47" r="8"/><text class="badge-n" x="243" y="47" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim" x1="199.7" y1="132" x2="400.3" y2="132"/><path class="dim" d="M195.7 136 L203.7 128 M396.3 136 L404.3 128"/><circle class="badge" cx="237" cy="132" r="8"/><text class="badge-n" x="237" y="132" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="300" y1="160" x2="404" y2="160"/><path class="dim" d="M296 164 L304 156 M400 164 L408 156"/><circle class="badge" cx="341" cy="160" r="8"/><text class="badge-n" x="341" y="160" text-anchor="middle" dominant-baseline="central">3</text></g><g class="m"><line class="dim" x1="292" y1="162" x2="285" y2="426"/><path class="dim" d="M288 166 L296 158 M281 430 L289 422"/><circle class="badge" cx="237" cy="292" r="8"/><text class="badge-n" x="237" y="292" text-anchor="middle" dominant-baseline="central">4</text></g><g class="m"><line class="dim" x1="300" y1="44" x2="300" y2="160"/><path class="dim" d="M296 48 L304 40 M296 164 L304 156"/><circle class="badge" cx="333" cy="100" r="8"/><text class="badge-n" x="333" y="100" text-anchor="middle" dominant-baseline="central">5</text></g><g class="m"><line class="dim" x1="306.6" y1="414" x2="386.9" y2="414"/><path class="dim" d="M302.6 418 L310.6 410 M382.9 418 L390.9 410"/><circle class="badge" cx="333" cy="414" r="8"/><text class="badge-n" x="333" y="414" text-anchor="middle" dominant-baseline="central">6</text></g></svg><ol class="rules"><li><strong>Chiudi e stendi</strong>Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</li><li><strong>Scrivi quello che leggi</strong>Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</li><li><strong>Nel dubbio, lascia vuoto</strong>Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</li><li><strong>Ricontrolla le decisive</strong>Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Capo <em>nome o codice</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taglia <em>come in etichetta: IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Elastico? <em>no, poco, abbastanza, molto</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Vita <em>(decisiva)</em><small>sul bordo alto del cinturino, chiuso</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Fianchi <em>(decisiva)</em><small>20 cm sotto il bordo alto del cinturino</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Coscia<small>una gamba, all’altezza del cavallo</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>4</b>Interno gamba<small>dal cavallo al fondo della gamba</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>5</b>Cavallo davanti<small>dalla cucitura del cavallo al bordo alto del cinturino</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>6</b>Fondo gamba<small>l’apertura in basso</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Una colonna per ogni taglia, o per ogni pezzo unico. Vita, fianchi, coscia e fondo sono metà del giro.</span><span>Istruzioni: agiofit.org/it/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="garment" id="skirts">
+    <div class="garment-top">
+      <div><h2>Gonna</h2><p>Vita, fianchi e orlo sono metà del giro.</p></div>
+      <div class="print" hidden><button class="btn" type="button">Stampa il foglio</button><small>Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</small></div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/><g class="m"><line class="dim" x1="194" y1="47" x2="406" y2="47"/><path class="dim" d="M190 51 L198 43 M402 51 L410 43"/><circle class="badge" cx="291" cy="47" r="8"/><text class="badge-n" x="291" y="47" text-anchor="middle" dominant-baseline="central">1</text></g></svg></div>
+        <div class="what"><h3>Vita <small>decisiva</small></h3><p>sul bordo alto del cinturino, chiuso</p></div>
+        <p class="how">Su pantaloni e gonne, in larghezza sul bordo alto del cinturino, chiuso, con il bordo davanti e quello dietro allineati. Con un cinturino elastico questa misura va omessa: steso è più stretto del corpo, e questa versione non può dire quanto si allarga.<em> Se la lasci fuori, ogni risposta su questo capo varrà di meno, e lo dirà.</em> <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em> <em> Se la gonna è fatta per stare sotto il punto vita naturale, può dirlo solo chi l’ha disegnata, più avanti, in «Agio previsto».</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/><g class="m"><line class="dim" x1="154.5" y1="156" x2="445.5" y2="156"/><path class="dim" d="M150.5 160 L158.5 152 M441.5 160 L449.5 152"/><circle class="badge" cx="291" cy="156" r="8"/><text class="badge-n" x="291" y="156" text-anchor="middle" dominant-baseline="central">2</text></g></svg></div>
+        <div class="what"><h3>Fianchi <small>decisiva</small></h3><p>20 cm sotto il bordo alto del cinturino</p></div>
+        <p class="how">Su pantaloni e gonne, in larghezza 20 cm sotto il bordo alto del cinturino. Su una gonna ampia, arricciata o a ruota, questa misura va omessa: i suoi fianchi sono larghi in ogni taglia.<em> Su ogni altra gonna, se la lasci fuori ogni risposta su questo capo varrà di meno, e lo dirà.</em> <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em></p>
+      </li>
+      <li>
+        <div class="pic"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/><g class="m"><line class="dim" x1="149.4" y1="406" x2="450.6" y2="406"/><path class="dim" d="M145.4 410 L153.4 402 M446.6 410 L454.6 402"/><circle class="badge" cx="291" cy="406" r="8"/><text class="badge-n" x="291" y="406" text-anchor="middle" dominant-baseline="central">3</text></g></svg></div>
+        <div class="what"><h3>Orlo</h3><p>l’apertura in basso</p></div>
+        <p class="how">In larghezza, sull’apertura in fondo a una gamba o a una gonna. <em> Scrivi quello che leggi sul metro, senza raddoppiarlo.</em> <em> Il calcolo della taglia non la usa: serve a chi confronta questa gonna con una delle sue.</em></p>
+      </li>
+    </ol>
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name">Foglio di misura: Gonna</span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong>Il metro è in</strong><i></i>cm<i></i>pollici</p>
+      <div class="laid"><svg class="drawing" viewBox="0 22 600 418" aria-hidden="true" focusable="false"><use href="#cloth-skirts"/><g class="m"><line class="dim" x1="194" y1="47" x2="406" y2="47"/><path class="dim" d="M190 51 L198 43 M402 51 L410 43"/><circle class="badge" cx="291" cy="47" r="8"/><text class="badge-n" x="291" y="47" text-anchor="middle" dominant-baseline="central">1</text></g><g class="m"><line class="dim" x1="154.5" y1="156" x2="445.5" y2="156"/><path class="dim" d="M150.5 160 L158.5 152 M441.5 160 L449.5 152"/><circle class="badge" cx="291" cy="156" r="8"/><text class="badge-n" x="291" y="156" text-anchor="middle" dominant-baseline="central">2</text></g><g class="m"><line class="dim" x1="149.4" y1="406" x2="450.6" y2="406"/><path class="dim" d="M145.4 410 L153.4 402 M446.6 410 L454.6 402"/><circle class="badge" cx="291" cy="406" r="8"/><text class="badge-n" x="291" y="406" text-anchor="middle" dominant-baseline="central">3</text></g></svg><ol class="rules"><li><strong>Chiudi e stendi</strong>Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</li><li><strong>Scrivi quello che leggi</strong>Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</li><li><strong>Nel dubbio, lascia vuoto</strong>Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</li><li><strong>Ricontrolla le decisive</strong>Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</li></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row">Capo <em>nome o codice</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Taglia <em>come in etichetta: IT 50, M…</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row">Elastico? <em>no, poco, abbastanza, molto</em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><tr><th scope="row"><b>1</b>Vita <em>(decisiva)</em><small>sul bordo alto del cinturino, chiuso</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>2</b>Fianchi <em>(decisiva)</em><small>20 cm sotto il bordo alto del cinturino</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b>3</b>Orlo<small>l’apertura in basso</small></th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+      </table>
+      <p class="sheet-foot"><span>Una colonna per ogni taglia, o per ogni pezzo unico. Vita, fianchi e orlo sono metà del giro.</span><span>Istruzioni: agiofit.org/it/how-to-measure</span></p>
+    </div>
+  </section>
+
+  <section class="together" id="mistakes">
+    <h2>Errori da evitare</h2>
+    <ul class="wrong">
+      <li><strong>Il giro intero al posto della larghezza</strong>116 invece di 58. Se un numero sembra il doppio del normale, hai misurato tutto intorno. Solo il collo si scrive intero.</li>
+      <li><strong>Un dito sotto il metro al collo</strong>Si usa quando si misura una persona. Sulla camicia il metro resta appoggiato alla fascia, senza aggiungere spazio.</li>
+      <li><strong>Il davanti misurato lungo i bottoni</strong>La lunghezza davanti parte più in alto, dove la cucitura della spalla incontra il collo.</li>
+      <li><strong>I fianchi presi dove il capo è più largo</strong>Su pantaloni e gonne si prendono sempre 20 cm sotto il bordo alto del cinturino, anche se più giù si allarga.</li>
+      <li><strong>I numeri copiati dalla tabella della marca</strong>Spesso parlano del corpo di chi indossa il capo. Qui serve il capo, misurato con il metro.</li>
+    </ul>
+  </section>
+
+  <section class="together" id="next">
+    <h2>Hai i numeri</h2>
+    <p>Scrivili nel <a href="/it/builder/cut-profile/">builder del Cut Profile</a>. Ottieni un file che dice come è tagliato il capo, e il testo da incollare in un annuncio. Non si carica niente.</p>
+    <p>Qualcosa non è chiaro, o due persone hanno letto numeri diversi? <a href="https://github.com/agiofit/agiofit/issues/new?template=measuring-report.yml">Raccontacelo</a>: è la segnalazione più utile. Serve un account GitHub.</p>
+    <p>Le definizioni sono tradotte: fa fede il testo inglese della <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md">specifica</a>.</p>
+  </section>
+  </main>
+
+  <footer>
+    <div class="legal">
+      <span>© 2026 Antonio Ferraioli. Agio Fit, un progetto personale di <a href="https://github.com/antferr">antferr</a>.</span>
+      <span>spec: CC BY 4.0, code: Apache-2.0, <a href="https://github.com/agiofit">github.com/agiofit</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+{
+  /* one garment at a time; without this script the page shows them all, and prints them all */
+  const sections = [...document.querySelectorAll(".garment")];
+  const links = [...document.querySelectorAll(".choose a")];
+  const wanted = () => {
+    const id = location.hash.slice(1) === "jeans" ? "trousers" : location.hash.slice(1);
+    return sections.some((s) => s.id === id) ? id : null;
+  };
+  const show = (id) => {
+    for (const s of sections) s.hidden = s.id !== id;
+    for (const a of links) a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  };
+  for (const a of links) a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.hash);
+    show(a.hash.slice(1));
+  });
+  addEventListener("hashchange", () => { if (wanted()) show(wanted()); });
+  for (const p of document.querySelectorAll(".print")) {
+    p.hidden = false;
+    p.querySelector("button").addEventListener("click", () => print());
+  }
+  show(wanted() || sections[0].id);
+  if (wanted()) document.querySelector(".choose").scrollIntoView();
+}
+</script>
+</body>
+</html>

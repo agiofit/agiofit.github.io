@@ -435,6 +435,7 @@ footer .legal{grid-column:1/-1;margin-top:96px}
     <div class="bh"><span class="n">Passo 2</span><h2 id="t-flat">Stendilo</h2></div>
     <div class="body">
       <p class="hint" id="t-flat-hint">Il capo va steso, abbottonato e senza tirarlo. Le larghezze si prendono perpendicolari alla linea centrale. Lascia fuori ciò che non riesci a misurare invece di stimarlo: un vuoto serve, una stima no.</p>
+      <p class="hint" id="t-guide">Misuri lontano dal computer? C’è <a class="to-guide" href="/it/how-to-measure/">una pagina con un disegno per ogni misura e un foglio da stampare</a>.</p>
       <div class="grid">
         <div class="field side">
           <label for="unit" id="l-unit">Il tuo metro è in</label>
@@ -2037,6 +2038,7 @@ function paintCategory() {
   for (const el of document.querySelectorAll(".tapeguide [data-category], #ease .zone")) {
     el.toggleAttribute("hidden", !inCategory(el, key));
   }
+  for (const a of document.querySelectorAll(".to-guide")) a.hash = key;
   $("critical_zones").placeholder = c.critical_example;
   paintSizeLabels();
   paintUnit();

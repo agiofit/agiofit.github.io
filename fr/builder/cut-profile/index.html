@@ -435,6 +435,7 @@ footer .legal{grid-column:1/-1;margin-top:96px}
     <div class="bh"><span class="n">Étape 2</span><h2 id="t-flat">Posez-le à plat</h2></div>
     <div class="body">
       <p class="hint" id="t-flat-hint">Le vêtement est posé à plat, fermé, sans être tendu. Les largeurs se prennent perpendiculairement à la ligne médiane. Laissez de côté ce que vous ne pouvez pas mesurer plutôt que de l’estimer : un manque est utile, une estimation non.</p>
+      <p class="hint" id="t-guide">Vous mesurez loin de l’ordinateur ? Il y a <a class="to-guide" href="/fr/how-to-measure/">une page avec un dessin par mesure et une feuille à imprimer</a>.</p>
       <div class="grid">
         <div class="field side">
           <label for="unit" id="l-unit">Votre mètre ruban est en</label>
@@ -2037,6 +2038,7 @@ function paintCategory() {
   for (const el of document.querySelectorAll(".tapeguide [data-category], #ease .zone")) {
     el.toggleAttribute("hidden", !inCategory(el, key));
   }
+  for (const a of document.querySelectorAll(".to-guide")) a.hash = key;
   $("critical_zones").placeholder = c.critical_example;
   paintSizeLabels();
   paintUnit();

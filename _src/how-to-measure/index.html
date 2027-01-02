@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-it="Come si misura un capo, una misura alla volta" data-fr="Comment mesurer un vêtement, une mesure à la fois">How to measure a garment, one measurement at a time</title>
+<meta name="description" content="Where the tape goes on a shirt, T-shirt, sweater, jacket, coat, trousers, jeans and skirt, with a drawing for each measurement and a sheet to print." data-it="Dove passa il metro su camicia, t-shirt, maglione, giacca, cappotto, pantaloni, jeans e gonna: un disegno per ogni misura e un foglio da stampare." data-fr="Où passe le mètre sur une chemise, un t-shirt, un pull, une veste, un manteau, un pantalon, un jean et une jupe : un dessin par mesure et une feuille à imprimer.">
+<link rel="canonical" href="https://agiofit.org/how-to-measure/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agio Fit">
+<meta property="og:url" content="https://agiofit.org/how-to-measure/">
+<meta property="og:title" content="How to measure a garment, one measurement at a time" data-it="Come si misura un capo, una misura alla volta" data-fr="Comment mesurer un vêtement, une mesure à la fois">
+<meta property="og:description" content="Where the tape goes on a shirt, T-shirt, sweater, jacket, coat, trousers, jeans and skirt, with a drawing for each measurement and a sheet to print." data-it="Dove passa il metro su camicia, t-shirt, maglione, giacca, cappotto, pantaloni, jeans e gonna: un disegno per ogni misura e un foglio da stampare." data-fr="Où passe le mètre sur une chemise, un t-shirt, un pull, une veste, un manteau, un pantalon, un jean et une jupe : un dessin par mesure et une feuille à imprimer.">
+<meta property="og:image" content="https://agiofit.org/assets/social-en.jpg" data-it-content="https://agiofit.org/assets/social-it.jpg" data-fr-content="https://agiofit.org/assets/social-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A light blue shirt laid flat, its chest measured at 58 cm, with a pink ticket: the shop gets your size, 41, not your measurements. Beside it, the Agio Fit logo and the words: an open fit profile that stays yours." data-it="Una camicia azzurra stesa, con il torace misurato a 58 cm e un biglietto rosa: al negozio arriva la taglia, 41, non le tue misure. Accanto, il logo Agio Fit e la scritta: un profilo di vestibilità aperto, che resta tuo." data-fr="Une chemise bleu clair posée à plat, la poitrine mesurée à 58 cm, et un ticket rose : la boutique reçoit la taille, 41, pas vos mensurations. À côté, le logo Agio Fit et les mots : un profil de bien-aller ouvert, qui reste à vous.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/zilla-slab-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/zilla-slab-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --ink:#1E2430;            /* brand night blue */
+  --ink-70:#4A5262;
+  --table:#E3E6E8;          /* the table a shirt is laid on */
+  --rule:#C9CDD0;
+  --slip:#F7B7C3;           /* the laundry's ticket: what belongs to the person */
+  --slip-lt:#FBD8DF;
+  --slip-line:#D9899A;
+  --biro:#1B2A6B;           /* and the pen it is written with */
+  --bad:#8E0017;
+  --edge:max(clamp(16px,2.4vw,36px),(100vw - 1680px)/2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{font-family:'Source Sans 3','Source Sans 3 Fallback',system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:#fff}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--biro);outline-offset:3px}
+
+/* ---------- three languages: the source shows one at a time, build.py drops these rules ---------- */
+body.lang-en .it, body.lang-en .fr{display:none}
+body.lang-it .en, body.lang-it .fr{display:none}
+body.lang-fr .en, body.lang-fr .it{display:none}
+
+/* ---------- the site bar, shared by every page ---------- */
+.sitenav{line-height:1.5;background:#fff;
+  position:sticky;top:0;z-index:20}
+.sitenav-inner{padding:0 var(--edge);height:58px;
+  display:flex;align-items:center;gap:24px}
+.sitenav-mark{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;font-size:20px;color:var(--ink);
+  text-decoration:none;margin-right:auto;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.sitenav-mark svg{display:block}
+.sitenav a.sitenav-link{font-size:16px;color:var(--ink);text-decoration:none;padding:6px 0}
+.sitenav a.sitenav-link:hover,.sitenav-gh:hover{text-decoration:underline;text-underline-offset:5px}
+.sitenav a.sitenav-link[aria-current]{font-weight:600;box-shadow:inset 0 -2px 0 var(--ink)}
+.sitenav-lang{position:relative;display:flex;align-items:center;gap:2px;padding-left:18px;border-left:1px solid var(--rule);
+  font-size:14.5px}
+/* the buttons exist only in the source; build.py turns them into links */
+.sitenav-lang button{font:inherit;letter-spacing:inherit;border:0;background:none;cursor:pointer}
+.sitenav-lang a,.sitenav-lang button{padding:5px 6px;text-decoration:none;color:var(--ink)}
+.sitenav-lang a:hover,.sitenav-lang button:hover{color:var(--ink)}
+.sitenav-lang a[aria-current],.sitenav-lang button[aria-pressed="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.sitenav-ver{font-size:16px;color:var(--ink-70);white-space:nowrap}
+.sitenav-gh{font-size:16px;color:var(--ink);text-decoration:none;padding:6px 0;white-space:nowrap}
+/* two rows below 840 px, no sideways scroll: mark, languages, badge and GitHub on top, the four links
+   below a rule; order only moves the boxes, so the tab order still follows the markup */
+@media(max-width:840px){
+  .sitenav-inner{flex-wrap:wrap;height:auto;column-gap:18px;row-gap:0}
+  .sitenav-mark{order:0;height:48px}
+  .sitenav-lang,.sitenav-ver,.sitenav-gh{order:1}
+  .sitenav-lang{margin-left:auto;border-left:0;padding-left:0}
+  .sitenav-inner::after{content:"";order:2;flex-basis:calc(100% + 2*var(--edge));height:1px;background:var(--rule);margin:0 calc(-1*var(--edge))}
+  .sitenav a.sitenav-link{order:3;height:40px;display:flex;align-items:center;padding:0}
+}
+@media(max-width:640px){
+  .sitenav-ver,.sitenav-gh{display:none}
+}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+[hidden]{display:none!important}
+
+/* The table a garment is laid on is grey, and the only colours are those of the cloth. What is pink belongs to
+   the person: the ticket a laundry staples to your shirts, with the number on it. The two never mix. */
+h1,h2,h3{font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(38px,4.3vw,66px);line-height:1.02;letter-spacing:-.022em}
+h2{font-size:clamp(29px,3.1vw,44px);line-height:1.08}
+h3{font-size:23px;line-height:1.2;letter-spacing:-.005em}
+p,dd,li{text-wrap:pretty}
+.mono{font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:.9em}
+.lede{font-size:19px;line-height:1.5;max-width:56ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:1.5px solid var(--ink);border-radius:0;background:var(--ink);color:#fff;
+  font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:#3A4358;border-color:#3A4358}
+
+/* ---------- a heading on the left, what it says on the right ---------- */
+.together{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:48px;padding:112px var(--edge) 0}
+.together>*{grid-column:2;max-width:760px}
+.together>h2{grid-column:1;grid-row:1/span 9}
+.together p{font-size:17.5px;line-height:1.55}
+.together>*+p,.together>p+*{margin-top:16px}
+.together>h2+*{margin-top:4px}
+.facts>div+div{margin-top:32px}
+.facts h3+p{margin-top:4px}
+.facts p{overflow-wrap:anywhere}
+.facts p+p{margin-top:10px}
+/* the command: on one line where it fits, wrapped on a phone rather than scrolling the page sideways */
+.cmd{padding:18px 20px;background:var(--table);font-family:'IBM Plex Mono','IBM Plex Mono Fallback',monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+
+footer{padding:120px var(--edge) 44px}
+/* the legal line, as on the home page */
+footer .legal{font-size:14.5px;color:var(--ink-70);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+@media(max-width:940px){
+  .together{grid-template-columns:minmax(0,1fr);padding-top:80px}
+  .together>*,.together>h2{grid-column:1;grid-row:auto}
+  .together>h2+*{margin-top:20px}
+}
+@media(max-width:640px){.lede{font-size:18px}.cmd{padding:14px;font-size:13px}}
+
+/* ---------- the drawings, as in the Cut Profile builder ---------- */
+:root{--pen:var(--ink);--light:#F1F3F4}
+.drawing :is(.cloth,.collar,.band){fill:#fff;stroke:var(--pen);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.drawing .collar-in,.drawing .leaf{fill:var(--light);stroke:var(--pen);stroke-width:1.1;stroke-linejoin:round}
+.drawing .collar-in{stroke:none}
+.drawing .inset{fill:none}
+.drawing :is(.hole,.seam){fill:none;stroke:var(--pen);stroke-width:.9;opacity:.7}
+.drawing .button{fill:#fff;stroke:var(--pen);stroke-width:.9}
+.drawing .dim{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-linecap:round}
+.drawing .dim.ext{stroke-width:.9;opacity:.6}
+.drawing .dim.round{stroke-dasharray:4 3.5}
+.drawing .badge{fill:var(--pen)}
+.drawing .badge-n{fill:#fff;font:600 11px 'Source Sans 3','Source Sans 3 Fallback',sans-serif;font-variant-numeric:lining-nums}
+.cloths{position:absolute}
+
+/* ---------- the garments on the table: the one chosen opens onto the page ---------- */
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 48px;align-items:start;background:var(--table);padding:56px var(--edge) 0}
+.top .lede{margin-top:18px}
+.top .rules{padding-top:8px}
+.choose{grid-column:1/-1;margin-top:44px}
+.choose p{font-weight:600}
+.choose ul{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px calc(-1*clamp(6px,1vw,16px)) 0}
+.choose a{display:block;height:100%;padding:18px clamp(6px,1vw,16px) 16px;text-align:center;text-decoration:none;line-height:1.25}
+.choose a:hover{text-decoration:underline}
+.choose svg{display:block;width:100%;height:auto;margin-bottom:12px}
+.choose a[aria-current]{background:#fff;font-weight:600}
+
+.garment{padding:52px var(--edge) 0}
+.garment-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px}
+.garment-top p{margin-top:8px}
+.print{max-width:380px}
+.print small{display:block;margin-top:8px;font-size:15px;color:var(--ink-70)}
+.steps{list-style:none;margin-top:30px}
+.steps li{display:grid;grid-template-columns:minmax(0,300px) minmax(0,4fr) minmax(0,7fr);gap:14px 40px;align-items:center;padding:20px 0;border-top:1px solid var(--rule)}
+.steps h3 small{margin-left:4px;font:400 15px 'Source Sans 3','Source Sans 3 Fallback',sans-serif;letter-spacing:0;color:var(--ink-70)}
+.what p{margin-top:4px;font-weight:600}
+.what p::first-letter{text-transform:uppercase}
+.how{max-width:66ch}
+.how em{font-style:normal}
+.pic{background:var(--table);aspect-ratio:10/7;padding:16px}
+.pic svg{display:block;width:100%;height:100%}
+.pic .dim{stroke:var(--bad);stroke-width:4}
+.pic .dim.ext{stroke-width:1.5}
+.pic .badge{fill:var(--bad)}
+.pic .near .dim{stroke-width:2}
+.pic svg:not(.near) :is(.badge,.badge-n){transform-box:fill-box;transform-origin:center;transform:scale(2)}
+
+.rules{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.rules strong,.wrong strong{display:block;font-family:'Zilla Slab','Zilla Slab Fallback',serif;font-size:21px;line-height:1.25;letter-spacing:-.005em}
+.wrong{list-style:none}
+.wrong li+li{margin-top:24px}
+@media(max-width:940px){
+  .top{grid-template-columns:minmax(0,1fr);padding-top:40px}
+  .top .rules{padding-top:32px}
+  .steps li{grid-template-columns:minmax(0,260px) minmax(0,1fr);align-items:start}
+  .steps .pic{grid-row:1/3}
+}
+@media(max-width:640px){
+  .choose ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .choose a{padding-block:12px;font-size:15.5px}
+  .garment{padding-top:36px}
+  .steps li{grid-template-columns:minmax(0,1fr)}
+  .steps .pic{grid-row:auto;max-width:320px}
+  .rules{grid-template-columns:minmax(0,1fr);gap:22px}
+}
+
+/* ---------- the sheet: on paper only, and nothing else goes there ---------- */
+.sheet{display:none}
+@page{margin:11mm 12mm}
+@media print{
+  body{font-size:10.5pt;line-height:1.35}
+  .sitenav,.top,.garment-top,.steps,.together,footer{display:none!important}
+  .garment{padding:0}
+  .garment+.garment{break-before:page}
+  .sheet{display:block;break-inside:avoid}
+  .sheet-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5pt solid var(--ink);padding-bottom:2.5mm}
+  .sheet-name{font:700 20pt/1.1 'Zilla Slab','Zilla Slab Fallback',serif;letter-spacing:-.012em}
+  .sheet-top>span+span{display:flex;align-items:center;gap:2mm;font-weight:600;font-size:12pt}
+  .sheet-top svg{width:7mm;height:7mm}
+  .unit{margin-top:2.5mm}
+  .unit i{display:inline-block;width:3.2mm;height:3.2mm;border:.8pt solid var(--ink);margin:0 1.2mm 0 3mm;vertical-align:-.4mm}
+  .laid{display:grid;grid-template-columns:6fr 4fr;gap:6mm;align-items:center;margin:2mm 0}
+  .laid svg{display:block;width:100%;height:auto;max-height:76mm}
+  .laid .dim{stroke-width:1.8}
+  .laid .badge{r:12px}
+  .laid .badge-n{font-size:16px}
+  .laid .rules{display:block}
+  .laid li+li{margin-top:1.6mm}
+  .laid strong{font:600 10.5pt/1.3 'Source Sans 3','Source Sans 3 Fallback',sans-serif;letter-spacing:0}
+  .sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sheet :is(td,th){border:.8pt solid var(--ink);padding:.6mm 2mm;text-align:start;font-weight:400}
+  .sheet th:first-child{width:67mm;border-left:0;padding-left:0}
+  .sheet td:last-child{border-right:0}
+  .sheet thead tr{height:8mm}
+  .sheet tbody tr{height:12.6mm}
+  .sheet thead th,.sheet tbody th{font-size:12pt;font-weight:600}
+  .sheet th :is(small,em){font:400 9.5pt/1.25 'Source Sans 3','Source Sans 3 Fallback',sans-serif}
+  .sheet th small{display:block;padding-left:6.6mm}
+  .sheet th b{display:inline-block;width:6.6mm;font:700 12pt/1 'Zilla Slab','Zilla Slab Fallback',serif}
+  .sheet-foot{display:flex;justify-content:space-between;gap:8mm;margin-top:2mm;font-size:9.5pt}
+  .sheet-foot span+span{text-align:end;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<nav class="sitenav" aria-label="Site">
+  <div class="sitenav-inner">
+    <a class="sitenav-mark" href="/"><svg width="22" height="22" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</a>
+    <a class="sitenav-link" href="/"><span class="en">Overview</span><span class="it">Panoramica</span><span class="fr">Aperçu</span></a>
+    <a class="sitenav-link" href="/guide/"><span class="en">Guide</span><span class="it">Guida</span><span class="fr">Guide</span></a>
+    <a class="sitenav-link" href="/builder/">Builder</a>
+    <a class="sitenav-link" href="/#schemas"><span class="en">Schemas</span><span class="it">Schemi</span><span class="fr">Schémas</span></a>
+    <!-- build.py writes the three links of each page; these are the English page's -->
+    <div class="sitenav-lang" role="group" aria-label="Language / Lingua / Langue">
+      <a href="/how-to-measure/" hreflang="en" lang="en" aria-label="EN, English" aria-current="true">EN</a>
+      <a href="/it/how-to-measure/" hreflang="it" lang="it" aria-label="IT, Italiano">IT</a>
+      <a href="/fr/how-to-measure/" hreflang="fr" lang="fr" aria-label="FR, Français">FR</a>
+    </div>
+    <span class="sitenav-ver">v0.3 draft</span>
+    <a class="sitenav-gh" href="https://github.com/agiofit/agiofit" title="Specification and reference implementation">GitHub</a>
+  </div>
+</nav>
+
+<!-- build.py fills the places marked here with the builder's drawings and instructions: measuring_guide.py says how -->
+<!-- garments -->
+<template id="short">
+  <span id="main-word"><span class="en">key</span><span class="it">decisiva</span><span class="fr">décisive</span></span>
+  <p data-key="neck_circumference"><span class="en">the whole way round, collar open</span><span class="it">giro intero, a collo aperto</span><span class="fr">tour complet, col ouvert</span></p>
+  <p data-key="shoulder_width"><span class="en">from seam to seam, across the back</span><span class="it">da cucitura a cucitura, sul dietro</span><span class="fr">de couture à couture, dans le dos</span></p>
+  <p data-key="chest_width"><span class="en">about 2 cm below the armhole</span><span class="it">circa 2 cm sotto il giromanica</span><span class="fr">environ 2 cm sous l’emmanchure</span></p>
+  <p data-key="waist_width"><span class="en">at the narrowest point, or halfway down if it is straight</span><span class="it">nel punto più stretto, o a metà se il capo è dritto</span><span class="fr">au point le plus étroit, ou à mi-hauteur si le vêtement est droit</span></p>
+  <p data-category="tailoring" data-key="waist_width"><span class="en">level with the button worn closed</span><span class="it">all’altezza del bottone che si porta chiuso</span><span class="fr">à la hauteur du bouton que l’on porte fermé</span></p>
+  <p data-category="trousers skirts" data-key="waist_width"><span class="en">along the top of the waistband, fastened</span><span class="it">sul bordo alto del cinturino, chiuso</span><span class="fr">en haut de la ceinture fermée</span></p>
+  <p data-key="hip_width"><span class="en">along the hem</span><span class="it">all’orlo</span><span class="fr">à l’ourlet</span></p>
+  <p data-category="trousers skirts" data-key="hip_width"><span class="en">20 cm below the top of the waistband</span><span class="it">20 cm sotto il bordo alto del cinturino</span><span class="fr">20 cm sous le haut de la ceinture</span></p>
+  <p data-key="sleeve_length"><span class="en">from the shoulder seam to the end of the sleeve</span><span class="it">dalla cucitura della spalla al fondo</span><span class="fr">de la couture d’épaule au bas de la manche</span></p>
+  <p data-category="shirts" data-key="sleeve_length"><span class="en">from the shoulder seam to the cuff; if it is short, leave it empty</span><span class="it">dalla cucitura della spalla al polsino; se è corta, lascia vuoto</span><span class="fr">de la couture d’épaule au poignet ; si elle est courte, laissez vide</span></p>
+  <p data-key="back_length"><span class="en">from the collar seam to the hem, along the centre</span><span class="it">dalla cucitura del collo all’orlo, lungo il centro</span><span class="fr">de la couture du col à l’ourlet, au milieu</span></p>
+  <p data-key="front_length"><span class="en">from the highest point of the shoulder to the hem</span><span class="it">dal punto più alto della spalla all’orlo</span><span class="fr">du point le plus haut de l’épaule à l’ourlet</span></p>
+  <p data-key="thigh_width"><span class="en">one leg, level with the crotch</span><span class="it">una gamba, all’altezza del cavallo</span><span class="fr">une jambe, au niveau de la fourche</span></p>
+  <p data-key="inseam"><span class="en">from the crotch to the bottom of the leg</span><span class="it">dal cavallo al fondo della gamba</span><span class="fr">de la fourche au bas de la jambe</span></p>
+  <p data-key="front_rise"><span class="en">from the crotch seam to the top of the waistband</span><span class="it">dalla cucitura del cavallo al bordo alto del cinturino</span><span class="fr">de la couture de fourche au haut de la ceinture</span></p>
+  <p data-key="hem_width"><span class="en">the opening at the bottom</span><span class="it">l’apertura in basso</span><span class="fr">l’ouverture du bas</span></p>
+</template>
+<template id="sheet">
+    <div class="sheet">
+      <p class="sheet-top"><span class="sheet-name"><span class="en">Measuring sheet</span><span class="it">Foglio di misura</span><span class="fr">Feuille de mesure</span>: <!-- name --></span><span><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="#8c2f45" stroke-width="15"/><circle cx="120" cy="120" r="42" fill="#1e2430"/></svg>Agio Fit</span></p>
+      <p class="unit"><strong><span class="en">The tape reads in</span><span class="it">Il metro è in</span><span class="fr">Le mètre est en</span></strong><i></i>cm<i></i><span class="en">inches</span><span class="it">pollici</span><span class="fr">pouces</span></p>
+      <div class="laid"><!-- drawing --><ol class="rules"><!-- rules --></ol></div>
+      <table>
+        <thead>
+          <tr><th scope="row"><span class="en">Garment</span><span class="it">Capo</span><span class="fr">Vêtement</span> <em><span class="en">name or code</span><span class="it">nome o codice</span><span class="fr">nom ou code</span></em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><span class="en">Size</span><span class="it">Taglia</span><span class="fr">Taille</span> <em><span class="en">as on the label: IT 50, M…</span><span class="it">come in etichetta: IT 50, M…</span><span class="fr">comme sur l’étiquette : IT 50, M…</span></em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><span class="en">Stretchy?</span><span class="it">Elastico?</span><span class="fr">Extensible ?</span> <em><span class="en">no, a little, clearly, a lot</span><span class="it">no, poco, abbastanza, molto</span><span class="fr">non, un peu, nettement, beaucoup</span></em></th><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </thead>
+        <tbody><!-- rows --></tbody>
+      </table>
+      <p class="sheet-foot"><span><span class="en">One column for each size, or for each one-off piece.</span><span class="it">Una colonna per ogni taglia, o per ogni pezzo unico.</span><span class="fr">Une colonne par taille, ou par pièce unique.</span> <!-- note --></span><span><span class="en">Instructions: agiofit.org/how-to-measure</span><span class="it">Istruzioni: agiofit.org/it/how-to-measure</span><span class="fr">Instructions : agiofit.org/fr/how-to-measure</span></span></p>
+    </div>
+</template>
+
+<div class="page">
+  <main>
+  <div class="top">
+    <div class="intro"><h1><span class="en">How to measure a garment</span><span class="it">Come si misura un capo</span><span class="fr">Comment mesurer un vêtement</span></h1>
+    <p class="lede"><span class="en">You need a table and a tailor’s tape, the soft kind. Two people who measure the same garment should read the same number: this page says where to put the tape.</span><span class="it">Servono un tavolo e un metro da sarta, quello morbido. Due persone che misurano lo stesso capo dovrebbero leggere lo stesso numero: questa pagina dice dove mettere il metro.</span><span class="fr">Il faut une table et un mètre de couturière, le modèle souple. Deux personnes qui mesurent le même vêtement devraient lire le même chiffre : cette page dit où placer le mètre.</span></p></div>
+    <ol class="rules"><li><strong><span class="en">Fasten it and lay it flat</span><span class="it">Chiudi e stendi</span><span class="fr">Fermez et posez à plat</span></strong><span class="en">Close any buttons and zip. Lay the garment on a table and smooth it with your hands, without stretching it.</span><span class="it">Chiudi bottoni e cerniera, se ci sono. Stendi il capo sul tavolo e liscialo con le mani, senza tirarlo.</span><span class="fr">Fermez les boutons et la fermeture éclair, s’il y en a. Posez le vêtement sur une table et lissez-le à la main, sans le tendre.</span></li><li><strong><span class="en">Write what you read</span><span class="it">Scrivi quello che leggi</span><span class="fr">Écrivez ce que vous lisez</span></strong><span class="en">Widths go from one edge to the other, with the tape straight. If you read 58, write 58: do not double it.</span><span class="it">Le larghezze vanno da un bordo all’altro, con il metro dritto. Se leggi 58, scrivi 58: non raddoppiarlo.</span><span class="fr">Les largeurs vont d’un bord à l’autre, le mètre bien droit. Si vous lisez 58, écrivez 58 : ne doublez pas.</span></li><li><strong><span class="en">In doubt, leave it empty</span><span class="it">Nel dubbio, lascia vuoto</span><span class="fr">Dans le doute, laissez vide</span></strong><span class="en">If a measurement cannot be taken, skip it. A gap is useful, a guess is not.</span><span class="it">Se una misura non si può prendere, saltala. Un vuoto serve, una stima no.</span><span class="fr">Si une mesure ne peut pas être prise, passez-la. Un manque est utile, une estimation non.</span></li><li><strong><span class="en">Check the key ones again</span><span class="it">Ricontrolla le decisive</span><span class="fr">Revérifiez les décisives</span></strong><span class="en">Take them once more at the end. If one moves by more than 1 cm, lay the garment out again and repeat.</span><span class="it">Alla fine riprendile da capo. Se una cambia di più di 1 cm, stendi di nuovo il capo e ripeti.</span><span class="fr">Reprenez-les à la fin. Si l’une change de plus de 1 cm, étalez de nouveau le vêtement et recommencez.</span></li></ol>
+    <nav class="choose" aria-labelledby="choose-t">
+      <p id="choose-t"><span class="en">Which garment is in front of you?</span><span class="it">Che capo hai davanti?</span><span class="fr">Quel vêtement avez-vous devant vous ?</span></p>
+      <ul>
+        <li><a href="#shirts"><!-- picture: shirts --><span class="en">Shirt</span><span class="it">Camicia</span><span class="fr">Chemise</span></a></li>
+        <li><a href="#tops"><!-- picture: tops --><span class="en">T-shirt</span><span class="it">T-shirt</span><span class="fr">T-shirt</span></a></li>
+        <li><a href="#knitwear"><!-- picture: knitwear --><span class="en">Sweater</span><span class="it">Maglione</span><span class="fr">Pull</span></a></li>
+        <li><a href="#tailoring"><!-- picture: tailoring --><span class="en">Jacket</span><span class="it">Giacca</span><span class="fr">Veste</span></a></li>
+        <li><a href="#outerwear"><!-- picture: outerwear --><span class="en">Coat</span><span class="it">Cappotto</span><span class="fr">Manteau</span></a></li>
+        <li><a href="#trousers"><!-- picture: trousers --><span class="en">Trousers</span><span class="it">Pantaloni</span><span class="fr">Pantalon</span></a></li>
+        <li><a href="#skirts"><!-- picture: skirts --><span class="en">Skirt</span><span class="it">Gonna</span><span class="fr">Jupe</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="garment" id="shirts">
+    <div class="garment-top">
+      <div><h2><span class="en">Shirt</span><span class="it">Camicia</span><span class="fr">Chemise</span></h2><p><!-- note: shirts --></p></div>
+      <div class="print" hidden><button class="btn" type="button"><span class="en">Print the sheet</span><span class="it">Stampa il foglio</span><span class="fr">Imprimer la feuille</span></button><small><span class="en">One page: the drawing, the reminders, and boxes to fill in by hand. From the same window you can save it as a PDF.</span><span class="it">Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</span><span class="fr">Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</span></small></div>
+    </div>
+    <!-- steps: shirts -->
+    <!-- sheet: shirts -->
+  </section>
+
+  <section class="garment" id="tops">
+    <div class="garment-top">
+      <div><h2><span class="en">T-shirt</span><span class="it">T-shirt</span><span class="fr">T-shirt</span></h2><p><!-- note: tops --></p></div>
+      <div class="print" hidden><button class="btn" type="button"><span class="en">Print the sheet</span><span class="it">Stampa il foglio</span><span class="fr">Imprimer la feuille</span></button><small><span class="en">One page: the drawing, the reminders, and boxes to fill in by hand. From the same window you can save it as a PDF.</span><span class="it">Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</span><span class="fr">Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</span></small></div>
+    </div>
+    <!-- steps: tops -->
+    <!-- sheet: tops -->
+  </section>
+
+  <section class="garment" id="knitwear">
+    <div class="garment-top">
+      <div><h2><span class="en">Sweater or cardigan</span><span class="it">Maglione o cardigan</span><span class="fr">Pull ou cardigan</span></h2><p><!-- note: knitwear --></p></div>
+      <div class="print" hidden><button class="btn" type="button"><span class="en">Print the sheet</span><span class="it">Stampa il foglio</span><span class="fr">Imprimer la feuille</span></button><small><span class="en">One page: the drawing, the reminders, and boxes to fill in by hand. From the same window you can save it as a PDF.</span><span class="it">Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</span><span class="fr">Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</span></small></div>
+    </div>
+    <!-- steps: knitwear -->
+    <!-- sheet: knitwear -->
+  </section>
+
+  <section class="garment" id="tailoring">
+    <div class="garment-top">
+      <div><h2><span class="en">Suit jacket or blazer</span><span class="it">Giacca da abito o blazer</span><span class="fr">Veste de costume ou blazer</span></h2><p><!-- note: tailoring --></p></div>
+      <div class="print" hidden><button class="btn" type="button"><span class="en">Print the sheet</span><span class="it">Stampa il foglio</span><span class="fr">Imprimer la feuille</span></button><small><span class="en">One page: the drawing, the reminders, and boxes to fill in by hand. From the same window you can save it as a PDF.</span><span class="it">Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</span><span class="fr">Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</span></small></div>
+    </div>
+    <!-- steps: tailoring -->
+    <!-- sheet: tailoring -->
+  </section>
+
+  <section class="garment" id="outerwear">
+    <div class="garment-top">
+      <div><h2><span class="en">Coat or outdoor jacket</span><span class="it">Cappotto o giubbotto</span><span class="fr">Manteau ou blouson</span></h2><p><!-- note: outerwear --></p></div>
+      <div class="print" hidden><button class="btn" type="button"><span class="en">Print the sheet</span><span class="it">Stampa il foglio</span><span class="fr">Imprimer la feuille</span></button><small><span class="en">One page: the drawing, the reminders, and boxes to fill in by hand. From the same window you can save it as a PDF.</span><span class="it">Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</span><span class="fr">Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</span></small></div>
+    </div>
+    <!-- steps: outerwear -->
+    <!-- sheet: outerwear -->
+  </section>
+
+  <section class="garment" id="trousers">
+    <div class="garment-top">
+      <div><h2><span class="en">Trousers and jeans</span><span class="it">Pantaloni e jeans</span><span class="fr">Pantalon et jean</span></h2><p><!-- note: trousers --></p></div>
+      <div class="print" hidden><button class="btn" type="button"><span class="en">Print the sheet</span><span class="it">Stampa il foglio</span><span class="fr">Imprimer la feuille</span></button><small><span class="en">One page: the drawing, the reminders, and boxes to fill in by hand. From the same window you can save it as a PDF.</span><span class="it">Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</span><span class="fr">Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</span></small></div>
+    </div>
+    <!-- steps: trousers -->
+    <!-- sheet: trousers -->
+  </section>
+
+  <section class="garment" id="skirts">
+    <div class="garment-top">
+      <div><h2><span class="en">Skirt</span><span class="it">Gonna</span><span class="fr">Jupe</span></h2><p><!-- note: skirts --></p></div>
+      <div class="print" hidden><button class="btn" type="button"><span class="en">Print the sheet</span><span class="it">Stampa il foglio</span><span class="fr">Imprimer la feuille</span></button><small><span class="en">One page: the drawing, the reminders, and boxes to fill in by hand. From the same window you can save it as a PDF.</span><span class="it">Una pagina: il disegno, i promemoria e le caselle da riempire a penna. Dalla stessa finestra puoi salvarla in PDF.</span><span class="fr">Une page : le dessin, les rappels et des cases à remplir à la main. Depuis la même fenêtre, vous pouvez l’enregistrer en PDF.</span></small></div>
+    </div>
+    <!-- steps: skirts -->
+    <!-- sheet: skirts -->
+  </section>
+
+  <section class="together" id="mistakes">
+    <h2><span class="en">Mistakes to avoid</span><span class="it">Errori da evitare</span><span class="fr">Erreurs à éviter</span></h2>
+    <ul class="wrong">
+      <li><strong><span class="en">The whole way round instead of the width</span><span class="it">Il giro intero al posto della larghezza</span><span class="fr">Le tour complet au lieu de la largeur</span></strong><span class="en">116 instead of 58. If a number looks like twice the usual one, you measured all the way round. Only the collar is written whole.</span><span class="it">116 invece di 58. Se un numero sembra il doppio del normale, hai misurato tutto intorno. Solo il collo si scrive intero.</span><span class="fr">116 au lieu de 58. Si un chiffre semble le double de l’habituel, vous avez mesuré tout le tour. Seul le col s’écrit en entier.</span></li>
+      <li><strong><span class="en">A finger under the tape at the collar</span><span class="it">Un dito sotto il metro al collo</span><span class="fr">Un doigt sous le mètre au col</span></strong><span class="en">That is for measuring a person. On a shirt the tape lies on the band, with no extra room.</span><span class="it">Si usa quando si misura una persona. Sulla camicia il metro resta appoggiato alla fascia, senza aggiungere spazio.</span><span class="fr">C’est pour mesurer une personne. Sur une chemise, le mètre reste posé sur le pied de col, sans ajouter d’espace.</span></li>
+      <li><strong><span class="en">The front measured along the buttons</span><span class="it">Il davanti misurato lungo i bottoni</span><span class="fr">Le devant mesuré le long des boutons</span></strong><span class="en">The front length starts higher up, where the shoulder seam meets the neck.</span><span class="it">La lunghezza davanti parte più in alto, dove la cucitura della spalla incontra il collo.</span><span class="fr">La longueur devant part de plus haut, là où la couture d’épaule rejoint l’encolure.</span></li>
+      <li><strong><span class="en">Hips taken where the garment is widest</span><span class="it">I fianchi presi dove il capo è più largo</span><span class="fr">Les hanches prises au plus large</span></strong><span class="en">On trousers and skirts they are always 20 cm below the top of the waistband, even if it gets wider further down.</span><span class="it">Su pantaloni e gonne si prendono sempre 20 cm sotto il bordo alto del cinturino, anche se più giù si allarga.</span><span class="fr">Sur un pantalon ou une jupe, elles se prennent toujours 20 cm sous le haut de la ceinture, même si c’est plus large plus bas.</span></li>
+      <li><strong><span class="en">Numbers copied from the brand’s size chart</span><span class="it">I numeri copiati dalla tabella della marca</span><span class="fr">Les chiffres copiés du guide des tailles de la marque</span></strong><span class="en">They often describe the wearer’s body. What is needed here is the garment, measured with a tape.</span><span class="it">Spesso parlano del corpo di chi indossa il capo. Qui serve il capo, misurato con il metro.</span><span class="fr">Ils décrivent souvent le corps de la personne. Ici, il faut le vêtement, mesuré au mètre.</span></li>
+    </ul>
+  </section>
+
+  <section class="together" id="next">
+    <h2><span class="en">You have the numbers</span><span class="it">Hai i numeri</span><span class="fr">Vous avez les chiffres</span></h2>
+    <p><span class="en">Type them into the <a href="/builder/cut-profile/">Cut Profile builder</a>. You get a file that says how the garment is cut, and the text to paste into a listing. Nothing is uploaded.</span><span class="it">Scrivili nel <a href="/builder/cut-profile/">builder del Cut Profile</a>. Ottieni un file che dice come è tagliato il capo, e il testo da incollare in un annuncio. Non si carica niente.</span><span class="fr">Écrivez-les dans le <a href="/builder/cut-profile/">builder de Cut Profile</a>. Vous obtenez un fichier qui dit comment le vêtement est coupé, et le texte à coller dans une annonce. Rien n’est envoyé.</span></p>
+    <p><span class="en">Is something unclear, or did two people read different numbers? <a href="https://github.com/agiofit/agiofit/issues/new?template=measuring-report.yml">Tell us</a>: it is the most useful thing you can report. It takes a GitHub account.</span><span class="it">Qualcosa non è chiaro, o due persone hanno letto numeri diversi? <a href="https://github.com/agiofit/agiofit/issues/new?template=measuring-report.yml">Raccontacelo</a>: è la segnalazione più utile. Serve un account GitHub.</span><span class="fr">Quelque chose n’est pas clair, ou deux personnes ont lu des chiffres différents ? <a href="https://github.com/agiofit/agiofit/issues/new?template=measuring-report.yml">Dites-le-nous</a> : c’est le signalement le plus utile. Il faut un compte GitHub.</span></p>
+    <p><span class="en">The definitions come from the <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md">specification</a>, which is in English.</span><span class="it">Le definizioni sono tradotte: fa fede il testo inglese della <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md">specifica</a>.</span><span class="fr">Les définitions sont traduites : le texte anglais de la <a href="https://github.com/agiofit/agiofit/blob/main/spec/02-cut-profile.md">spécification</a> fait foi.</span></p>
+  </section>
+  </main>
+
+  <footer>
+    <div class="legal">
+      <span><span class="en">© 2026 Antonio Ferraioli. Agio Fit, a personal project by </span><span class="it">© 2026 Antonio Ferraioli. Agio Fit, un progetto personale di </span><span class="fr">© 2026 Antonio Ferraioli. Agio Fit, un projet personnel d’</span><a href="https://github.com/antferr">antferr</a>.</span>
+      <span>spec: CC BY 4.0, code: Apache-2.0, <a href="https://github.com/agiofit">github.com/agiofit</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+{
+  /* one garment at a time; without this script the page shows them all, and prints them all */
+  const sections = [...document.querySelectorAll(".garment")];
+  const links = [...document.querySelectorAll(".choose a")];
+  const wanted = () => {
+    const id = location.hash.slice(1) === "jeans" ? "trousers" : location.hash.slice(1);
+    return sections.some((s) => s.id === id) ? id : null;
+  };
+  const show = (id) => {
+    for (const s of sections) s.hidden = s.id !== id;
+    for (const a of links) a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  };
+  for (const a of links) a.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    history.replaceState(null, "", a.hash);
+    show(a.hash.slice(1));
+  });
+  addEventListener("hashchange", () => { if (wanted()) show(wanted()); });
+  for (const p of document.querySelectorAll(".print")) {
+    p.hidden = false;
+    p.querySelector("button").addEventListener("click", () => print());
+  }
+  show(wanted() || sections[0].id);
+  if (wanted()) document.querySelector(".choose").scrollIntoView();
+}
+</script>
+</body>
+</html>
